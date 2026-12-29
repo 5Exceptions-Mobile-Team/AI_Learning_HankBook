@@ -120,7 +120,9 @@ code.inl{background:var(--panel2);color:var(--ink);padding:1.5px 6px;border-radi
 .navbtn:hover{border-color:var(--accent);color:var(--accent)}
 .navbtn[disabled]{opacity:.4;pointer-events:none}
 .mark{margin:0 auto;font-weight:600;background:var(--accent);color:#fff;border-color:var(--accent)}
+.mark:hover{color:#fff;background:var(--accent);opacity:.9}
 .mark.done{background:var(--good);border-color:var(--good)}
+.mark.done:hover{color:#fff;background:var(--good);opacity:.9}
 /* home */
 .hero{padding:30px 0 14px}
 .hero .kick{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
