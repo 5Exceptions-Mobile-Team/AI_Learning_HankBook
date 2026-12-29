@@ -1,0 +1,65 @@
+<article class="lesson" id="cc01" data-stage="foundation" data-code="CC-01" data-title="AI literacy and the AI landscape" data-domain="1" data-level="L1" data-hours="6h" data-focus="">
+  <div class="crumb">Stage 1 &middot; Foundation &middot; CC-01</div>
+  <h1 class="title">AI literacy and the AI landscape</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Domain 1</span><span class="chip">6 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI is not one technology but a stack of them, built up over seventy years. Knowing where a tool sits in that stack tells you what it can do, how it fails, and what it costs.</p>
+    <h3 class="sub">The four layers</h3>
+    <ul>
+      <li><b>Symbolic AI.</b> Rules and logic written by humans. Predictable and explainable, but brittle. It only knows what someone encoded.</li>
+      <li><b>Machine learning.</b> Instead of writing rules, you show the computer labelled examples and it learns a mapping. It generalises from data but needs clean, relevant data.</li>
+      <li><b>Deep learning.</b> Machine learning with many-layered neural networks that learn their own features from raw pixels, audio or text.</li>
+      <li><b>Generative AI and LLMs.</b> Deep-learning models that produce new content by predicting the most likely next piece given everything so far.</li>
+    </ul>
+    <p>Each layer still contains the ones before it. Real products often mix them: a rule to catch an obvious case, a classifier to route a request, and an LLM to draft a reply.</p>
+    <h3 class="sub">Capabilities and limits to internalise</h3>
+    <ul>
+      <li>LLMs excel at language-shaped tasks: summarising, rewriting, extracting, classifying, drafting, answering from provided text.</li>
+      <li>An LLM has no notion of truth. It produces plausible output, often right and sometimes confidently wrong. Design around that, do not assume it away.</li>
+      <li>Bigger is not always better. Cost, latency and privacy often make a smaller model, a retrieval step, or a plain rule the right engineering choice.</li>
+    </ul>
+    <div class="callout"><b>Worked example.</b> For "flag angry billing emails", a keyword rule is free but misses paraphrases, a trained classifier is robust but needs labelled data, and an LLM is flexible but costs per call and must be evaluated. The right answer is usually a blend.</div>
+    <h3 class="sub">Going deeper</h3>
+    <p>Three waves got us here, and knowing why each happened shows you where the edges are. Expert systems in the 1980s hand-coded rules and stalled because the world has too many rules to write. Statistical machine learning from the 1990s learned patterns from data instead. Deep learning from the 2010s, powered by large datasets and GPUs, learned its own features from raw input. Transformers and the generative wave from 2017 on scaled that into models that write, code and reason.</p>
+    <ul>
+      <li><b>Discriminative versus generative.</b> A discriminative model draws boundaries, such as spam or not spam. A generative model produces new content. LLMs are generative but handle discriminative jobs when you prompt them to.</li>
+      <li><b>The jagged frontier.</b> LLMs are superhuman at some tasks and fail at trivial ones with no warning. Capability is uneven, so you test each use case rather than assume it works.</li>
+      <li><b>Build, buy or call.</b> Most teams call a hosted model first, and fine-tune or self-host only when cost, privacy or latency forces it.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Treating an LLM as a database of facts. It is a plausibility engine. For facts you supply the source through retrieval and have it cite that source.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Symbolic AI</dt><dd>Human-written rules and logic. Explainable but brittle, and limited to what was encoded.</dd>
+      <dt>Machine learning</dt><dd>Learning a mapping from labelled examples rather than hand-written rules.</dd>
+      <dt>Deep learning</dt><dd>Machine learning with many-layered neural networks that learn their own features from raw input.</dd>
+      <dt>Generative AI and LLM</dt><dd>Deep-learning models that produce new content by predicting the next piece given what came before.</dd>
+      <dt>Discriminative vs generative</dt><dd>Discriminative models draw boundaries (spam or not); generative models produce new content.</dd>
+      <dt>Jagged frontier</dt><dd>The uneven line where models are superhuman at some tasks and fail trivial ones with no warning.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> AI is a stack of four layers, each containing the ones before it. An LLM is a plausibility engine, not a fact store, so pick the simplest layer that solves the task, blend layers when it helps, and supply facts through retrieval rather than trusting the model to recall them.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: learn to decide which kind of AI a task needs, and see that an LLM is one option among several, not the default.</p>
+    <ol class="steps">
+      <li><div class="st-t">Study the worked row</div><p>Routing support emails is best as a trained ML classifier. It is a stable, high-volume, well-labelled task, which is cheaper and more predictable than an LLM call.</p></li>
+      <li><div class="st-t">Classify five tasks</div><p>For each, apply this heuristic in order: can a plain rule do it, is there labelled data for ML, is it language-shaped for an LLM. Record a cheaper fallback and one failure mode per task.</p></li>
+      <li><div class="st-t">Feel the difference in code</div>
+        <pre><code>from llm import chat
+email = "You charged me twice and nobody will answer. Refund now."
+rule = any(w in email.lower() for w in ["refund", "charged twice"])
+llm  = chat([{"role":"system","content":"Reply only yes or no."},
+             {"role":"user","content":"Is this angry and about billing? " + email}])
+print("rule:", rule, "llm:", llm)</code></pre>
+        <p class="why">Why: the rule is instant and free but blind to paraphrase. The LLM catches nuance but costs a call and must be evaluated.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;At least one of your five tasks resolves to a non-LLM approach. If every task needs an LLM, you are over-reaching.</div>
+      </li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What distinguishes machine learning from symbolic AI?</p><button class="reveal">Show answer</button><p class="qa">ML learns rules from labelled data. Symbolic AI uses rules written by humans.</p></div>
+    <div class="q"><p class="qq">2. Why can an LLM be confidently wrong, and what does that imply for system design?</p><button class="reveal">Show answer</button><p class="qa">It predicts plausible text with no truth model, so output needs verification, grounding or human review.</p></div>
+    <div class="q"><p class="qq">3. Give one task where a plain rule beats an LLM.</p><button class="reveal">Show answer</button><p class="qa">Validating an email format, or exact tax arithmetic. Anything needing guaranteed correctness and no nuance.</p></div>
+    <div class="q"><p class="qq">4. Is deep learning separate from machine learning?</p><button class="reveal">Show answer</button><p class="qa">No. It is a kind of machine learning that uses deep neural networks.</p></div>
+  </div>
+</article>

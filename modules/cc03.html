@@ -1,0 +1,55 @@
+<article class="lesson" id="cc03" data-stage="foundation" data-code="CC-03" data-title="Data literacy: sources, quality and bias" data-domain="3" data-level="L1" data-hours="6h" data-focus="">
+  <div class="crumb">Stage 1 &middot; Foundation &middot; CC-03</div>
+  <h1 class="title">Data literacy: sources, quality and bias</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Domain 3</span><span class="chip">6 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Every AI system is downstream of its data. A model can only be as good, as fair and as current as what it learned from or retrieves. Garbage in, garbage out is the single biggest cause of failed AI projects.</p>
+    <h3 class="sub">Judge data quality</h3>
+    <ul>
+      <li>Completeness, accuracy, consistency, timeliness, validity, uniqueness. Measure them, do not guess.</li>
+      <li>Bias enters through collection: selection bias over-represents a group, label bias encodes human prejudice, measurement bias uses a flawed proxy. Models amplify it at scale.</li>
+      <li>Recognise personal and sensitive data. The baseline principle is data minimisation: keep only what the task needs.</li>
+      <li>Always state what a dataset is and is not fit for.</li>
+    </ul>
+    <div class="callout"><b>Worked example.</b> A bank predicts default from approved loans only. Rejected applicants have no outcome, so the model looks accurate in testing yet fails on the applicants it most needs to judge. The fix is recognising the selection bias, not a better model.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Bias has many sources.</b> Selection bias from who is in the data, label bias from how humans tagged it, measurement bias from a flawed proxy such as using arrests to mean crime, and historical bias baked into the past that the data records.</li>
+      <li><b>Labels are data too.</b> Ground truth is often noisy. Check inter-annotator agreement, because if two humans disagree, a model cannot do better than that ceiling.</li>
+      <li><b>Train and serve skew.</b> Data looks one way in training and another in production. The profile you build now is what you compare against later to catch the drift.</li>
+      <li><b>Sensitive data is broad.</b> Beyond obvious identifiers, GDPR special categories include health, ethnicity and beliefs. A postcode or a device id can re-identify a person indirectly.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Trusting a clean-looking CSV. Missing values hide as 0, 999 or empty strings, and duplicates and mixed units are common.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Data quality dimensions</dt><dd>Completeness, accuracy, consistency, timeliness, validity and uniqueness. Measure them, do not guess.</dd>
+      <dt>Selection bias</dt><dd>The data over-represents one group, so the model fails on those left out even when it tests well.</dd>
+      <dt>Label bias</dt><dd>Human-applied labels encode prejudice or error, which the model then learns.</dd>
+      <dt>Measurement bias</dt><dd>A flawed proxy stands in for the real thing, such as arrests used to mean crime.</dd>
+      <dt>Historical bias</dt><dd>Unfairness baked into the past that the data faithfully records.</dd>
+      <dt>Inter-annotator agreement</dt><dd>How often human labellers agree. It caps how accurate a model can be.</dd>
+      <dt>Train-serve skew</dt><dd>Data differing between training and production, a common cause of silent decay.</dd>
+      <dt>Data minimisation</dt><dd>Collecting and keeping only the data the task genuinely needs.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Every AI system is downstream of its data, so measure quality on the six dimensions, name the bias and the mechanism that introduced it, handle sensitive data by minimisation, and always state what a dataset is and is not fit for.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a profiler that tells you whether a dataset is fit for use.</p>
+    <ol class="steps">
+      <li><div class="st-t">Load and look</div><p>Check shape, column types and a few real rows. Half of data bugs are visible here.</p></li>
+      <li><div class="st-t">Quantify quality</div>
+        <pre><code>import pandas as pd
+df = pd.read_csv("customers.csv")
+print((df.isna().mean() * 100).round(1))   # percent missing per column
+print("duplicate rows:", df.duplicated().sum())</code></pre></li>
+      <li><div class="st-t">Flag sensitive fields and bias</div><p>List any personal columns, note one that might hide personal data despite an innocent name, then name one plausible bias and the mechanism that introduced it.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;A numeric quality profile, one sensitive field flagged, one named bias with a mechanism, and a one-page fitness-for-use statement.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Give an example of data that is complete but still biased.</p><button class="reveal">Show answer</button><p class="qa">A fully populated dataset of only past hires. It is complete but unrepresentative of all applicants.</p></div>
+    <div class="q"><p class="qq">2. What is selection bias and why is it dangerous in a model that tests well?</p><button class="reveal">Show answer</button><p class="qa">The data over-represents one population. The model tests well on that population but fails on the excluded one.</p></div>
+    <div class="q"><p class="qq">3. What does data minimisation mean in practice?</p><button class="reveal">Show answer</button><p class="qa">Collect and keep only the data the task genuinely needs.</p></div>
+  </div>
+</article>

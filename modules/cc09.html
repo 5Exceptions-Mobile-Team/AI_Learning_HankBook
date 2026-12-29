@@ -1,0 +1,84 @@
+<article class="lesson" id="cc09" data-stage="core" data-code="CC-09" data-title="Prompt engineering and structured output" data-domain="5" data-level="L2" data-hours="8h" data-focus="appweb advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-09</div>
+  <h1 class="title">Prompt engineering and structured output</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 5</span><span class="chip">Flagship skill</span><span class="chip">15% of the exam</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>A prompt is code. It has inputs, behaviour and a success rate you can measure. Treat prompting as engineering, not incantation.</p>
+    <ul>
+      <li>Be specific about the task and the output format. Few-shot examples teach format and edge cases better than description.</li>
+      <li>Chain-of-thought, asking the model to reason step by step, helps multi-step problems but costs tokens. Decompose hard tasks into simple prompts.</li>
+      <li>For structured output, prefer a native schema or tool feature. Otherwise instruct strict JSON at temperature 0 and validate.</li>
+      <li>Measure a prompt on a test set. A change that fixes one case often breaks another, which you only catch by measuring.</li>
+    </ul>
+    <div class="callout"><b>Worked example.</b> A sentiment prompt is 70 percent reliable. Adding a strict JSON instruction, a rule for the neutral case, and one example lifts it above 95 percent. Each change is validated against the same test set, so you know which one helped.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Anatomy of a strong prompt.</b> Role, task, context, examples, output format and constraints. Name each explicitly rather than hoping the model infers it.</li>
+      <li><b>Examples earn their tokens.</b> One or two well-chosen examples, especially of the tricky cases, teach format and edge handling better than a paragraph of description.</li>
+      <li><b>Reasoning techniques.</b> Chain-of-thought for multi-step problems, self-consistency by sampling several reasonings and voting, and decomposition into smaller prompts when one prompt is doing too much.</li>
+      <li><b>Know the failure types.</b> Wrong format, hallucination, over-refusal and partial answers each have a different fix. Diagnose which one you have before changing the prompt.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Tuning by vibes on a single example. Without a test set you fix one case and silently break three others.</p>
+    <h3 class="sub">The techniques that matter</h3>
+    <p>These are the highest-leverage moves, in rough order of impact. Treat the model as a brilliant new colleague who has no context on your work: the clearer you are, the better the result.</p>
+    <ul>
+      <li><b>Be clear and direct.</b> State the task, the output format and the constraints explicitly, and if you want more than the bare task, say so. The test: give your prompt to a colleague with no context, and if they would be confused, so is the model.</li>
+      <li><b>Give context and motivation.</b> Explaining why you want something, such as that the text will be read aloud so avoid ellipses, lets the model generalise to cases you did not spell out.</li>
+      <li><b>Show examples (multishot).</b> A few well-chosen examples steer format and tone better than description. Use three to five, make them relevant and diverse enough to cover edge cases, and wrap each in example tags so the model tells them from instructions.</li>
+      <li><b>Structure with XML tags.</b> When a prompt mixes instructions, context, examples and input, wrap each in its own descriptive tag. Consistent tags cut misreading, especially in long prompts.</li>
+      <li><b>Give a role.</b> One line in the system prompt setting who the model is focuses its tone and behaviour for your task.</li>
+      <li><b>Let it reason.</b> For multi-step problems, have the model work through it before answering. Current Claude models reason adaptively, so you steer the depth rather than forcing a fixed scratchpad.</li>
+      <li><b>Control the output.</b> Ask for exactly the shape and length you need, and prefer a native structured-output or tool feature over asking for JSON inside prose.</li>
+      <li><b>Order a long prompt well.</b> Put long documents and data near the top, above the question and instructions, which can lift quality markedly. For big documents, ask the model to pull the relevant quotes first, then answer from them.</li>
+      <li><b>Chain when a task is big.</b> Split a complex job into separate calls when you need to inspect an intermediate result or enforce a pipeline, instead of cramming everything into one prompt.</li>
+    </ul>
+    <div class="callout"><b>Accuracy note.</b> Prefilling the model's reply, once a common trick to force a format, is no longer supported on current Claude models (4.6 and later). Get structure from a clear instruction or a native structured-output feature instead. Techniques do shift with models, so verify against the current docs.</div>
+    <h3 class="sub">How to iterate like an engineer</h3>
+    <p>Good prompts are not written, they are measured into shape. The loop is always the same:</p>
+    <ol class="steps">
+      <li><div class="st-t">Define success</div><p>Write down what a good answer looks like before you prompt. If you cannot judge it, you cannot improve it.</p></li>
+      <li><div class="st-t">Build a small test set</div><p>Ten or more real cases with their expected properties, including the tricky and ambiguous ones.</p></li>
+      <li><div class="st-t">Change one thing, re-measure</div><p>Add a role, an example or a format rule, and keep it only if the score on the test set rises. One change at a time, or you cannot tell what helped.</p></li>
+    </ol>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Prompt anatomy</dt><dd>Role, task, context, examples, output format and constraints, each stated explicitly.</dd>
+      <dt>Role prompting</dt><dd>A line in the system prompt setting who the model is, to focus tone and behaviour.</dd>
+      <dt>XML structuring</dt><dd>Wrapping each part of a prompt in its own tag so the model separates instructions, context, examples and input.</dd>
+      <dt>Multishot</dt><dd>Giving three to five relevant, diverse examples wrapped in example tags to steer output.</dd>
+      <dt>Long-context ordering</dt><dd>Placing long documents at the top and the question at the end, and grounding answers in quotes.</dd>
+      <dt>Few-shot</dt><dd>Including one or more worked examples, especially of tricky cases, to teach format and edge handling.</dd>
+      <dt>Chain-of-thought</dt><dd>Asking the model to reason step by step. Helps multi-step problems, costs tokens.</dd>
+      <dt>Self-consistency</dt><dd>Sampling several reasonings and taking the majority answer.</dd>
+      <dt>Decomposition</dt><dd>Splitting one overloaded prompt into several simple ones.</dd>
+      <dt>Structured output</dt><dd>A native schema or tool feature, or strict JSON at temperature 0 with validation.</dd>
+      <dt>Prompt test set</dt><dd>Labelled cases used to measure a prompt's success rate as you change it.</dd>
+      <dt>Failure types</dt><dd>Wrong format, hallucination, over-refusal and partial answers each need a different fix.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> A prompt is code with a measurable success rate. Name its parts, teach with examples, use reasoning techniques only where they pay, and above all measure on a labelled test set, changing one thing at a time so you keep only what helps.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: take a flaky prompt to 95 percent by measuring, not guessing.</p>
+    <ol class="steps">
+      <li><div class="st-t">Build a labelled test set</div><p>Write ten or more cases with the correct answer, including tricky and ambiguous inputs.</p></li>
+      <li><div class="st-t">Score it automatically</div><pre><code>import json
+from llm import chat
+def run(prompt_fn, tests):
+    ok = 0
+    for t in tests:
+        out = chat(prompt_fn(t["input"]), temperature=0)
+        try:
+            ok += all(k in json.loads(out) for k in t["keys"])
+        except json.JSONDecodeError:
+            pass
+    return ok / len(tests)</code></pre></li>
+      <li><div class="st-t">Improve one change at a time</div><p>Measure the baseline, then add a schema, a null rule and one example, re-measuring after each. Keep only what helps.</p><div class="ck"><b>Checkpoint</b> &nbsp;A before-and-after table, a final score at or above 0.95, and the single highest-leverage change named.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why treat a prompt like code?</p><button class="reveal">Show answer</button><p class="qa">It has inputs, behaviour and a measurable success rate, so it should be versioned and tested.</p></div>
+    <div class="q"><p class="qq">2. When does chain-of-thought help, and what is its cost?</p><button class="reveal">Show answer</button><p class="qa">On multi-step reasoning. It costs extra output tokens and latency.</p></div>
+    <div class="q"><p class="qq">3. Most reliable way to get structured output?</p><button class="reveal">Show answer</button><p class="qa">A native schema or tool feature. Otherwise strict JSON at temperature 0 with validation.</p></div>
+  </div>
+</article>

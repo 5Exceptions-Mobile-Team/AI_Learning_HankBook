@@ -1,0 +1,44 @@
+<article class="lesson" id="qa01" data-stage="qatrack" data-code="QA-01" data-title="Testing non-deterministic systems" data-domain="15" data-level="L3" data-focus="qa">
+  <div class="crumb">AI-native QA &middot; L3 &middot; QA-01</div>
+  <h1 class="title">Using AI across the test lifecycle</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Daily craft</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Becoming AI-native in QA starts with threading AI through every phase of your own testing work. The discipline from the practice track holds throughout: give context, verify the output, measure the gain.</p>
+    <ul>
+      <li><b>Planning.</b> Use AI to turn a story or spec into a risk analysis and a list of scenarios, including ones you would miss.</li>
+      <li><b>Authoring.</b> Generate test cases and the automation code for them, grounded in your framework and conventions.</li>
+      <li><b>Data.</b> Produce synthetic and edge-case test data on demand, instead of hand-crafting fixtures.</li>
+      <li><b>Triage.</b> Summarise a failing run and cluster similar failures so you read patterns, not noise.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Know where it helps most.</b> AI shines at breadth, boilerplate and summarising. It is weak at deciding what correct means, which stays your job.</li>
+      <li><b>Keep acceptance human.</b> AI proposes scenarios and code, you decide which matter and what passing means.</li>
+      <li><b>Verify as you go.</b> Run generated tests and review every assertion, because AI will happily lock in current behaviour.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> From one user story, AI drafts twelve test scenarios including four edge cases you had not considered, such as a timezone boundary and a zero-quantity order. You keep nine, drop three, and have a fuller plan in minutes.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Test planning with AI</dt><dd>Turning a story or spec into a risk analysis and a ranked list of scenarios.</dd>
+      <dt>Authoring</dt><dd>Generating test cases and runnable code grounded in your framework and conventions.</dd>
+      <dt>Synthetic test data</dt><dd>AI-produced edge-case and volume data instead of hand-crafted fixtures.</dd>
+      <dt>Triage</dt><dd>Summarising a failing run and clustering similar failures to read patterns, not noise.</dd>
+      <dt>Acceptance</dt><dd>Deciding what correct means and which scenarios matter. Human-owned, not the AI's.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Thread AI through every phase of testing, from planning and authoring to data and triage, but keep the same discipline: give context, verify, measure. AI brings breadth and speed; you own what correct means and which risks are real.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: run one real feature through an AI-assisted test lifecycle and measure the gain.</p>
+    <ol class="steps">
+      <li><div class="st-t">Plan with AI</div><p>Give it the feature and ask for a risk analysis and a ranked scenario list, then curate it.</p></li>
+      <li><div class="st-t">Author and feed data</div><p>Generate the test code in your framework and the edge-case data, then run it.</p></li>
+      <li><div class="st-t">Measure</div><p>Log time versus your usual approach, coverage added, and any real defect found.</p><div class="ck"><b>Checkpoint</b> &nbsp;A feature tested AI-native, with a productivity-log entry and at least one edge case you would have missed.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What stays your job, not the AI's, across the lifecycle?</p><button class="reveal">Show answer</button><p class="qa">Deciding what correct means and which scenarios matter. AI proposes, you own acceptance.</p></div>
+    <div class="q"><p class="qq">2. Where does AI add the most value in testing?</p><button class="reveal">Show answer</button><p class="qa">Breadth of scenarios, boilerplate test code, test data, and summarising failures.</p></div>
+    <div class="q"><p class="qq">3. Why review every generated assertion?</p><button class="reveal">Show answer</button><p class="qa">AI may assert the current, possibly wrong, behaviour and lock the bug in.</p></div>
+  </div>
+</article>

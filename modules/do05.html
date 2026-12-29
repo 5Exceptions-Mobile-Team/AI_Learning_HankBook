@@ -1,0 +1,45 @@
+<article class="lesson" id="do05" data-stage="dotrack" data-code="DO-05" data-title="Platform security and governance" data-domain="16" data-level="L3" data-focus="devops qa">
+  <div class="crumb">AI-native DevOps &amp; SRE &middot; L3 &middot; DO-05</div>
+  <h1 class="title">Build your team's ops copilot and ecosystem</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build ecosystem</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The destination is an ops copilot the on-call reaches for by reflex. It ties your incident, automation and alert tools into one assistant grounded in your runbooks, logs and metrics, with ops-grade guardrails.</p>
+    <ul>
+      <li><b>One assistant in chat.</b> Answers what is paging, summarise this incident and which runbook covers this, where the team already works.</li>
+      <li><b>Grounded in your world.</b> Retrieval over runbooks, recent changes and dashboards so answers are specific, not generic.</li>
+      <li><b>Ops-grade guardrails.</b> Read-only by default, least privilege, and explicit human approval for any action that touches production.</li>
+      <li><b>Trust through measurement.</b> Track usage and the time it saves, so the team relies on it because it earns it.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Least privilege and egress control.</b> A shared assistant that can act widens the blast radius, so scope every capability tightly and allowlist what it can reach.</li>
+      <li><b>Approvals for action.</b> Suggesting a rollback is fine, performing one needs a human in the loop.</li>
+      <li><b>Own it.</b> Give the copilot a maintainer and a feedback path, or it drifts from reality as systems change.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> On-call types what is paging right now. The copilot pulls current alerts, groups them, checks the matching runbook, and replies with the likely cause and the documented first step, read-only, with any remediation left for a human to approve.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Ops copilot</dt><dd>One assistant in chat that ties your incident, automation and alert tools together.</dd>
+      <dt>Grounding</dt><dd>Retrieval over runbooks, recent changes and dashboards so answers are specific, not generic.</dd>
+      <dt>Read-only default</dt><dd>The copilot answers and suggests but takes no action unless explicitly allowed.</dd>
+      <dt>Least privilege and egress control</dt><dd>Tight scope and an allowlist on what a shared assistant can reach, to limit the blast radius.</dd>
+      <dt>Approval for action</dt><dd>Suggesting a rollback is fine; performing one needs a human in the loop.</dd>
+      <dt>Ownership</dt><dd>A maintainer and feedback path, or the copilot drifts from reality as systems change.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> The destination is an ops copilot the on-call reaches for by reflex: one assistant, grounded in your runbooks and telemetry, read-only by default with approvals for any production action, and owned so it stays current. Earn trust by measuring the time it saves.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: integrate your ops tools into one guard-railed copilot.</p>
+    <ol class="steps">
+      <li><div class="st-t">Choose the entry point</div><p>A chat command or small service that fronts your incident and alert helpers.</p></li>
+      <li><div class="st-t">Ground and constrain</div><p>Give it retrieval over runbooks and recent context, keep it read-only, and require approval for any action.</p></li>
+      <li><div class="st-t">Ship and measure</div><p>Have a teammate use it during a real or simulated incident and record the time saved and trust.</p><div class="ck"><b>Checkpoint</b> &nbsp;A grounded, read-only ops copilot used by someone other than you, with the result logged.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What grounds an ops copilot in your reality?</p><button class="reveal">Show answer</button><p class="qa">Retrieval over your runbooks, recent changes, logs and dashboards, so answers are specific to your systems.</p></div>
+    <div class="q"><p class="qq">2. What is the default posture for a shared ops assistant?</p><button class="reveal">Show answer</button><p class="qa">Read-only and least privilege, with explicit human approval for anything that touches production.</p></div>
+    <div class="q"><p class="qq">3. Why assign it an owner?</p><button class="reveal">Show answer</button><p class="qa">Without a maintainer and feedback path it drifts from reality as the systems change.</p></div>
+  </div>
+</article>

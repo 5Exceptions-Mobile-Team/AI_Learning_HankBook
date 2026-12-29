@@ -1,0 +1,67 @@
+<article class="lesson" id="lab0" data-stage="start" data-code="LAB 0" data-title="Setup and the LLM client" data-domain="Setup" data-level="L1" data-hours="1h" data-focus="">
+  <div class="crumb">Get started &middot; LAB 0</div>
+  <h1 class="title">Setup and the LLM client</h1>
+  <div class="meta"><span class="chip">Environment</span><span class="chip">1 hour</span><span class="chip">do this first</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Do this once. It gives you the environment and a small, provider agnostic client that every later lab imports. You can swap model providers by changing one setting, never your lab code.</p>
+    <h3 class="sub">What you will set up</h3>
+    <ul>
+      <li>A Python virtual environment, so dependencies stay isolated and reproducible.</li>
+      <li>An <code class="inl">.env</code> file for your API key, kept out of version control.</li>
+      <li><code class="inl">llm.py</code>, a wrapper exposing <code class="inl">chat()</code> and <code class="inl">embed()</code> that hides the provider behind one environment variable.</li>
+    </ul>
+    <div class="callout"><b>Why a wrapper.</b> Isolating the provider behind one interface is the architecture lesson in miniature. Every lab stays identical whether you use Claude, an OpenAI-compatible model, or anything else.</div>
+  </div>
+  <div class="panel lab-panel">
+    <ol class="steps">
+      <li><div class="st-t">Create the environment</div>
+        <pre><code>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install numpy pandas scikit-learn python-dotenv
+pip install anthropic      # or: pip install openai</code></pre>
+        <div class="ck"><b>Checkpoint</b> &nbsp;<code class="inl">python -c "import numpy, pandas, sklearn; print('ok')"</code> prints ok.</div>
+      </li>
+      <li><div class="st-t">Store your key safely</div>
+        <p>Create <code class="inl">.env</code> and add it to <code class="inl">.gitignore</code>. Secrets live in the environment, never in code.</p>
+        <pre><code>LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=sk-...     # or OPENAI_API_KEY with LLM_PROVIDER=openai</code></pre>
+      </li>
+      <li><div class="st-t">Build the client</div>
+        <p>Save this as <code class="inl">llm.py</code>. Every later lab does <code class="inl">from llm import chat, embed</code>.</p>
+        <pre><code>import os
+from dotenv import load_dotenv
+load_dotenv()
+PROVIDER = os.environ.get("LLM_PROVIDER", "anthropic")
+
+def chat(messages, *, temperature=0, max_tokens=1024, model=None):
+    if PROVIDER == "anthropic":
+        from anthropic import Anthropic
+        c = Anthropic()
+        system = " ".join(m["content"] for m in messages if m["role"] == "system")
+        turns = [m for m in messages if m["role"] != "system"]
+        r = c.messages.create(model=model or "claude-sonnet-5-5", system=system or None,
+                              messages=turns, temperature=temperature, max_tokens=max_tokens)
+        return r.content[0].text
+    if PROVIDER == "openai":
+        from openai import OpenAI
+        r = OpenAI().chat.completions.create(model=model or "gpt-4o-mini",
+                              messages=messages, temperature=temperature, max_tokens=max_tokens)
+        return r.choices[0].message.content
+
+def embed(texts, *, model=None):
+    if PROVIDER == "openai":
+        from openai import OpenAI
+        r = OpenAI().embeddings.create(model=model or "text-embedding-3-small", input=texts)
+        return [d.embedding for d in r.data]
+    if PROVIDER == "anthropic":
+        from voyageai import Client
+        return Client().embed(texts, model=model or "voyage-3").embeddings</code></pre>
+        <div class="ck"><b>Checkpoint</b> &nbsp;<code class="inl">chat([{"role":"user","content":"Say hello"}])</code> returns a short greeting.</div>
+      </li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why keep the API key in an .env file rather than in code?</p><button class="reveal">Show answer</button><p class="qa">Secrets must not be committed or shared. Loading them from the environment keeps them out of your source and lets each environment use its own key.</p></div>
+    <div class="q"><p class="qq">2. What does the llm.py wrapper let you change without touching lab code?</p><button class="reveal">Show answer</button><p class="qa">The model provider. You switch providers by changing LLM_PROVIDER, and every lab keeps working.</p></div>
+  </div>
+</article>

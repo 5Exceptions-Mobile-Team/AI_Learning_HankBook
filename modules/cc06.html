@@ -1,0 +1,52 @@
+<article class="lesson" id="cc06" data-stage="core" data-code="CC-06" data-title="Training and evaluating models" data-domain="4" data-level="L2" data-hours="12h" data-focus="advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-06</div>
+  <h1 class="title">Training and evaluating models</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 4</span><span class="chip">12 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Training is mechanical. Evaluating honestly is the skill that separates engineers from tinkerers. Always ask whether the metric reflects the real-world goal.</p>
+    <ul>
+      <li>Accuracy misleads on imbalanced data. If 99 percent of cases are negative, a model that always says negative is 99 percent accurate and useless.</li>
+      <li><b>Precision</b> is the cost of false alarms. <b>Recall</b> is the cost of misses. <b>F1</b> balances them.</li>
+      <li>Which matters is a business decision. A cancer screen favours recall, a spam filter favours precision.</li>
+      <li>Read the confusion matrix and run error analysis to see how the model is wrong, not just how often.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>ROC versus precision-recall.</b> ROC-AUC summarises performance across all thresholds, but on heavy imbalance the precision-recall curve tells the truth, because it ignores the large, easy majority of true negatives.</li>
+      <li><b>Thresholds are a product decision.</b> The model outputs a probability. Where you cut it sets the balance of false alarms to misses, chosen from the cost of each, not left at 0.5 by default.</li>
+      <li><b>Calibration.</b> A score of 0.8 should mean right about 80 percent of the time. Many models are miscalibrated, which matters when you act on the probability itself rather than just the ranking.</li>
+      <li><b>Always have a baseline.</b> Compare against predicting the majority class or a simple rule. A complex model that barely beats that is not worth its cost.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Reporting one number with no baseline, then over-reading a tiny gap that is within noise.</p>
+    <div class="callout"><b>Example.</b> A fraud model is 99.2 percent accurate. The confusion matrix shows it catches 3 of 50 frauds, so recall is 0.06. The headline number hid a model that is close to useless for its actual job.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Accuracy</dt><dd>Share of all predictions that are correct. Misleading on imbalanced data.</dd>
+      <dt>Precision</dt><dd>Of predicted positives, how many are correct. The cost of false alarms.</dd>
+      <dt>Recall</dt><dd>Of actual positives, how many were found. The cost of misses.</dd>
+      <dt>F1</dt><dd>The harmonic mean of precision and recall, balancing the two.</dd>
+      <dt>Confusion matrix</dt><dd>The table of true and false positives and negatives, showing how a model is wrong.</dd>
+      <dt>ROC-AUC vs precision-recall</dt><dd>ROC summarises all thresholds; on heavy imbalance the precision-recall curve is more honest.</dd>
+      <dt>Threshold</dt><dd>Where you cut the probability into a decision, chosen from the cost of each error, not left at 0.5.</dd>
+      <dt>Calibration</dt><dd>Whether a score of 0.8 really means right about 80 percent of the time.</dd>
+      <dt>Baseline</dt><dd>A trivial predictor (majority class or a rule) that any real model must clearly beat.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Honest evaluation beats training. Accuracy lies on imbalanced data, so choose precision, recall or F1 by the cost of each error, read the confusion matrix for how the model fails, set the threshold deliberately, and always compare against a baseline.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: move past accuracy to an evidence-based ship decision.</p>
+    <ol class="steps">
+      <li><div class="st-t">Confusion matrix and per-class report</div><pre><code>from sklearn.metrics import confusion_matrix, classification_report
+print(confusion_matrix(yte, preds))
+print(classification_report(yte, preds, digits=3))   # precision, recall, F1 per class</code></pre><p class="why">Why: the per-class report exposes the minority-class failure that a headline accuracy hides.</p></li>
+      <li><div class="st-t">Choose the metric and move the threshold</div><p>Pick recall, precision or F1 by the cost of each error, then try thresholds 0.3, 0.5, 0.7 and watch the trade-off.</p></li>
+      <li><div class="st-t">Error analysis and go or no-go</div><p>Inspect the mistakes for a pattern, then recommend ship, do not ship, or ship with a human in the loop.</p><div class="ck"><b>Checkpoint</b> &nbsp;The recommendation cites your chosen metric, not accuracy, and names one error pattern.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why is accuracy misleading on imbalanced data?</p><button class="reveal">Show answer</button><p class="qa">A trivial majority-class predictor scores high while catching none of the class you care about.</p></div>
+    <div class="q"><p class="qq">2. Define precision and recall in one line each.</p><button class="reveal">Show answer</button><p class="qa">Precision: of predicted positives, how many are correct. Recall: of actual positives, how many were found.</p></div>
+    <div class="q"><p class="qq">3. For a disease screen, which do you favour and why?</p><button class="reveal">Show answer</button><p class="qa">Recall, because the cost of a missed case is high.</p></div>
+  </div>
+</article>

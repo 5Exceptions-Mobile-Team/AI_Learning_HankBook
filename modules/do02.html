@@ -1,0 +1,44 @@
+<article class="lesson" id="do02" data-stage="dotrack" data-code="DO-02" data-title="CI/CD for AI" data-domain="12" data-level="L3" data-focus="devops">
+  <div class="crumb">AI-native DevOps &amp; SRE &middot; L3 &middot; DO-02</div>
+  <h1 class="title">AI-assisted incident response</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Daily craft</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Incidents are where minutes cost the most. AI is a powerful first responder for reading signals fast, as long as every conclusion is confirmed against the telemetry before you act.</p>
+    <ul>
+      <li><b>Read logs at speed.</b> Paste a wall of logs and get the repeating errors and the likely culprit surfaced.</li>
+      <li><b>Draft the root cause.</b> Give it the symptoms, recent changes and metrics, and have it propose ranked hypotheses.</li>
+      <li><b>Summarise the incident.</b> Produce a timeline and a status update for stakeholders while you keep working.</li>
+      <li><b>Confirm, never trust.</b> Every AI hypothesis is checked against metrics and traces before you change anything.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Feed it the right context.</b> Recent deploys, config changes and the relevant dashboards sharpen the hypothesis dramatically.</li>
+      <li><b>Runbook copilot.</b> Ground it on your runbooks so it suggests the documented next step, not a generic one.</li>
+      <li><b>Blameless write-up.</b> Draft the postmortem from the timeline, then edit for accuracy and learnings.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> At 2am you paste 2,000 lines of logs. AI surfaces a repeating out-of-memory error in one service and points at a deploy 20 minutes earlier. You confirm against the memory graph and roll back, minutes instead of an hour of scrolling.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Log triage</dt><dd>Having AI surface the repeating errors and likely culprit from a wall of logs.</dd>
+      <dt>Root-cause hypotheses</dt><dd>Ranked candidate causes from symptoms, recent changes and metrics, each with a check.</dd>
+      <dt>Runbook copilot</dt><dd>An assistant grounded on your runbooks so it suggests the documented next step.</dd>
+      <dt>Incident timeline</dt><dd>A drafted chronology and status update produced while you keep working.</dd>
+      <dt>Confirm against telemetry</dt><dd>Checking every AI hypothesis against metrics and traces before acting.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> In an incident minutes cost the most, so use AI as a fast first responder to read logs, propose ranked causes and draft the timeline. Feed it recent deploys and dashboards for sharper hypotheses, and confirm every one against telemetry before you change anything.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: cut time-to-cause on a real or simulated incident with AI.</p>
+    <ol class="steps">
+      <li><div class="st-t">Feed the evidence</div><p>Give AI the logs, recent changes and symptoms for an incident.</p></li>
+      <li><div class="st-t">Get ranked hypotheses</div><p>Ask for the likely causes in order, and the metric that would confirm each.</p></li>
+      <li><div class="st-t">Confirm and write up</div><p>Verify the top hypothesis against telemetry, then have AI draft the timeline. Record time versus your usual triage.</p><div class="ck"><b>Checkpoint</b> &nbsp;A confirmed root cause reached faster than by hand, and a drafted incident timeline you corrected.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is AI's role in incident response?</p><button class="reveal">Show answer</button><p class="qa">A fast first responder that reads logs and proposes ranked hypotheses, which you confirm against telemetry.</p></div>
+    <div class="q"><p class="qq">2. What sharpens its root-cause hypotheses?</p><button class="reveal">Show answer</button><p class="qa">Context: recent deploys, config changes and the relevant metrics and dashboards.</p></div>
+    <div class="q"><p class="qq">3. What must happen before you act on a hypothesis?</p><button class="reveal">Show answer</button><p class="qa">Confirm it against metrics and traces. AI proposes, telemetry decides.</p></div>
+  </div>
+</article>

@@ -1,0 +1,52 @@
+<article class="lesson" id="cc04" data-stage="core" data-code="CC-04" data-title="Data preparation and feature engineering" data-domain="3" data-level="L2" data-hours="10h" data-focus="">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-04</div>
+  <h1 class="title">Data preparation and feature engineering</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 3</span><span class="chip">10 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Turn raw, messy data into a clean, documented, model-ready dataset, reproducibly. This is where most of an ML project's time goes and where most of its bugs hide.</p>
+    <ul>
+      <li>Handle missing values deliberately, and record what you did.</li>
+      <li>Split into train, validation and test first. The test set is touched once, at the end.</li>
+      <li>Fit imputation and scaling on train only, then apply to all sets.</li>
+      <li>Encode categoricals, and engineer features that inject domain signal.</li>
+    </ul>
+    <div class="callout"><b>Leakage, the silent killer.</b> Fitting a scaler on the whole dataset before splitting leaks test statistics into training, giving falsely brilliant results that collapse in production. Fit on train, transform everything.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Imputation.</b> Fill missing numbers with the median for robustness, and categories with a dedicated missing label. Dropping rows is fine only when little is missing and it is missing at random.</li>
+      <li><b>Encoding.</b> One-hot for low-cardinality categories, ordinal only when the order is real, and target encoding for high cardinality, which must itself be fit on train only to avoid leakage.</li>
+      <li><b>Scaling.</b> Standardise or normalise for distance-based and gradient-based models. Tree-based models do not need it.</li>
+      <li><b>Use a pipeline.</b> An sklearn Pipeline binds preprocessing to the model, so the same steps fit on train and apply everywhere. That prevents leakage by construction rather than by discipline.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Running transform cells out of order in a notebook, so a scaler ends up fit on all the data. A pipeline removes the chance.</p>
+    <div class="callout"><b>Example.</b> You scale the whole dataset, then split, and the model scores 0.95. In production it scores 0.78, because the scaler had quietly seen the test set. Fitting the scaler inside a pipeline on train only reports an honest 0.80 up front.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Train, validation, test split</dt><dd>Three disjoint sets: fit on train, tune on validation, and touch test once at the very end.</dd>
+      <dt>Data leakage</dt><dd>Information from outside the training set reaching the model, giving results that collapse in production.</dd>
+      <dt>Imputation</dt><dd>Filling missing values deliberately: median for numbers, a dedicated label for categories.</dd>
+      <dt>Encoding</dt><dd>Turning categories into numbers: one-hot for low cardinality, ordinal only when order is real, target encoding (fit on train only) for high cardinality.</dd>
+      <dt>Scaling</dt><dd>Standardising or normalising features for distance- and gradient-based models. Tree models do not need it.</dd>
+      <dt>Fit vs transform</dt><dd>Fit learns statistics from train only; transform applies them to every set.</dd>
+      <dt>Pipeline</dt><dd>A binding of preprocessing to the model so the same steps fit on train and apply everywhere, preventing leakage by construction.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Split first, fit preprocessing on train only, and apply it everywhere. Leakage is the silent killer of honest results, and a pipeline removes the chance by binding the steps to the model rather than relying on your discipline.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a re-runnable pipeline from raw CSV to features, with no leakage.</p>
+    <ol class="steps">
+      <li><div class="st-t">Split first</div><pre><code>from sklearn.model_selection import train_test_split
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)</code></pre></li>
+      <li><div class="st-t">Fit preprocessing on train only</div><pre><code>from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler().fit(Xtr)        # fit on TRAIN only
+Xtr, Xte = scaler.transform(Xtr), scaler.transform(Xte)   # transform both</code></pre><p class="why">Why: the fitted statistics come only from training data, so no information about the test set reaches the model.</p></li>
+      <li><div class="st-t">Encode, engineer, document</div><p>Encode categoricals with unknown handling, add one engineered feature with a one-line justification, and save a data dictionary of every transformation.</p><div class="ck"><b>Checkpoint</b> &nbsp;The script runs end to end from raw.csv with no manual steps, and nothing is fitted before the split.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. In what order do you split and fit preprocessing, and why?</p><button class="reveal">Show answer</button><p class="qa">Split first, then fit preprocessing on train only. Otherwise test statistics leak into training.</p></div>
+    <div class="q"><p class="qq">2. Give one example of data leakage.</p><button class="reveal">Show answer</button><p class="qa">Scaling on the full dataset before splitting, or including a post-outcome field like account_closed_date when predicting churn.</p></div>
+    <div class="q"><p class="qq">3. Why must the test set be used only once?</p><button class="reveal">Show answer</button><p class="qa">Any peeking turns it into a tuning set and inflates the final estimate of real-world performance.</p></div>
+  </div>
+</article>

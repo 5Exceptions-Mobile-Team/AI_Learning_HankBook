@@ -1,0 +1,33 @@
+<article class="lesson" id="cc23" data-stage="production" data-code="CC-23" data-title="Cost and latency at scale" data-domain="Model Selection and Optimization" data-level="L2" data-focus="devops advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-23</div>
+  <h1 class="title">Cost and latency at scale</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Model Selection and Optimization 12%</span><span class="chip">CCDV-F D5</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>At low volume, model choice barely matters. At scale, the difference between Haiku and Opus on 100,000 daily requests is the difference between a rounding error and a significant line item.</p>
+    <h3 class="sub">The cost levers</h3>
+    <dl class="defs">
+      <dt>Prompt caching</dt><dd>Cache the system prompt and static context. Breakeven: the cache write cost is recovered if the same prefix is reused more than ~4 times within the cache TTL.</dd>
+      <dt>Batch API</dt><dd>50% cost reduction for latency-tolerant work. Use for classification, evaluation, data processing &mdash; anything where the user is not waiting.</dd>
+      <dt>Token budgets</dt><dd>Set max_tokens to the minimum needed. A classification task needs 10 tokens, not 4096.</dd>
+      <dt>Model tiering</dt><dd>Route simple tasks to Haiku, complex tasks to Sonnet, and only the most demanding to Opus. Use an eval to prove the cheaper model is good enough.</dd>
+    </dl>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D5 (12%): Finding the dominant cost driver and the lever that addresses it &mdash; caching breakpoints, batch, token budgets.</div>
+    <div class="summary"><b>Summary.</b> Four levers: prompt caching (reuse the prefix), batch API (50% off for async work), token budgets (don&rsquo;t pay for tokens you don&rsquo;t need), and model tiering (route to the cheapest model that passes the eval).</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: optimise cost and latency for a high-volume classification pipeline.</p>
+    <ol class="steps">
+      <li><div class="st-t">Baseline measurement</div><p>Run 100 classification requests on Sonnet and record cost and latency.</p></li>
+      <li><div class="st-t">Apply all four levers</div><p>Enable prompt caching, switch to batch API, set max_tokens to 10, and try Haiku. Record cost and latency for each change.</p></li>
+      <li><div class="st-t">Verify quality holds</div><p>Run the eval suite on each configuration to ensure accuracy stays above your threshold.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;You achieved at least 70% cost reduction while maintaining quality above the threshold.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. You must classify 40,000 support tickets by tomorrow morning. Cost matters and latency does not. Which mechanism fits best?</p><button class="reveal">Show answer</button><p class="qa">The <b>Message Batches API</b>. It gives 50% cost reduction, processes asynchronously, and suits high-volume, latency-tolerant, cost-sensitive work.</p></div>
+    <div class="q"><p class="qq">2. A team uses Opus for every request &ldquo;because quality matters.&rdquo; Their monthly bill is $15,000. What do you recommend?</p><button class="reveal">Show answer</button><p class="qa">Run an eval comparing Haiku and Sonnet against Opus on actual production traffic. Most tasks will pass on a cheaper model. Route only the tasks that need Opus to Opus. Combined with caching and token budgets, the bill could drop 80%+.</p></div>
+    <div class="q"><p class="qq">3. When does prompt caching lose money?</p><button class="reveal">Show answer</button><p class="qa">When the cached prefix is not reused enough times within the cache TTL to recover the write cost. If each request has a unique system prompt, caching adds cost with no benefit.</p></div>
+  </div>
+</article>

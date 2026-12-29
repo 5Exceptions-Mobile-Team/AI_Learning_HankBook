@@ -1,0 +1,67 @@
+<article class="lesson" id="ccapi" data-stage="build" data-code="CC-API" data-title="Calling the model: Messages API, streaming, batches and caching" data-domain="Applications and Integration" data-level="L2" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-API</div>
+  <h1 class="title">Calling the model: Messages API, streaming, batches and caching</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Applications &amp; Integration</span><span class="chip">20% of the exam</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Every AI feature is built on API calls. Knowing the call shapes and when to use each is the Applications and Integration core, the largest slice of the certification. The examples use the Claude Messages API, and the patterns carry to any modern LLM API.</p>
+    <h3 class="sub">The Messages API</h3>
+    <p>One request carries a system prompt, a list of role-tagged messages, and parameters such as max_tokens and temperature. The reply has content blocks and a stop reason. Always branch on the stop reason:</p>
+    <ul>
+      <li><b>end_turn.</b> The model finished normally.</li>
+      <li><b>max_tokens.</b> The output was cut off. Raise the cap or continue the response.</li>
+      <li><b>tool_use.</b> The model is asking for a tool. Your code runs it and returns the result.</li>
+    </ul>
+    <pre><code>r = call(system=SYS, messages=msgs, max_tokens=1024)
+if r.stop_reason == "tool_use":
+    result = run_tool(r)                 # your controller executes it
+    msgs += [assistant(r), tool_result(result)]   # then call again
+elif r.stop_reason == "max_tokens":
+    pass                                 # raise the cap or continue</code></pre>
+    <h3 class="sub">Synchronous, streaming or batch: who is waiting decides</h3>
+    <ul>
+      <li><b>Synchronous.</b> A user waits for the whole answer. Simple, full price, right for most interactive calls.</li>
+      <li><b>Streaming.</b> Set stream to true and read server-sent events, so words appear as they are generated. Same cost, far better perceived latency for a chat UI.</li>
+      <li><b>Batch.</b> Nobody waits now. The Message Batches API processes asynchronously, up to 100,000 requests or 256 MB per batch, most finishing within an hour and all within 24 hours or they expire, at 50 percent of the normal price. Results come back in any order, matched by a custom_id you set. Right for bulk classification, evals and offline generation.</li>
+    </ul>
+    <h3 class="sub">Prompt caching</h3>
+    <p>Resending a large stable prefix on every call, a long system prompt, tool definitions or a document, is the top avoidable cost. A cache_control breakpoint caches that prefix so later calls reuse it. A cache read costs about a tenth of normal input, a 5-minute cache write about 1.25 times input, and a 1-hour write about 2 times. Place the breakpoint on the last block that is identical across requests, and the caching stacks with the batch discount.</p>
+    <pre><code>system = [
+  {"type": "text", "text": SHORT_INSTRUCTIONS},
+  {"type": "text", "text": BIG_STABLE_DOCUMENT,
+   "cache_control": {"type": "ephemeral"}}   # cache this prefix
+]</code></pre>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Stop reason drives control flow.</b> Your agent loop branches on it. tool_use means execute the tool and send a tool_result back, then call again.</li>
+      <li><b>Retries and idempotency.</b> Network calls fail, so retry with backoff and design so a retried request is safe to repeat.</li>
+      <li><b>Minimum cacheable length.</b> Each model has a minimum cacheable prompt length, on the order of a thousand tokens, so caching pays off for large prefixes, not tiny prompts. Check the docs for the exact figure.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> You must classify 40,000 tickets by morning, cost-sensitive and not latency-sensitive. Synchronous one-by-one is slow and full price. A batch with a shared, cached instruction prefix finishes within the day at roughly half the cost. Matching the mechanism to the constraint is exactly what the exam tests.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Messages API</dt><dd>The core call: a system prompt, role-tagged messages and parameters in, content blocks and a stop reason out.</dd>
+      <dt>stop_reason</dt><dd>Why the model stopped: end_turn, max_tokens or tool_use. Your code must branch on it.</dd>
+      <dt>Streaming</dt><dd>Reading the response incrementally over server-sent events for lower perceived latency, at the same cost.</dd>
+      <dt>Message Batches API</dt><dd>Asynchronous bulk processing at 50 percent cost, up to 100,000 requests or 256 MB, within a 24-hour window.</dd>
+      <dt>custom_id</dt><dd>Your identifier on each batch request, used to match unordered results back to inputs.</dd>
+      <dt>Prompt caching</dt><dd>Caching a stable prompt prefix with a cache_control breakpoint so later calls reuse it cheaply.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Build on the Messages API and always branch on the stop reason. Choose synchronous, streaming or batch by who is waiting, and cache large stable prefixes. Batch is half price for work nobody waits on, and caching plus batching together cut cost the most.</div>
+    <p class="src">Figures (50 percent batch discount, up to 100,000 requests or 256 MB per batch, 24-hour window, cache read about 0.1x, 5-minute write about 1.25x, 1-hour write about 2x) are from the Claude docs on batch processing and prompt caching. Confirm current numbers before relying on them.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: run a real bulk task as a batch with a cached prefix, and measure the saving.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick a bulk task</div><p>Choose something with many similar calls sharing a large instruction prefix, such as classifying or summarising a few hundred records.</p></li>
+      <li><div class="st-t">Run it two ways</div><p>Run it synchronously first, then as a batch with the shared prefix marked for caching. Give each request a custom_id.</p></li>
+      <li><div class="st-t">Measure</div><p>Compare wall-clock time and token cost between the two runs, and confirm you matched results by custom_id.</p><div class="ck"><b>Checkpoint</b> &nbsp;The same task done synchronously and as a cached batch, with a measured difference in time and cost.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What are the three stop reasons and what does each require?</p><button class="reveal">Show answer</button><p class="qa">end_turn (done), max_tokens (truncated, raise the cap or continue), and tool_use (run the tool and return a tool_result, then call again).</p></div>
+    <div class="q"><p class="qq">2. When do you choose batch over synchronous or streaming?</p><button class="reveal">Show answer</button><p class="qa">When nobody is waiting for an immediate response and cost matters. Batch is asynchronous and about half price, within a 24-hour window.</p></div>
+    <div class="q"><p class="qq">3. Where do you place a cache_control breakpoint, and why?</p><button class="reveal">Show answer</button><p class="qa">On the last block identical across requests, so later calls read the cached prefix cheaply instead of paying full price to resend it.</p></div>
+    <div class="q"><p class="qq">4. Why set a custom_id on each batch request?</p><button class="reveal">Show answer</button><p class="qa">Because batch results come back in any order, and the custom_id is how you match each result to its input.</p></div>
+  </div>
+</article>

@@ -1,0 +1,35 @@
+<article class="lesson" id="cc22" data-stage="production" data-code="CC-22" data-title="Observability and monitoring" data-domain="Applications and Integration" data-level="L2" data-focus="devops advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-22</div>
+  <h1 class="title">Observability and monitoring</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Applications and Integration 20%</span><span class="chip">CCDV-P D3</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>An AI system in production can degrade silently. Unlike a traditional service crash, quality degradation happens without an error code. The model still returns 200 OK; the answers just get worse.</p>
+    <h3 class="sub">What to observe</h3>
+    <ul>
+      <li><b>Latency.</b> Time-to-first-token and total response time, broken down by model tier and request type.</li>
+      <li><b>Cost.</b> Input and output tokens per request, cache hit rates, batch vs. real-time ratio.</li>
+      <li><b>Quality signals.</b> Automated eval scores on a sample of production traffic, user feedback (thumbs up/down), escalation rates.</li>
+      <li><b>Error rates.</b> API errors, rate limits hit, overloaded responses, timeout rates.</li>
+      <li><b>Context utilisation.</b> Average and peak context window usage. Requests that approach the limit are candidates for compaction or redesign.</li>
+    </ul>
+    <h3 class="sub">Alerting strategy</h3>
+    <p>Set alerts on rate-of-change, not thresholds. A gradual 2% quality drop per week is invisible in daily checks but compounds to a 25% drop in three months. Alert on the trend.</p>
+    <div class="summary"><b>Summary.</b> Observe latency, cost, quality, errors and context utilisation. Alert on trends, not just thresholds. Run automated eval on a sample of production traffic continuously.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: instrument an AI endpoint with production observability.</p>
+    <ol class="steps">
+      <li><div class="st-t">Add structured logging</div><p>Log request metadata, token counts, latency, model tier and cache hit/miss for every API call.</p></li>
+      <li><div class="st-t">Build a dashboard</div><p>Create a simple dashboard showing latency p50/p95, cost per request, and error rate over time.</p></li>
+      <li><div class="st-t">Add quality monitoring</div><p>Run an LLM-as-judge on 5% of production responses and track the score over time.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;You have a live dashboard showing latency, cost, error rate and quality score, with trend alerts configured.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. An AI system has been returning 200 OK for every request, but customer complaints doubled this month. What metric was missing?</p><button class="reveal">Show answer</button><p class="qa"><b>Quality monitoring.</b> API status codes only tell you the model responded, not whether the response was good. Automated eval scores on production traffic would have caught the degradation.</p></div>
+    <div class="q"><p class="qq">2. Why should you alert on rate-of-change rather than fixed thresholds?</p><button class="reveal">Show answer</button><p class="qa">A slow, steady degradation stays below any fixed threshold but compounds over time. Rate-of-change alerts catch trends before they become visible problems.</p></div>
+    <div class="q"><p class="qq">3. Your prompt caching hit rate dropped from 85% to 40% overnight. What happened and what is the impact?</p><button class="reveal">Show answer</button><p class="qa">Likely a prompt change invalidated the cache, or traffic patterns shifted. Impact: cost roughly doubles for cache-eligible requests, and latency increases for the first token. Check whether a deployment changed the system prompt.</p></div>
+  </div>
+</article>

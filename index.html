@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Expertise &amp; Certification Platform</title>
+<meta name="description" content="AI Expertise and Certification Platform for organizational employee training. Covers Claude AI certifications, production AI, prompt engineering, agents, MCP, and role-based learning tracks.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="app">
+  <button class="iconbtn menu" id="menuBtn" aria-label="Menu">&#9776;</button>
+  <div class="brand" id="brandHome"><span class="dot">AI</span><span>AI Expertise &amp; Certification</span></div>
+  <div class="hdr-progress"><div class="track"><i id="pbar"></i></div><b id="ppct">0%</b></div>
+  <div class="hdr-right">
+    <select class="role" id="roleSel" title="Highlight a role path">
+      <option value="all">All learners</option>
+      <option value="appweb">App &amp; Web</option>
+      <option value="devops">DevOps &amp; SRE</option>
+      <option value="qa">QA &amp; Test</option>
+      <option value="advanced">Advanced</option>
+    </select>
+    <button class="iconbtn" id="themeBtn" title="Toggle theme">&#9680;</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+<aside class="side">
+  <input class="search" id="search" placeholder="Search lessons">
+  <nav id="nav"></nav>
+</aside>
+<main class="content" id="content">
+  <div id="homeContainer"></div>
+  <div id="moduleContainer"></div>
+</main>
+</div>
+<div class="lessonnav" id="lessonnav">
+  <a class="navbtn" id="prevBtn">&larr; Previous</a>
+  <button class="navbtn mark" id="markBtn">Mark complete</button>
+  <a class="navbtn" id="nextBtn">Next &rarr;</a>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

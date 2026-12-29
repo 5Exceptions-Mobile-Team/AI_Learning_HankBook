@@ -1,0 +1,45 @@
+<article class="lesson" id="do04" data-stage="dotrack" data-code="DO-04" data-title="Reliability: drift, fallbacks, capacity" data-domain="12" data-level="L3" data-focus="devops">
+  <div class="crumb">AI-native DevOps &amp; SRE &middot; L3 &middot; DO-04</div>
+  <h1 class="title">AIOps: anomaly detection and alert-noise reduction</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build tooling</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Alert fatigue is a silent reliability risk. When every page is noise, the real one gets missed. AI and simple ML help you cut the noise and surface the signal that matters.</p>
+    <ul>
+      <li><b>Correlate, do not multiply.</b> One root cause often fires twenty alerts. Group related alerts into a single incident.</li>
+      <li><b>Summarise the storm.</b> Have AI turn a burst of alerts and logs into one plain-language situation report.</li>
+      <li><b>Detect the unusual.</b> Baseline normal behaviour and flag genuine anomalies, rather than firing on a fixed threshold that cries wolf.</li>
+      <li><b>Tune for signal.</b> Use the history of which alerts were actioned to suppress the ones that never matter.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Cluster alerts by similarity.</b> Embeddings over alert text group a storm into its few underlying causes, the same technique QA uses for failures.</li>
+      <li><b>Keep humans deciding.</b> AI ranks and groups, but a human still owns whether to page and act.</li>
+      <li><b>Measure the noise cut.</b> Track pages per week and the share that were actionable, before and after.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A network blip fires 40 alerts across services. The grouper collapses them into one incident with a summary naming the shared dependency, so the on-call sees a single clear page instead of a 40-line pager storm.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Alert fatigue</dt><dd>When most pages are noise, so the real incident is missed. A silent reliability risk.</dd>
+      <dt>Alert correlation</dt><dd>Grouping the many alerts from one root cause into a single incident.</dd>
+      <dt>Anomaly detection</dt><dd>Baselining normal behaviour and flagging genuine deviations rather than firing on a fixed threshold.</dd>
+      <dt>Embedding clustering</dt><dd>Grouping alerts by similarity of their text, the same technique QA uses for failures.</dd>
+      <dt>Noise-reduction metric</dt><dd>Pages per week and the share that were actionable, tracked before and after.</dd>
+      <dt>Human decides</dt><dd>AI ranks and groups; a person still owns whether to page and act.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Alert noise is a reliability risk because the real page drowns. Correlate related alerts into one incident, summarise the storm, detect true anomalies instead of fixed thresholds, and measure the noise you cut. AI ranks and groups; the engineer still decides.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a helper that reduces a batch of alerts to the signal.</p>
+    <ol class="steps">
+      <li><div class="st-t">Gather alerts</div><p>Take a real or sample burst of alerts with timestamps and messages.</p></li>
+      <li><div class="st-t">Group and summarise</div><p>Cluster related alerts and have AI produce one situation report per group.</p></li>
+      <li><div class="st-t">Measure the cut</div><p>Compare the raw alert count to the grouped incidents and note the reduction in noise.</p><div class="ck"><b>Checkpoint</b> &nbsp;A burst of alerts reduced to a few summarised incidents, with the noise-reduction number logged.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why is alert noise a reliability risk?</p><button class="reveal">Show answer</button><p class="qa">When most alerts are noise, the real incident is missed in the storm.</p></div>
+    <div class="q"><p class="qq">2. How can AI cut the noise?</p><button class="reveal">Show answer</button><p class="qa">By correlating related alerts into one incident and summarising the storm into a clear report.</p></div>
+    <div class="q"><p class="qq">3. What does a human still own?</p><button class="reveal">Show answer</button><p class="qa">The decision to page and act. AI ranks and groups, the engineer decides.</p></div>
+  </div>
+</article>

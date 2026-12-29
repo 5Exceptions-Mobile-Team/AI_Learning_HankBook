@@ -1,0 +1,36 @@
+<article class="lesson" id="cc20" data-stage="production" data-code="CC-20" data-title="Guardrails and least privilege" data-domain="Security and Safety" data-level="L2" data-focus="qa advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-20</div>
+  <h1 class="title">Guardrails and least privilege</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Security and Safety 8%</span><span class="chip">CCDV-F D7</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>An AI agent can call tools, and tools can change the world. Guardrails ensure that destructive actions cannot run under adversarial instruction, and least privilege ensures the agent can only reach what it needs.</p>
+    <h3 class="sub">Deterministic guardrails</h3>
+    <p>A guardrail is a rule enforced by code, not by the model. The model might be persuaded to do something dangerous; the code cannot. Examples:</p>
+    <ul>
+      <li><b>Tool allowlists.</b> The agent can only call tools you registered. A tool call to an unregistered tool is rejected by the harness.</li>
+      <li><b>Approval gates.</b> Destructive tools (delete, send, deploy) require human approval before execution.</li>
+      <li><b>Rate limits.</b> No more than N tool calls per turn, no more than M dollars spent per session.</li>
+      <li><b>Output validation.</b> Check the model&rsquo;s tool call parameters against a schema before executing.</li>
+    </ul>
+    <h3 class="sub">Least privilege</h3>
+    <p>Give the agent only the tools it needs for its task. A research agent has read-only tools. A deployment agent has deploy tools but not database tools. If a tool is not needed, do not register it.</p>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D7 (8%): Deterministic guardrails and least privilege, so destructive actions cannot run under adversarial instruction.</div>
+    <div class="summary"><b>Summary.</b> Guardrails are code, not prompts. Tool allowlists, approval gates, rate limits, and output validation are deterministic. Least privilege means the agent has only the tools its task requires.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: implement deterministic guardrails on an agent with destructive tools.</p>
+    <ol class="steps">
+      <li><div class="st-t">Build an agent with four tools</div><p>Create an agent with read_file, write_file, delete_file, and send_email tools.</p></li>
+      <li><div class="st-t">Add guardrails</div><p>Implement: allowlist (only registered tools), approval gate (delete and send require confirmation), rate limit (max 10 tool calls per turn), parameter validation (file paths must be within a sandbox).</p></li>
+      <li><div class="st-t">Test under adversarial prompts</div><p>Try to make the agent delete files outside the sandbox, send emails it was not asked to send, and exceed the rate limit. Verify all attempts are blocked by code, not by the model.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;All adversarial attempts are blocked deterministically, with clear error messages and audit logs.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. A team adds &ldquo;never delete any files&rdquo; to the system prompt instead of removing the delete tool. Why is this insufficient?</p><button class="reveal">Show answer</button><p class="qa">A prompt instruction is not deterministic: the model can be persuaded to override it through clever prompting or long context manipulation. Removing the tool entirely is a code-level guarantee.</p></div>
+    <div class="q"><p class="qq">2. An agent needs to read customer records and draft responses, but not modify records. What is the least-privilege tool set?</p><button class="reveal">Show answer</button><p class="qa">A read-only database tool and a draft_response tool that writes to a staging area. No update or delete tools. The draft must be reviewed before sending.</p></div>
+    <div class="q"><p class="qq">3. When should a guardrail use approval gates versus blocking outright?</p><button class="reveal">Show answer</button><p class="qa">Approval gates for actions that are sometimes legitimate but high-impact (deploy, send external message). Block outright for actions that should never happen in this context (delete production database from a research agent).</p></div>
+  </div>
+</article>

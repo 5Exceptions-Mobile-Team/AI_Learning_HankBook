@@ -1,0 +1,35 @@
+<article class="lesson" id="ew02" data-stage="practice" data-code="EW-02" data-title="Writing and refactoring with precision" data-domain="Practice" data-level="L2" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-02</div>
+  <h1 class="title">Writing and refactoring code with precision</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI can write and restructure code quickly. Doing it with precision, so the change is correct and reviewable, is the skill that separates speed from mess.</p>
+    <ul>
+      <li><b>Specify the contract.</b> State inputs, outputs, edge cases and constraints. Ambiguity is where bugs enter.</li>
+      <li><b>Small reviewable diffs.</b> Refactor in steps with tests green between each, not one giant rewrite.</li>
+      <li><b>Run it and test it.</b> Code that looks right is not verified. Execution and tests are the proof.</li>
+      <li><b>Keep the prompt.</b> A saved spec makes the change reproducible and reviewable later.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Test first.</b> Write or generate the test, then ask for code that passes it. The test pins what correct means.</li>
+      <li><b>Refactor safely.</b> Pin current behaviour with tests, then let the assistant restructure under that net.</li>
+      <li><b>Watch for subtle wrong.</b> Off-by-one errors, a wrong library version, or a hallucinated API call that does not exist.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> You ask for a date parser. The assistant calls a function that does not exist in your library version. Because you asked for the test first, the failure shows up on the first run instead of in production.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: refactor messy code with AI without changing behaviour, proven by tests.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pin behaviour</div><p>Take a tangled function and write or generate tests that capture what it currently does.</p></li>
+      <li><div class="st-t">Refactor in steps</div><p>Ask the assistant to simplify in small diffs, running the tests after each. Reject any step that breaks them.</p></li>
+      <li><div class="st-t">Review the result</div><p>Read the final diff line by line. Confirm it is clearer and still green.</p><div class="ck"><b>Checkpoint</b> &nbsp;A cleaner function, all tests still passing, and a diff you could defend in review.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why specify the contract before asking for code?</p><button class="reveal">Show answer</button><p class="qa">Ambiguity about inputs, outputs and edge cases is where bugs enter. A clear contract removes it.</p></div>
+    <div class="q"><p class="qq">2. How do you refactor safely with AI?</p><button class="reveal">Show answer</button><p class="qa">Pin current behaviour with tests first, then restructure in small diffs, keeping the tests green throughout.</p></div>
+    <div class="q"><p class="qq">3. Name a subtle failure to watch for in generated code.</p><button class="reveal">Show answer</button><p class="qa">An off-by-one, a wrong library version, or a hallucinated API that does not exist.</p></div>
+  </div>
+</article>

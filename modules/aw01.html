@@ -1,0 +1,49 @@
+<article class="lesson" id="aw01" data-stage="aw" data-code="AW-01" data-title="Advanced retrieval" data-domain="6" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-01</div>
+  <h1 class="title">Advanced retrieval that survives a real corpus</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 6</span><span class="chip">Advanced RAG</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Naive vector search is enough for a demo and fails on a real corpus. Keywords, acronyms, exact codes and large document sets all defeat pure embeddings. L3 retrieval layers several techniques and measures each one.</p>
+    <ul>
+      <li><b>Hybrid search.</b> Combine keyword scoring with vector similarity. Keywords catch exact terms, vectors catch meaning.</li>
+      <li><b>Reranking.</b> Retrieve a wide set cheaply, then reorder the top candidates with a precise cross-encoder before they reach the model.</li>
+      <li><b>Query rewriting.</b> Expand or decompose a vague or multi-part question into better retrieval queries.</li>
+      <li><b>Metadata filtering.</b> Restrict retrieval by source, date or permission before ranking, which also enforces access control.</li>
+    </ul>
+    <div class="callout"><b>Measure retrieval on its own.</b> Use recall at k and mean reciprocal rank on a labelled query set. If the right chunk is not retrieved, no amount of prompting fixes the answer.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Fuse the signals.</b> Reciprocal rank fusion merges a keyword ranking and a vector ranking into one list without tuning weights, a strong and simple hybrid default.</li>
+      <li><b>Two-stage retrieval.</b> A fast bi-encoder recalls a wide set, then a slower cross-encoder reranker reads each query and candidate together to reorder the top few precisely.</li>
+      <li><b>Transform the query.</b> Multi-query expands one question into several phrasings, HyDE drafts a hypothetical answer and retrieves against it, and decomposition splits a multi-part question into separate retrievals.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A user searches for the literal error code TS2345. Pure vector search returns generic TypeScript pages, but hybrid search surfaces the exact error because the keyword leg matches TS2345, and the reranker then lifts the precise fix to the top.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Hybrid search</dt><dd>Combining keyword scoring with vector similarity so exact terms and meaning both count.</dd>
+      <dt>Reranking</dt><dd>Reordering a wide cheap recall with a precise cross-encoder before the context reaches the model.</dd>
+      <dt>Bi-encoder vs cross-encoder</dt><dd>A fast bi-encoder recalls many candidates; a slower cross-encoder reads query and candidate together to reorder precisely.</dd>
+      <dt>Reciprocal rank fusion</dt><dd>Merging a keyword ranking and a vector ranking into one list without tuning weights.</dd>
+      <dt>Query rewriting</dt><dd>Transforming the query: multi-query phrasings, HyDE, or decomposition of a multi-part question.</dd>
+      <dt>Metadata filtering</dt><dd>Restricting retrieval by source, date or permission before ranking, which also enforces access control.</dd>
+      <dt>Recall@k and MRR</dt><dd>Whether the right chunk was retrieved, and how highly it ranked.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Naive vector search fails on a real corpus. Layer hybrid search, two-stage retrieve-then-rerank, query rewriting and metadata filtering, and measure each with recall at k and MRR on a labelled set. Fix retrieval before touching the prompt.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: add hybrid search and reranking to your Core RAG and prove the lift with numbers.</p>
+    <ol class="steps">
+      <li><div class="st-t">Measure the baseline</div><p>Build a labelled set of queries with their correct chunk, then compute recall at 5 for your current vector-only retrieval.</p></li>
+      <li><div class="st-t">Add reranking</div><pre><code>def rerank(query, hits, score, k=5):
+    ranked = sorted(hits, key=lambda h: score(query, h["text"]), reverse=True)
+    return ranked[:k]   # precise reorder of a cheap wide recall</code></pre><p class="why">Why: a wide cheap recall followed by a precise rerank beats trying to get the single query perfect.</p></li>
+      <li><div class="st-t">Add keyword fusion and re-measure</div><p>Blend a keyword score with the vector score, then recompute recall at 5. Keep each change only if the number improves.</p><div class="ck"><b>Checkpoint</b> &nbsp;A recall-at-5 table for vector only, plus rerank, plus hybrid, showing the lift.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why does pure vector search miss exact codes or acronyms?</p><button class="reveal">Show answer</button><p class="qa">Embeddings capture meaning, not exact tokens, so a rare literal string has no strong semantic signal. Keyword search catches it.</p></div>
+    <div class="q"><p class="qq">2. What is the retrieve-wide-then-rerank pattern?</p><button class="reveal">Show answer</button><p class="qa">Fetch many candidates cheaply, then reorder the top ones with a precise but costlier reranker before generation.</p></div>
+    <div class="q"><p class="qq">3. Why measure retrieval separately from the answer?</p><button class="reveal">Show answer</button><p class="qa">If the correct context is never retrieved, the generation cannot be right, so the two failures need separate metrics.</p></div>
+  </div>
+</article>

@@ -1,0 +1,44 @@
+<article class="lesson" id="blueprint" data-stage="start" data-code="GUIDE" data-title="Certification blueprint" data-domain="All" data-level="L1" data-focus="">
+  <div class="crumb">Get started &middot; Certification blueprint</div>
+  <h1 class="title">Certification blueprint, and how this course maps to it</h1>
+  <div class="meta"><span class="chip">Orientation</span><span class="chip">Reference</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Blueprint</button><button class="tab" data-target="lab">Course mapping</button><button class="tab" data-target="quiz">How it is tested</button></div>
+  <div class="panel lesson-panel show">
+    <p>This course is built to the shape of the AI engineering certification. The exam is less about recall and more about choosing the right mechanism for a stated constraint. The wrong answers are usually plausible mechanisms that fail that constraint, so the skill being tested is judgement, not memory.</p>
+    <h3 class="sub">The eight domains</h3>
+    <table class="wt">
+      <tr><th>Domain</th><th>Weight</th></tr>
+      <tr><td>Applications and Integration</td><td class="n">20%</td></tr>
+      <tr><td>Agents and Workflows</td><td class="n">17%</td></tr>
+      <tr><td>Prompt and Context Engineering</td><td class="n">15%</td></tr>
+      <tr><td>Model Selection and Optimization</td><td class="n">12%</td></tr>
+      <tr><td>Eval, Testing and Debugging</td><td class="n">10%</td></tr>
+      <tr><td>Tools and MCP</td><td class="n">10%</td></tr>
+      <tr><td>Claude Code</td><td class="n">8%</td></tr>
+      <tr><td>Security and Safety</td><td class="n">8%</td></tr>
+    </table>
+    <h3 class="sub">Levels</h3>
+    <p>The program runs from Associate through Developer to Architect, each with a Foundations and a Professional tier. This course takes you through the Foundations material and into role depth for the Professional tiers.</p>
+    <div class="summary"><b>Summary.</b> Eight weighted domains, led by Applications and Integration, Agents and Workflows, and Prompt and Context Engineering. Study by matching mechanisms to constraints, not by memorising facts.</div>
+    <p class="src">Domain weights here follow community study guides tracking the blueprint revised in December 2026. Confirm them against the current official exam guide before relying on them.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Where each domain is taught in this course.</p>
+    <ul>
+      <li><b>Applications and Integration.</b> The Core build and operate stages, and the AI-native Developer track.</li>
+      <li><b>Agents and Workflows.</b> CC-12 Agents, CC-12+ Designing agentic systems for your niche, and CC-SK Agent Skills.</li>
+      <li><b>Prompt and Context Engineering.</b> The Core prompt and context lessons, and EW-01 on steering an assistant.</li>
+      <li><b>Model Selection and Optimization.</b> The Core model and production-economics lessons.</li>
+      <li><b>Eval, Testing and Debugging.</b> The Core evaluation lesson, EW-04 Testing, and the AI-native QA track.</li>
+      <li><b>Tools and MCP.</b> CC-12 Agents and CC-SK Agent Skills.</li>
+      <li><b>Claude Code.</b> The AI-native practice track, EW-01 to EW-07, and the Developer track.</li>
+      <li><b>Security and Safety.</b> The Core security and responsible-AI lessons, and the practice-track guardrails.</li>
+    </ul>
+    <div class="ck"><b>Checkpoint</b> &nbsp;You can name the eight domains and point to where each is covered.</div>
+  </div>
+  <div class="panel quiz-panel">
+    <p>Most items are single scenarios with four options, one clearly best. The distractors are real mechanisms that fail the constraint in the scenario, so you win by elimination against the constraint, not by recall.</p>
+    <div class="q"><p class="qq"><b>Sample item.</b> You must classify 40,000 support tickets by tomorrow morning. Cost matters and latency does not. Which fits best? (A) stream them one at a time, (B) the Message Batches API, (C) a larger model called synchronously, (D) fine-tune a model first.</p><button class="reveal">Show answer</button><p class="qa"><b>B.</b> Batch processing suits high-volume, latency-tolerant, cost-sensitive work. A and C cost more and run slower at volume, and D is unnecessary for a task you can prompt. The exam rewards matching the mechanism to the stated constraint.</p></div>
+    <div class="q"><p class="qq"><b>Sample item.</b> Your agent loop calls the model and gets back a response with stop reason tool_use. What must your code do next?</p><button class="reveal">Show answer</button><p class="qa">Execute the requested tool, then send its result back to the model to continue the loop. The model does not run tools itself. Your controller does, and feeds the observation back.</p></div>
+  </div>
+</article>

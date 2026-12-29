@@ -1,0 +1,35 @@
+<article class="lesson" id="ew03" data-stage="practice" data-code="EW-03" data-title="Debugging and understanding code with AI" data-domain="Practice" data-level="L1" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-03</div>
+  <h1 class="title">Debugging and understanding code with AI</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Debugging and reading unfamiliar code are where an assistant saves the most time, if you use it as a hypothesis engine rather than a blind fixer.</p>
+    <ul>
+      <li><b>Give it the evidence.</b> Paste the error, the stack trace and the relevant code. Assistants are strong at reading tracebacks.</li>
+      <li><b>Understand before you change.</b> Ask it to explain unfamiliar code or a confusing function first.</li>
+      <li><b>Hypothesise, then verify.</b> Have it propose causes, then confirm with a test or a log, not blind edits.</li>
+      <li><b>Trust reality over the model.</b> It can be wrong about your specific setup, so the running code is the final word.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Rubber-duck at scale.</b> Explaining the bug to the assistant forces the clarity that often reveals the cause yourself.</li>
+      <li><b>Bisect with it.</b> Use it to narrow where the fault is, by reasoning about which change or input triggers it.</li>
+      <li><b>Map a new codebase.</b> Ask for the entry points, the data flow and the key modules before you dive in.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A test is flaky. You paste the test and its fixture. The assistant spots a shared mutable default argument that leaks state between runs, and you confirm the fix with a single re-run.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: practise the hypothesis-test loop instead of blind trial and error.</p>
+    <ol class="steps">
+      <li><div class="st-t">Reproduce the bug</div><p>Take a piece of code with a planted or real bug and get it failing reliably.</p></li>
+      <li><div class="st-t">Ask for hypotheses</div><p>Paste the error and code, and ask the assistant for the two or three most likely causes, ranked.</p></li>
+      <li><div class="st-t">Verify one at a time</div><p>Confirm or rule out each with a targeted test or log before editing. Record which hypothesis was right.</p><div class="ck"><b>Checkpoint</b> &nbsp;A fixed bug and a short log of the hypotheses you tested and how you confirmed the cause.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What should you paste when asking for debugging help?</p><button class="reveal">Show answer</button><p class="qa">The error message, the stack trace and the relevant code, so the assistant has the evidence.</p></div>
+    <div class="q"><p class="qq">2. Why treat its answer as a hypothesis?</p><button class="reveal">Show answer</button><p class="qa">It can be wrong about your specific setup, so you confirm with a test or a log before trusting it.</p></div>
+    <div class="q"><p class="qq">3. How can AI help in an unfamiliar codebase?</p><button class="reveal">Show answer</button><p class="qa">By mapping entry points, data flow and key modules, and explaining confusing code before you change it.</p></div>
+  </div>
+</article>

@@ -1,0 +1,35 @@
+<article class="lesson" id="ew01" data-stage="practice" data-code="EW-01" data-title="Working with an AI coding assistant" data-domain="Practice" data-level="L1" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-01</div>
+  <h1 class="title">Working with an AI coding assistant</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Before you build AI, you learn to work with it every day. An AI coding assistant is the single biggest lever on an engineer's output right now, but only for those who drive it well. This module is how to drive it.</p>
+    <ul>
+      <li><b>The mental model.</b> Treat the assistant as a fast, well-read junior who remembers nothing about your codebase unless you tell it, and who is confident even when wrong.</li>
+      <li><b>Context is everything.</b> A vague prompt gives vague code. Give it the relevant files, the constraints and the goal, and the output changes completely.</li>
+      <li><b>Work in small steps.</b> Ask for a diff you can read and verify, not a 500-line rewrite you cannot.</li>
+      <li><b>You own the output.</b> The assistant drafts, you review, run and test. Precision is your job, not the model's.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Three modes.</b> Inline autocomplete for local edits, chat for explaining and reasoning, and agentic mode for multi-file edits and running commands. Match the mode to the task.</li>
+      <li><b>How to steer.</b> Name the files, paste the error, show an example from your own codebase, and state the style. The more grounded the context, the better the result.</li>
+      <li><b>When not to use it.</b> A trivial change is faster by hand, and security-critical logic is something you must reason through yourself rather than accept on trust.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> Asked only to add caching, the assistant invents a new library. Given your existing cache module and told to use the Cache class in services/cache.py, it writes a 12-line diff that fits your code and passes your tests.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: feel how context changes output, and build the habit of verifying.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick a small real task</div><p>Choose a change in a project you know, such as adding a parameter or handling an error case.</p></li>
+      <li><div class="st-t">Prompt it three ways</div><p>First with a bare one-line request, then with the relevant file and constraints pasted in, then by also asking for a test. Keep all three outputs.</p></li>
+      <li><div class="st-t">Compare and verify</div><p>Run each result. Note how context and the test changed quality, and which version you would actually ship.</p><div class="ck"><b>Checkpoint</b> &nbsp;A short write-up showing the three outputs and why the grounded, tested one won.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why does the same request give better code with context?</p><button class="reveal">Show answer</button><p class="qa">The assistant has no memory of your codebase. Relevant files, constraints and examples let it fit your code instead of inventing its own.</p></div>
+    <div class="q"><p class="qq">2. Who is responsible for correctness of AI-written code?</p><button class="reveal">Show answer</button><p class="qa">You are. The assistant drafts, you review, run and test before it ships.</p></div>
+    <div class="q"><p class="qq">3. Name one task where you should not use the assistant.</p><button class="reveal">Show answer</button><p class="qa">A trivial change faster by hand, or security-critical logic you must reason through yourself.</p></div>
+  </div>
+</article>

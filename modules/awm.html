@@ -1,0 +1,45 @@
+<article class="lesson" id="awm" data-stage="aw" data-code="AW-M" data-title="AI-native mobile: iOS, Android and cross-platform" data-domain="10" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-M</div>
+  <h1 class="title">AI-native mobile: iOS, Android and cross-platform</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Mobile</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Putting AI into a mobile app adds constraints a server never faces: flaky networks, limited battery and memory, store review, and stricter privacy expectations. AI-native mobile means designing for those from the start.</p>
+    <ul>
+      <li><b>On-device or cloud.</b> A small on-device model gives privacy, offline use and no per-call cost but limited capability. A cloud call is far more capable but needs connectivity and costs tokens. Many apps use both.</li>
+      <li><b>Platform realities.</b> iOS offers Core ML and has strict App Store review of AI content, Android spans a huge range of hardware with tight background limits, and cross-platform stacks like React Native or Flutter bridge to each.</li>
+      <li><b>Mobile UX.</b> Stream so the app feels alive on a slow connection, mind token cost on mobile data, and never block the UI thread on a model call.</li>
+      <li><b>Store and privacy rules.</b> Disclose AI features, handle user data per the platform rules, and expect review of what the AI can produce.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Degrade offline.</b> Detect connectivity and fall back to an on-device model or a cached result when the network is gone.</li>
+      <li><b>Hybrid routing.</b> Simple requests on-device, hard ones to the cloud, which saves cost and protects privacy.</li>
+      <li><b>Battery and memory.</b> Batch and cache to avoid repeated calls, and keep large models off low-end devices.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A notes app summarises on-device when offline, giving a quick local summary with no data leaving the phone, and switches to a richer cloud summary when connected. The user always gets something, and private notes stay private.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>On-device vs cloud</dt><dd>A small local model (private, offline, free per call, limited) versus a cloud call (capable, needs connectivity, costs tokens).</dd>
+      <dt>Hybrid routing</dt><dd>Handling simple requests on-device and hard ones in the cloud, to save cost and protect privacy.</dd>
+      <dt>Offline degradation</dt><dd>Detecting lost connectivity and falling back to an on-device model or a cached result.</dd>
+      <dt>Core ML</dt><dd>Apple's on-device model runtime on iOS.</dd>
+      <dt>Store review</dt><dd>Platform review of AI features and content, with required disclosures and data rules.</dd>
+      <dt>UI thread</dt><dd>The thread that draws the app; a model call must run off it or the app freezes.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Mobile AI faces constraints a server never does: flaky networks, battery, store review and privacy. Choose on-device or cloud by the task, route hybrid, degrade gracefully offline, keep calls off the UI thread, and disclose what the AI does and what data leaves the device.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: add an AI feature to a mobile or cross-platform screen that survives a bad network.</p>
+    <ol class="steps">
+      <li><div class="st-t">Add the feature</div><p>Wire an AI action, such as summarise or suggest, into one screen, streaming the result into the UI.</p></li>
+      <li><div class="st-t">Handle offline</div><p>Detect no connectivity and fall back to an on-device model or a cached response instead of an error.</p></li>
+      <li><div class="st-t">Respect the platform</div><p>Keep the call off the UI thread, note the data that leaves the device, and write the disclosure the store would expect.</p><div class="ck"><b>Checkpoint</b> &nbsp;A mobile AI feature that streams online, degrades gracefully offline, and has a clear privacy note.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. When is an on-device model the right choice?</p><button class="reveal">Show answer</button><p class="qa">When you need privacy, offline use or no per-call cost, and the task is simple enough for a small model.</p></div>
+    <div class="q"><p class="qq">2. Why must a model call stay off the UI thread?</p><button class="reveal">Show answer</button><p class="qa">It is slow and variable, so blocking the UI thread freezes the app. Run it async and stream the result.</p></div>
+    <div class="q"><p class="qq">3. Give one mobile-specific concern a server does not have.</p><button class="reveal">Show answer</button><p class="qa">Any of offline connectivity, battery and memory limits, store review of AI content, or on-device privacy.</p></div>
+  </div>
+</article>

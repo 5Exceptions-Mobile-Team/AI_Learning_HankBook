@@ -1,0 +1,53 @@
+<article class="lesson" id="cc13" data-stage="operate" data-code="CC-13" data-title="Serving, deployment and MLOps" data-domain="11-12" data-level="L2" data-hours="10h" data-focus="devops">
+  <div class="crumb">Stage 4 &middot; Operate &amp; assure &middot; CC-13</div>
+  <h1 class="title">Serving, deployment and MLOps basics</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domains 11, 12</span><span class="chip">10 hours</span><span class="chip">ISO 42001</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Running an AI system reliably is most of the real work. Unlike ordinary software, an AI system can get worse over time with no code change at all, because the world shifts away from its training.</p>
+    <ul>
+      <li>Package the service in a container. Secrets come from the environment, never baked into the image.</li>
+      <li>Version everything that affects output: prompt, model, retrieval index and parameters. If you cannot name the version that produced an answer, you cannot debug it.</li>
+      <li>Monitor cost, latency and quality. Quality is the hard one, because there is no exception when an answer is simply worse.</li>
+      <li>Drift is the world moving away from your build-time assumptions. Define the retraining or review trigger in advance.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Deploy safely.</b> A canary sends a small slice of traffic to the new version, blue-green keeps the old version ready for instant rollback, and shadow runs the new version silently alongside the old to compare before switching.</li>
+      <li><b>Two kinds of monitoring.</b> Operational covers latency, error rate and cost. Quality covers whether answers are still good. Most teams have the first and forget the second.</li>
+      <li><b>Drift types.</b> Data drift is the inputs changing, concept drift is the right answer changing. Both degrade a static model, and only monitoring reveals them.</li>
+      <li><b>Reproducibility.</b> Pin the versions of prompt, model, index and parameters, so any past answer can be recreated and debugged.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Monitoring only uptime. A service that is fully up can still be giving steadily worse answers with no alarm.</p>
+    <div class="callout"><b>Example.</b> No code changed for three months, yet complaints rise. A new product line appeared that the model never saw. That is concept drift, invisible to uptime monitoring and caught only because quality was tracked.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Containerisation</dt><dd>Packaging the service and its dependencies into one image, with secrets from the environment, not baked in.</dd>
+      <dt>Versioning</dt><dd>Pinning prompt, model, retrieval index and parameters, so any past answer can be reproduced.</dd>
+      <dt>Canary</dt><dd>Sending a small slice of traffic to a new version before a full rollout.</dd>
+      <dt>Blue-green</dt><dd>Keeping the old version live beside the new for instant rollback.</dd>
+      <dt>Shadow deployment</dt><dd>Running a new version silently alongside the old to compare before switching.</dd>
+      <dt>Operational vs quality monitoring</dt><dd>Latency, errors and cost versus whether answers are still good. Most teams forget the second.</dd>
+      <dt>Data drift vs concept drift</dt><dd>The inputs changing versus the right answer changing. Both degrade a static model.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Running AI reliably is most of the work. Containerise, version everything that affects output, and monitor quality as well as uptime, because an AI system can get worse with no code change. Deploy with canary, blue-green or shadow so you can always roll back, and define the drift trigger in advance.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: containerise your service, monitor it, and prove a rollback.</p>
+    <ol class="steps">
+      <li><div class="st-t">Version the config</div><p>Put prompt, model and index versions in one config file the service reads at start.</p></li>
+      <li><div class="st-t">Log the signals</div><p>Record cost, latency and a quality signal per request, each tagged with the active version.</p></li>
+      <li><div class="st-t">Containerise and roll back</div><pre><code>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["uvicorn", "service:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre><div class="ck"><b>Checkpoint</b> &nbsp;The container answers requests, you roll back by switching the config, and your drift plan names a concrete trigger.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why can an AI system degrade with no code change?</p><button class="reveal">Show answer</button><p class="qa">Drift: the real-world data moves away from what the model was built on.</p></div>
+    <div class="q"><p class="qq">2. What must you version for a RAG system, and why?</p><button class="reveal">Show answer</button><p class="qa">Prompt, model, index and parameters, so you can reproduce and debug any past answer.</p></div>
+    <div class="q"><p class="qq">3. Why is quality the hardest thing to monitor?</p><button class="reveal">Show answer</button><p class="qa">A worse answer throws no error, so you need an explicit quality signal to see it.</p></div>
+  </div>
+</article>

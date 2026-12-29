@@ -1,0 +1,44 @@
+<article class="lesson" id="qa03" data-stage="qatrack" data-code="QA-03" data-title="LLM-as-judge and automated scoring" data-domain="15" data-level="L3" data-focus="qa">
+  <div class="crumb">AI-native QA &middot; L3 &middot; QA-03</div>
+  <h1 class="title">Intelligent triage and flaky-test analysis</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build tooling</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Triage is where QA time leaks away. A red CI run with 200 failures is usually a handful of causes. AI tooling can collapse that noise so you act on patterns, not individual lines.</p>
+    <ul>
+      <li><b>Cluster failures.</b> Embed failure messages and group similar ones, so 200 reds become a few root causes.</li>
+      <li><b>Summarise the cause.</b> Have AI read the logs and stack traces for a cluster and propose the likely cause.</li>
+      <li><b>Spot flakiness.</b> Detect tests that pass and fail without a code change, and diagnose the shared-state or timing cause.</li>
+      <li><b>Deduplicate reports.</b> Match new bug reports against existing ones to stop duplicate tickets.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Embeddings for grouping.</b> Cosine similarity over failure text is a cheap, effective clusterer, straight from the Core maths lesson.</li>
+      <li><b>AI suggests, human confirms.</b> A proposed root cause is a hypothesis to verify, not a verdict to act on blindly.</li>
+      <li><b>Feed it signal.</b> The more context, logs, diffs and history, the sharper the triage.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> 300 failing CI runs cluster into four root causes. Three are one real bug each, and the fourth is a flaky fixture that shares state between tests. Triage that was an afternoon becomes ten minutes.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Failure clustering</dt><dd>Embedding failure messages and grouping similar ones so many reds become a few causes.</dd>
+      <dt>Root-cause summary</dt><dd>AI reading a cluster's logs and traces to propose the likely cause.</dd>
+      <dt>Flaky test</dt><dd>A test that passes and fails with no code change, usually from shared state or timing.</dd>
+      <dt>Deduplication</dt><dd>Matching a new bug report against existing ones to stop duplicate tickets.</dd>
+      <dt>Hypothesis vs verdict</dt><dd>An AI-proposed cause is a hypothesis to verify, not a conclusion to act on blindly.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Triage is where QA time leaks. Cluster failures with embeddings so a storm collapses into a few causes, summarise each, flag flakiness, and deduplicate reports. AI proposes the cause; you confirm it before acting.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a triage helper that collapses a batch of failures into causes.</p>
+    <ol class="steps">
+      <li><div class="st-t">Gather failures</div><p>Collect a batch of real or sample test failures with their messages and logs.</p></li>
+      <li><div class="st-t">Cluster and summarise</div><p>Embed and group them, then have AI propose a root cause per cluster.</p></li>
+      <li><div class="st-t">Confirm and measure</div><p>Verify each proposed cause, flag any flaky test, and record triage time versus doing it by hand.</p><div class="ck"><b>Checkpoint</b> &nbsp;A batch of failures reduced to a few confirmed causes, one flaky test identified, with time saved logged.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why cluster failures before reading them?</p><button class="reveal">Show answer</button><p class="qa">Many failures usually share a few causes, so grouping lets you act on patterns instead of every line.</p></div>
+    <div class="q"><p class="qq">2. How can embeddings help triage?</p><button class="reveal">Show answer</button><p class="qa">Similar failure messages sit close in vector space, so cosine similarity groups them cheaply.</p></div>
+    <div class="q"><p class="qq">3. What is the rule for an AI-proposed root cause?</p><button class="reveal">Show answer</button><p class="qa">Treat it as a hypothesis to verify, not a verdict to act on blindly.</p></div>
+  </div>
+</article>

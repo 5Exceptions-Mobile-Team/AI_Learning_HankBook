@@ -1,0 +1,95 @@
+<article class="lesson" id="cc12" data-stage="build" data-code="CC-12" data-title="AI agents and tool calling" data-domain="7" data-level="L2" data-hours="12h" data-focus="appweb advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-12</div>
+  <h1 class="title">AI agents and tool calling</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 7</span><span class="chip">12 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>An agent is an LLM given tools and a loop. It decides which tool to call, reads the result, and repeats until the task is done. That autonomy adds power and a set of new failure modes you must design against.</p>
+    <ul>
+      <li>You execute the tools, never the model. That boundary is where you enforce permissions and validate arguments.</li>
+      <li>The loop is reason, act, observe, repeat, with explicit stopping conditions.</li>
+      <li>Guardrails: a hard step cap, loop detection, least privilege, argument validation, and human approval for consequential actions.</li>
+      <li>If the steps are known in advance, a fixed pipeline is cheaper and more reliable than an agent. Use an agent only when the path is genuinely dynamic.</li>
+    </ul>
+    <div class="callout"><b>The cardinal rule.</b> Never execute a tool call blindly. Validate the tool name and every argument first. An agent that can run arbitrary actions is an arbitrary-action vulnerability.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>The ReAct loop.</b> The model writes a thought, chooses an action, you run it, and the result returns as an observation. It repeats until the model emits a final answer or hits your cap.</li>
+      <li><b>Design tools narrowly.</b> A good tool has a clear schema, does one thing, validates its arguments, and is idempotent where possible. Narrow tools are safer and easier for the model to use correctly.</li>
+      <li><b>Reactive or planned.</b> Simple tasks suit a reactive loop. Complex ones benefit from an explicit plan up front, sometimes with a reflection step where the agent critiques its own work.</li>
+      <li><b>Multi-agent is a last resort.</b> Several coordinated agents add cost and failure modes. Use one agent, or a fixed workflow, until a single loop genuinely cannot do the job.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Handing an agent broad, powerful tools such as a raw shell or a database write. Scope every tool to the minimum and require approval for anything consequential.</p>
+    <div class="callout"><b>Example.</b> An agent asked to clean up old files loops, listing and relisting a folder. The step cap stops it at ten iterations, the trace shows the loop, and you add loop detection. Without the cap it would have run until it timed out.</div>
+    <h3 class="sub">Agentic architecture in depth</h3>
+    <p>An agent is best understood as five parts working in a loop. The power and the danger both come from the loop.</p>
+    <ul>
+      <li><b>Policy.</b> The LLM that decides the next action from the current state.</li>
+      <li><b>Controller.</b> Your code that runs the loop, executes tools and enforces limits. The real control lives here, not in the model.</li>
+      <li><b>Memory.</b> What the agent carries: the working context now, and optionally longer-term stores.</li>
+      <li><b>Tools.</b> The actions it can take on the world, each validated and scoped.</li>
+      <li><b>Stopping condition.</b> The explicit rule for when it is done or must give up.</li>
+    </ul>
+    <h3 class="sub">Control-loop patterns</h3>
+    <ul>
+      <li><b>ReAct.</b> Reason, act, observe, repeat. Simple and strong for most tasks.</li>
+      <li><b>Plan then execute.</b> Draft a plan up front, then carry out the steps. Better for long, structured tasks.</li>
+      <li><b>Reflexion.</b> Add a critique step where the agent reviews its own result and retries. More reliable, more costly.</li>
+    </ul>
+    <h3 class="sub">Memory types</h3>
+    <ul>
+      <li><b>Working memory.</b> The current context window: the task, recent steps and observations.</li>
+      <li><b>Episodic.</b> Past runs and their outcomes, retrieved when relevant.</li>
+      <li><b>Semantic.</b> Facts and knowledge, usually reached through retrieval.</li>
+      <li><b>Procedural.</b> Learned routines or saved successful plans.</li>
+    </ul>
+    <h3 class="sub">Multi-agent topologies</h3>
+    <ul>
+      <li><b>Supervisor and workers.</b> One planner delegates to specialised workers. The most common useful shape.</li>
+      <li><b>Pipeline.</b> Agents in a fixed sequence, each handing off to the next.</li>
+      <li><b>Debate or critic.</b> One proposes, another critiques, raising quality at extra cost.</li>
+    </ul>
+    <p>Multi-agent adds coordination cost and new failure modes, so reach for it only when a single agent genuinely cannot hold the task.</p>
+    <h3 class="sub">Failure modes to design against</h3>
+    <ul>
+      <li><b>Loops.</b> Repeating the same action. Cured by a step cap and loop detection.</li>
+      <li><b>Hallucinated tools or arguments.</b> Calling a tool that does not exist or with bad input. Cured by strict validation.</li>
+      <li><b>Context overflow.</b> The history outgrows the window. Cured by summarising or trimming.</li>
+      <li><b>Compounding error.</b> A small early mistake snowballs. Cured by checkpoints and a critic step.</li>
+    </ul>
+    <h3 class="sub">Evaluating agents</h3>
+    <p>You judge an agent on more than its final answer. Trajectory evaluation checks whether each step and tool call was sound. Track task success rate, steps per task, cost per task, and how often guardrails trip.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Agent</dt><dd>An LLM given tools and a control loop that chooses actions, reads results and repeats until a stopping condition.</dd>
+      <dt>Policy</dt><dd>The model's decision function: given the state, choose the next action.</dd>
+      <dt>Controller or harness</dt><dd>Your code that runs the loop, executes tools and enforces limits. Where control and safety live.</dd>
+      <dt>ReAct</dt><dd>A control loop of reason, act, observe, repeat.</dd>
+      <dt>Working memory</dt><dd>The task, recent steps and observations held in the current context window.</dd>
+      <dt>Trajectory evaluation</dt><dd>Judging the agent's steps and tool calls, not only its final output.</dd>
+      <dt>Guardrail</dt><dd>A limit the controller enforces: step cap, argument validation, least privilege, human approval.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> An agent is a policy, a controller, memory, tools and a stopping condition in a loop. Pick the simplest loop that works, give it the least power it needs, design against loops and compounding error, and evaluate the whole trajectory, not just the answer.</div>
+    <div class="callout"><b>Example.</b> A research agent with a search tool and a summarise tool. The controller runs ReAct with a six-step cap, validates every tool argument, trims old observations to stay in budget, and logs the trajectory. Task success is 90 percent at an average of four steps, and the few runs that loop are stopped at the cap.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a guarded agent that completes a multi-step task and cannot run away.</p>
+    <ol class="steps">
+      <li><div class="st-t">Define validated tools</div><p>Write two tools as plain functions, each checking its own arguments before acting.</p></li>
+      <li><div class="st-t">Run a guarded loop</div><pre><code>import json
+for step in range(MAX_STEPS):            # hard cap: no infinite loops
+    act = json.loads(chat(history))
+    if act["action"] == "final":
+        break
+    validate(act["action"], act["args"])   # never execute blindly
+    result = TOOLS[act["action"]](act["args"])
+    history.append({"role":"user","content":"Observation: " + str(result)})</code></pre><p class="why">Why: the step cap and the validate call are the difference between an agent and an uncontrolled process.</p></li>
+      <li><div class="st-t">Trace and justify</div><p>Print the reasoning and action at each step, then prove a runaway-prone task terminates cleanly. Justify agent versus pipeline for your task.</p><div class="ck"><b>Checkpoint</b> &nbsp;The agent completes the task, a runaway case stops at the cap, and your write-up justifies the choice of an agent.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Who executes an agent's tool calls, and why does it matter?</p><button class="reveal">Show answer</button><p class="qa">Your code does, not the model. That is where permissions and validation are enforced.</p></div>
+    <div class="q"><p class="qq">2. Name three agent guardrails.</p><button class="reveal">Show answer</button><p class="qa">A step cap, loop detection, argument validation, least privilege, and human approval for risky actions.</p></div>
+    <div class="q"><p class="qq">3. When is a fixed pipeline better than an agent?</p><button class="reveal">Show answer</button><p class="qa">When the steps are known in advance. It is cheaper and more reliable.</p></div>
+  </div>
+</article>

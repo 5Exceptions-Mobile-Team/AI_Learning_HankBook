@@ -1,0 +1,117 @@
+<article class="lesson" id="cc09c" data-stage="core" data-code="CC-09++" data-title="Prompt makeovers: from weak to engineered" data-domain="5" data-level="L2" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-09++</div>
+  <h1 class="title">Prompt makeovers: from weak to engineered</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 5</span><span class="chip">Flagship skill</span><span class="chip">Worked examples</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The fastest way to learn prompt engineering is to watch weak prompts become strong ones. Each makeover below shows the weak prompt, why it falls short, the engineered version, and exactly what changed. The moves are the techniques from CC-09 and the skeleton from CC-09+, applied to real work.</p>
+    <h3 class="sub">1. Summarise a support thread</h3>
+    <p><b>Weak</b></p>
+    <pre><code>Summarise this thread:
+{paste}</code></pre>
+    <p class="why"><b>Why it falls short.</b> No audience, no length, no format. You get a generic paragraph that may bury the one thing you needed.</p>
+    <p><b>Engineered</b></p>
+    <pre><code>&lt;role&gt;You brief an on-call engineer on support threads.&lt;/role&gt;
+&lt;task&gt;Summarise the thread so the engineer can act in under a minute.&lt;/task&gt;
+&lt;format&gt;
+Problem: one line
+Tried: up to 3 bullets
+Status and next action: one line
+Mark anything uncertain with [unsure].
+&lt;/format&gt;
+&lt;thread&gt;
+{{THREAD}}
+&lt;/thread&gt;</code></pre>
+    <p class="why"><b>What changed.</b> A role and audience, a clear goal (act in a minute), an exact format, an uncertainty flag, and the input delimited so it is read as data, not instructions.</p>
+    <h3 class="sub">2. Extract fields to JSON</h3>
+    <p><b>Weak</b></p>
+    <pre><code>Get the details from this email as JSON:
+{email}</code></pre>
+    <p class="why"><b>Why it falls short.</b> No schema, so keys vary run to run and your parser breaks. Missing fields and formats are undefined, and it may add a friendly sentence that is not JSON.</p>
+    <p><b>Engineered</b></p>
+    <pre><code>&lt;task&gt;Extract fields into JSON that matches the schema. Return only JSON, no prose.&lt;/task&gt;
+&lt;schema&gt;
+{"vendor": string, "invoice_no": string, "amount_usd": number, "due_date": "YYYY-MM-DD or null"}
+&lt;/schema&gt;
+&lt;rules&gt;If a field is missing, use null. Never guess. amount_usd is a number with no symbol.&lt;/rules&gt;
+&lt;example&gt;
+email: Acme invoice 55 for $20, no due date given
+json: {"vendor": "Acme", "invoice_no": "55", "amount_usd": 20, "due_date": null}
+&lt;/example&gt;
+&lt;email&gt;{{EMAIL}}&lt;/email&gt;</code></pre>
+    <p class="why"><b>What changed.</b> A strict schema, return-only-JSON, a null rule, a no-guess constraint, one example row, and delimited input. Now a program can trust the output.</p>
+    <h3 class="sub">3. Classify a ticket</h3>
+    <p><b>Weak</b></p>
+    <pre><code>Is this ticket urgent? {ticket}</code></pre>
+    <p class="why"><b>Why it falls short.</b> Urgent is undefined, so the answer drifts. No default for an unclear case, and the output format is unpredictable.</p>
+    <p><b>Engineered</b></p>
+    <pre><code>&lt;task&gt;Classify the ticket into exactly one priority.&lt;/task&gt;
+&lt;labels&gt;
+P1: service down or data loss, many users affected
+P2: broken feature with a workaround
+P3: minor issue or a question
+&lt;/labels&gt;
+&lt;rules&gt;If it does not clearly fit, choose P3. Reply with only the label.&lt;/rules&gt;
+&lt;examples&gt;
+"Checkout returns 500 for everyone" -&gt; P1
+"Dark mode toggle does nothing" -&gt; P2
+&lt;/examples&gt;
+&lt;ticket&gt;{{TICKET}}&lt;/ticket&gt;</code></pre>
+    <p class="why"><b>What changed.</b> Each label defined, a default for unclear cases, label-only output, and examples that include a clear and a milder case.</p>
+    <h3 class="sub">4. Debug code</h3>
+    <p><b>Weak</b></p>
+    <pre><code>Why is my code broken?
+{code}</code></pre>
+    <p class="why"><b>Why it falls short.</b> No error, no expected behaviour, no context. The model guesses, and you are tempted to accept a blind fix.</p>
+    <p><b>Engineered</b></p>
+    <pre><code>&lt;task&gt;Help me find the cause of this failure. Do not rewrite the code yet.&lt;/task&gt;
+&lt;expected&gt;parse_date("2024-13-01") should raise ValueError&lt;/expected&gt;
+&lt;actual&gt;it returns None instead of raising&lt;/actual&gt;
+&lt;error&gt;
+{paste the traceback or failing test output}
+&lt;/error&gt;
+&lt;code&gt;
+{paste only the relevant function}
+&lt;/code&gt;
+&lt;ask&gt;Give the 2 most likely causes, ranked, and for each the one check that confirms it.&lt;/ask&gt;</code></pre>
+    <p class="why"><b>What changed.</b> Expected versus actual, the real error, only the relevant code, and a request for ranked hypotheses with a check for each, so you verify rather than accept.</p>
+    <h3 class="sub">5. Answer only from your documents</h3>
+    <p><b>Weak</b></p>
+    <pre><code>What is our refund window?</code></pre>
+    <p class="why"><b>Why it falls short.</b> No source, so the model answers from training or invents a plausible number. This is how hallucinations ship.</p>
+    <p><b>Engineered</b></p>
+    <pre><code>&lt;task&gt;Answer using only the context. If the answer is not there, say you do not know.&lt;/task&gt;
+&lt;context&gt;
+&lt;doc source="refund-policy.md"&gt;{{CHUNK_1}}&lt;/doc&gt;
+&lt;doc source="faq.md"&gt;{{CHUNK_2}}&lt;/doc&gt;
+&lt;/context&gt;
+&lt;question&gt;What is our refund window?&lt;/question&gt;
+&lt;format&gt;One sentence, then cite the source like [refund-policy.md].&lt;/format&gt;</code></pre>
+    <p class="why"><b>What changed.</b> The source is supplied, the answer is restricted to it, a citation is required, and there is an explicit out when the answer is absent. That combination is what stops confident hallucination.</p>
+    <h3 class="sub">Engineer your own: the makeover checklist</h3>
+    <ul>
+      <li>Name the <b>role</b> and the <b>audience</b>.</li>
+      <li>State the one <b>goal</b> and the exact <b>output format</b>.</li>
+      <li><b>Delimit the input</b> so data is not read as instructions.</li>
+      <li>Add one or two <b>examples</b>, especially of the hard case.</li>
+      <li>Add <b>rules</b> for missing or unclear input.</li>
+      <li>Give an <b>out</b>: what to do when it does not know.</li>
+      <li><b>Test</b> on a few cases and change one thing at a time.</li>
+    </ul>
+    <div class="summary"><b>Summary.</b> Every makeover applies the same moves: a role, a clear goal, a strict format, delimited input, an example or two, rules for the edge cases, and an out when the model is unsure. Run the checklist on any weak prompt and it becomes a reliable one.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: make over three of your own real prompts and prove the difference.</p>
+    <ol class="steps">
+      <li><div class="st-t">Collect weak prompts</div><p>Take three prompts you actually use at work that are vague or unreliable.</p></li>
+      <li><div class="st-t">Run the checklist</div><p>Rebuild each with role, goal, format, delimited input, an example and rules, keeping a note of what you changed and why.</p><div class="why">Why: naming the change teaches the technique, so next time you reach for it on purpose.</div></li>
+      <li><div class="st-t">Measure</div><p>Pick one prompt, make a few test cases, and compare the weak and engineered versions on them.</p><div class="ck"><b>Checkpoint</b> &nbsp;Three engineered prompts with a note of what changed, and a measured reliability gain on one of them.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. The weak summarise prompt failed mainly for what reason?</p><button class="reveal">Show answer</button><p class="qa">No audience, length or format, so the output was generic and could bury the key point.</p></div>
+    <div class="q"><p class="qq">2. What single change makes extraction output safe to parse?</p><button class="reveal">Show answer</button><p class="qa">A strict schema plus return-only-JSON, with a null rule for missing fields.</p></div>
+    <div class="q"><p class="qq">3. In the debug makeover, why ask for ranked hypotheses and a check each?</p><button class="reveal">Show answer</button><p class="qa">So you verify the cause against evidence instead of accepting a blind fix.</p></div>
+    <div class="q"><p class="qq">4. What two things stop hallucination in the grounded-answer prompt?</p><button class="reveal">Show answer</button><p class="qa">Restricting the answer to the supplied context, and giving an explicit out to say it does not know.</p></div>
+  </div>
+</article>

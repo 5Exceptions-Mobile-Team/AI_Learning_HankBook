@@ -1,0 +1,44 @@
+<article class="lesson" id="do01" data-stage="dotrack" data-code="DO-01" data-title="LLMOps: serving and scaling" data-domain="11" data-level="L3" data-focus="devops">
+  <div class="crumb">AI-native DevOps &amp; SRE &middot; L3 &middot; DO-01</div>
+  <h1 class="title">Using AI across the ops lifecycle</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Daily craft</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Becoming AI-native in ops starts with using AI for the config, code and glue you write every day. The discipline from the practice track is sharper here, because ops mistakes are expensive: give context, dry-run, verify.</p>
+    <ul>
+      <li><b>Infrastructure as code.</b> Draft and explain Terraform, Kubernetes manifests and Helm charts, then always read the plan before applying.</li>
+      <li><b>Config and pipelines.</b> Generate and review CI/CD config and service configuration, grounded in your existing files.</li>
+      <li><b>Scripting the glue.</b> Shell, Python and one-off automation come fast, but you read them before running, especially anything destructive.</li>
+      <li><b>Explain the unfamiliar.</b> Have AI walk you through an inherited pipeline or module before you touch it.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Dry-run everything.</b> A plan or a diff is the verification step for infra, the way a test is for code.</li>
+      <li><b>Ground in your repo.</b> Feed it your existing manifests so output matches your modules and naming, not a generic example.</li>
+      <li><b>Keep the dangerous in a sandbox.</b> Never paste-run a generated destructive command against a live system.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> You ask for a Terraform change to add a read replica. The plan shows it would also replace the primary, a destructive surprise from a subtle attribute. Reading the plan catches it before apply, exactly as intended.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Infrastructure as code</dt><dd>Defining infrastructure in version-controlled files such as Terraform or Kubernetes manifests.</dd>
+      <dt>Dry-run or plan</dt><dd>The preview of exactly what a change will do. The verification step for infra, as a test is for code.</dd>
+      <dt>Grounding in your repo</dt><dd>Feeding the model your existing manifests so output matches your modules and naming.</dd>
+      <dt>Glue scripting</dt><dd>The shell and Python automation that stitches systems together, fast to draft and risky to run unread.</dd>
+      <dt>Sandboxing the destructive</dt><dd>Testing a generated destructive command where it cannot hurt anything before any live run.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Being AI-native in ops starts with the daily config, code and glue. The discipline is sharper because mistakes are expensive: ground in your repo, read the output, and treat the plan or dry-run as the mandatory verification before applying.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: do one real ops task AI-native, with a dry-run as the safety net.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick a task</div><p>Choose a real change such as a config update, a pipeline tweak or an IaC edit.</p></li>
+      <li><div class="st-t">Draft with context</div><p>Give AI your existing files and the goal, produce the change, and read it.</p></li>
+      <li><div class="st-t">Dry-run and measure</div><p>Plan or dry-run it, confirm it does only what you intend, and log time saved versus by hand.</p><div class="ck"><b>Checkpoint</b> &nbsp;An ops change produced AI-native, verified by a clean dry-run, with a productivity-log entry.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is the verification step for AI-drafted infrastructure?</p><button class="reveal">Show answer</button><p class="qa">The plan or dry-run. You read exactly what it will change before applying.</p></div>
+    <div class="q"><p class="qq">2. Why ground the prompt in your existing files?</p><button class="reveal">Show answer</button><p class="qa">So output matches your modules, naming and conventions instead of a generic template.</p></div>
+    <div class="q"><p class="qq">3. How do you handle a generated destructive command?</p><button class="reveal">Show answer</button><p class="qa">Read it, and test in a sandbox first. Never paste-run it against a live system.</p></div>
+  </div>
+</article>

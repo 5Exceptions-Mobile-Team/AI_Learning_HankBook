@@ -1,0 +1,53 @@
+<article class="lesson" id="cc14" data-stage="operate" data-code="CC-14" data-title="Evaluating and testing AI systems" data-domain="15" data-level="L2" data-hours="10h" data-focus="devops qa advanced">
+  <div class="crumb">Stage 4 &middot; Operate &amp; assure &middot; CC-14</div>
+  <h1 class="title">Evaluating and testing AI systems</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 15</span><span class="chip">10 hours</span><span class="chip">NIST AI RMF</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI output is probabilistic, so a pass or fail assertion rarely works. The goal is quality that is measurable and non-regressing, with a harness you can run on every change.</p>
+    <ul>
+      <li>Curate an eval set of ordinary, edge and past-failure cases. Version it like code.</li>
+      <li>Score with rule-based checks where you can. Use an LLM as judge for open-ended qualities a rule cannot capture.</li>
+      <li>The qualities that matter: faithfulness to sources, relevance, factual accuracy and safety. Watch the judge for its own bias.</li>
+      <li>Wire the eval into CI so a quality regression fails the build, exactly like a unit test.</li>
+    </ul>
+    <div class="callout"><b>Every bug becomes a test.</b> When the system gets something wrong in production, add that case to the eval set. The harness then guarantees you never regress on it again.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Build the eval set with care.</b> Mix ordinary cases, edge cases and real past failures. A golden set that reflects production is worth more than a large synthetic one.</li>
+      <li><b>Pick the cheapest valid scorer.</b> Exact match or a rule when the answer is closed, a rubric for structured judgement, and an LLM judge only for open-ended qualities a rule cannot capture.</li>
+      <li><b>Watch the judge.</b> LLM judges show position bias, length bias and self-preference. Pin the judge version and spot-check its scores against human judgement.</li>
+      <li><b>Gate in CI.</b> Run the eval on every change and fail the build on a regression, the same discipline as unit tests.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Trusting a single judge score as truth. Calibrate it against humans before you rely on it.</p>
+    <div class="callout"><b>Example.</b> A prompt tweak that reads better to you drops faithfulness from 0.94 to 0.86 on the eval set. The CI gate fails the build, so the regression never reaches users. Judged by eye alone it would have shipped.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Eval set (golden set)</dt><dd>A versioned mix of ordinary, edge and past-failure cases that reflects production.</dd>
+      <dt>Rule-based scorer</dt><dd>An exact match or rule, the cheapest valid check when the answer is closed.</dd>
+      <dt>LLM-as-judge</dt><dd>Using a model to score open-ended qualities a rule cannot capture.</dd>
+      <dt>Faithfulness</dt><dd>Whether every claim in an answer is supported by its sources.</dd>
+      <dt>Judge bias</dt><dd>An LLM judge's position, length and self-preference biases, which must be calibrated against humans.</dd>
+      <dt>CI gate</dt><dd>Running the eval on every change and failing the build on a regression.</dd>
+      <dt>Regression</dt><dd>A measurable drop in quality on the eval set from a change.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> AI output is probabilistic, so test properties and scores, not exact matches. Curate a versioned eval set, use the cheapest valid scorer and an LLM judge only for open-ended qualities, calibrate the judge, and gate CI so a quality regression fails the build. Every production failure becomes a new case.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build an eval harness that blocks a regression automatically.</p>
+    <ol class="steps">
+      <li><div class="st-t">Curate the eval set</div><p>Collect cases including a refusal case and a past failure, each with its expected property.</p></li>
+      <li><div class="st-t">Score with a judge</div><pre><code>def faithfulness(out, context, chat):
+    v = chat([{"role":"system","content":"Reply only 0 or 1."},
+              {"role":"user","content":"Is every claim supported by the context?"
+               "\nCONTEXT:\n" + context + "\nANSWER:\n" + out}])
+    return int(v.strip()[0])</code></pre></li>
+      <li><div class="st-t">Gate the build</div><pre><code>assert mean_faithfulness &gt;= 0.90, "faithfulness regressed"   # CI gate</code></pre><p class="why">Why: the gate turns quality from a vague feeling into a build-blocking number.</p><div class="ck"><b>Checkpoint</b> &nbsp;The gate passes now and fails loudly after you deliberately weaken a prompt.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why can you not test LLM output with a plain equality assertion?</p><button class="reveal">Show answer</button><p class="qa">Output is probabilistic and varied, so you check properties and scores, not exact string matches.</p></div>
+    <div class="q"><p class="qq">2. What is LLM-as-judge for?</p><button class="reveal">Show answer</button><p class="qa">Scoring open-ended qualities like faithfulness that rules cannot capture.</p></div>
+    <div class="q"><p class="qq">3. What should happen to a production failure?</p><button class="reveal">Show answer</button><p class="qa">It becomes a new case in the versioned eval set so it cannot regress.</p></div>
+  </div>
+</article>

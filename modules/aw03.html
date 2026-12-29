@@ -1,0 +1,49 @@
+<article class="lesson" id="aw03" data-stage="aw" data-code="AW-03" data-title="Orchestration and multi-agent patterns" data-domain="7" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-03</div>
+  <h1 class="title">Orchestration and multi-agent patterns</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 7</span><span class="chip">Orchestration</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Most real features are not one giant prompt or one free-roaming agent. They are a composition of small, reliable steps. Knowing the standard patterns lets you pick the simplest one that works.</p>
+    <ul>
+      <li><b>Prompt chaining.</b> Break a task into ordered steps, each a focused prompt whose output feeds the next.</li>
+      <li><b>Routing.</b> Classify the request first, then send it to the specialised handler for that type.</li>
+      <li><b>Parallelisation.</b> Run independent subtasks at once and combine the results, for speed or for voting.</li>
+      <li><b>Orchestrator and workers.</b> A planner decomposes a task and delegates to workers. Use a true agent only when the plan cannot be known in advance.</li>
+    </ul>
+    <div class="callout"><b>Prefer the least dynamic option.</b> A fixed workflow is cheaper, faster and easier to test than an agent. Reach for autonomy only when the path genuinely varies per request.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>A catalogue of patterns.</b> Prompt chaining for ordered steps, routing for typed requests, parallelisation for independent subtasks or voting, orchestrator-worker for a planner that delegates, and evaluator-optimiser where one step critiques and another improves.</li>
+      <li><b>Prefer determinism.</b> A fixed workflow is testable, debuggable and cheap, and each step is a small prompt you can evaluate on its own.</li>
+      <li><b>Handle errors per step.</b> A multi-step flow needs a plan for when a step fails or returns garbage, including retries and a fallback path.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A support bot routes reset my password to a scripted account-tool chain and write an apology email to a drafting chain. One agent attempting both would be slower and less reliable than two focused handlers.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Prompt chaining</dt><dd>Ordered steps, each a focused prompt whose output feeds the next.</dd>
+      <dt>Routing</dt><dd>Classifying the request, then dispatching to the handler specialised for that type.</dd>
+      <dt>Parallelisation</dt><dd>Running independent subtasks at once, for speed or for voting.</dd>
+      <dt>Orchestrator-worker</dt><dd>A planner that decomposes a task and delegates to workers.</dd>
+      <dt>Evaluator-optimiser</dt><dd>One step critiques and another improves, iterating toward a better result.</dd>
+      <dt>Workflow vs agent</dt><dd>A fixed path with known steps versus autonomy for when the path varies per request.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Compose features from small reliable steps, not one giant prompt or a free-roaming agent. Learn the catalogue, prefer the least dynamic pattern that works because it is cheaper and testable, handle errors per step, and reach for an agent only when the plan cannot be known in advance.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a router that dispatches to two specialised chains.</p>
+    <ol class="steps">
+      <li><div class="st-t">Classify the request</div><pre><code>def route(question, chat):
+    kind = chat([{"role":"system","content":"Reply only: factual or creative."},
+                 {"role":"user","content":question}]).strip().lower()
+    return "factual" if "factual" in kind else "creative"</code></pre></li>
+      <li><div class="st-t">Dispatch to specialised chains</div><p>Send factual questions to your grounded RAG chain and creative ones to a higher-temperature drafting chain.</p><p class="why">Why: each handler is tuned for its job, which is more reliable than one prompt trying to do both.</p></li>
+      <li><div class="st-t">Justify the shape</div><p>Write one paragraph arguing why a router plus chains fits better than a single agent here.</p><div class="ck"><b>Checkpoint</b> &nbsp;Two request types each reach the right handler, with a short rationale for the pattern.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. When is prompt chaining the right pattern?</p><button class="reveal">Show answer</button><p class="qa">When a task splits into ordered steps, each handled best by a focused prompt.</p></div>
+    <div class="q"><p class="qq">2. What does a routing pattern do?</p><button class="reveal">Show answer</button><p class="qa">Classifies the request, then sends it to the handler specialised for that type.</p></div>
+    <div class="q"><p class="qq">3. Why prefer a workflow over an agent when you can?</p><button class="reveal">Show answer</button><p class="qa">It is cheaper, faster and far easier to test and reason about.</p></div>
+  </div>
+</article>

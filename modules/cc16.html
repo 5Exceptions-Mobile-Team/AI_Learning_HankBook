@@ -1,0 +1,51 @@
+<article class="lesson" id="cc16" data-stage="operate" data-code="CC-16" data-title="Responsible, private and safe AI" data-domain="17-19" data-level="L2" data-hours="8h" data-focus="qa advanced">
+  <div class="crumb">Stage 4 &middot; Operate &amp; assure &middot; CC-16</div>
+  <h1 class="title">Responsible, private and safe AI</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domains 17, 18, 19</span><span class="chip">8 hours</span><span class="chip">EU AI Act</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Responsibility is a set of engineering decisions made throughout the build, not a checkbox at the end. These are the ones that keep a system fair, private and accountable.</p>
+    <ul>
+      <li>Measure metrics per group, not only in aggregate, or you will hide unfairness behind a good average.</li>
+      <li>Grounding and citations are your explainability tools. A model card documents what the system is, how it was evaluated, and its limits.</li>
+      <li>Choose human-in-the-loop for high-stakes decisions and human-on-the-loop for lower-stakes ones.</li>
+      <li>Apply data minimisation, know your EU AI Act risk tier, and honour access and deletion requests.</li>
+    </ul>
+    <div class="callout"><b>Worked example.</b> A screening model scores 0.88 overall but 0.71 for one group. The aggregate looked fine. Only the segmented metric revealed the harm, which is why you always measure per group.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Fairness definitions conflict.</b> Demographic parity wants equal outcomes across groups, equalised odds wants equal error rates. You usually cannot have both, so you choose and justify which fits the context.</li>
+      <li><b>Privacy is a lifecycle.</b> Minimise what you collect, set a retention limit, support access and deletion requests, and confirm you have a basis to use the training data at all.</li>
+      <li><b>Transparency.</b> A model card states purpose, data, evaluation and limits. Disclosing that a user is interacting with AI is increasingly required.</li>
+      <li><b>Map the frameworks.</b> The EU AI Act sorts systems into risk tiers with duties attached, NIST AI RMF structures govern, map, measure and manage, and ISO 42001 defines an AI management system.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Treating responsibility as a sign-off at the end. The decisions that matter are made while building, in the data, the metric and the oversight design.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Demographic parity</dt><dd>Equal outcome rates across groups.</dd>
+      <dt>Equalised odds</dt><dd>Equal error rates across groups. It usually cannot hold together with demographic parity.</dd>
+      <dt>Data minimisation</dt><dd>Collecting and keeping only the personal data the task needs.</dd>
+      <dt>Model card</dt><dd>A document of a system's purpose, data, evaluation, limits and responsible use.</dd>
+      <dt>Human-in-the-loop vs on-the-loop</dt><dd>Approving each decision versus monitoring and intervening, chosen by stakes.</dd>
+      <dt>EU AI Act</dt><dd>Risk-tiered regulation that attaches duties to a system by its risk level.</dd>
+      <dt>NIST AI RMF</dt><dd>A voluntary framework structured as govern, map, measure and manage.</dd>
+      <dt>ISO/IEC 42001</dt><dd>The standard for an AI management system an organisation can certify against.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Responsibility is engineering decisions made throughout the build. Measure metrics per group to find hidden harm, choose and justify a fairness definition, treat privacy as a lifecycle, document the system in a model card, and place human oversight by the stakes. Know your EU AI Act tier, NIST AI RMF and ISO 42001.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: assess fairness and privacy, classify risk, and document the system.</p>
+    <ol class="steps">
+      <li><div class="st-t">Measure per group</div><pre><code>from sklearn.metrics import recall_score
+for name, g in df.groupby("group"):
+    print(name, round(recall_score(g.y_true, g.y_pred, zero_division=0), 2), len(g))</code></pre><p class="why">Why: an aggregate score can hide that the system performs worse for one group. Segment the metric that matters.</p></li>
+      <li><div class="st-t">Classify and scope</div><p>Place the system in an EU AI Act risk tier and name the human-oversight points.</p></li>
+      <li><div class="st-t">Write the model card</div><p>Document purpose, data, evaluation, limits and a responsible-use statement.</p><div class="ck"><b>Checkpoint</b> &nbsp;A per-group metric, a justified risk tier, named oversight, and a complete model card.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why measure metrics per group?</p><button class="reveal">Show answer</button><p class="qa">A strong aggregate can hide poor performance for a subgroup, which is where real harm occurs.</p></div>
+    <div class="q"><p class="qq">2. Difference between human-in-the-loop and human-on-the-loop?</p><button class="reveal">Show answer</button><p class="qa">In-the-loop approves each decision. On-the-loop monitors and can intervene, used for lower-stakes cases.</p></div>
+    <div class="q"><p class="qq">3. What goes in a model card?</p><button class="reveal">Show answer</button><p class="qa">Purpose, training data, evaluation results, known limits and responsible-use guidance.</p></div>
+  </div>
+</article>

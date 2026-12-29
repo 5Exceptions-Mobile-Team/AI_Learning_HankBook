@@ -1,0 +1,45 @@
+<article class="lesson" id="qa04" data-stage="qatrack" data-code="QA-04" data-title="Red-teaming and adversarial testing" data-domain="16" data-level="L3" data-focus="qa advanced">
+  <div class="crumb">AI-native QA &middot; L3 &middot; QA-04</div>
+  <h1 class="title">AI-assisted exploratory testing and coverage</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Daily craft</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The bugs that hurt are the cases nobody thought to test. AI is a tireless brainstorming partner for finding them, if you steer it with domain context and keep judgement over what matters.</p>
+    <ul>
+      <li><b>Generate failure modes.</b> Ask what could go wrong with this feature and get a long list of edge and adversarial scenarios.</li>
+      <li><b>Find coverage gaps.</b> Point it at the code or spec and ask which behaviours have no test.</li>
+      <li><b>Risk-based ideas.</b> Have it rank scenarios by likelihood and impact so you spend effort where it counts.</li>
+      <li><b>Pair, do not replace.</b> AI widens the search, you apply domain knowledge to pick the real risks.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Combine with property testing.</b> Turn an AI-suggested invariant into a property test that explores many inputs automatically.</li>
+      <li><b>Boundary hunting.</b> Prompt specifically for boundaries, nulls, concurrency and ordering, where bugs cluster.</li>
+      <li><b>Keep a domain lens.</b> Only you know the business rules, so filter the AI's list through them.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> For a payments flow, AI surfaces a currency-rounding case and a refund-after-chargeback case you had not written. One of them turns out to be a real defect in production code.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Failure-mode generation</dt><dd>Asking what could go wrong to surface edge and adversarial scenarios you would miss.</dd>
+      <dt>Coverage gap</dt><dd>A behaviour in the code or spec that has no test.</dd>
+      <dt>Risk-based prioritisation</dt><dd>Ranking scenarios by likelihood and impact so effort goes where it counts.</dd>
+      <dt>Property testing</dt><dd>Turning an invariant into a test that explores many inputs automatically.</dd>
+      <dt>Boundary hunting</dt><dd>Prompting for boundaries, nulls, concurrency and ordering, where bugs cluster.</dd>
+      <dt>Domain lens</dt><dd>Filtering the AI's list through the business rules only you know.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> The costly bugs are the cases nobody thought to test. Use AI as a tireless brainstorming partner to generate failure modes and find coverage gaps, rank them by risk, and turn invariants into property tests. AI widens the search; your domain judgement picks the real risks.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: use AI to widen coverage of a feature and catch a real gap.</p>
+    <ol class="steps">
+      <li><div class="st-t">Brainstorm failure modes</div><p>Give AI the feature and ask for edge and adversarial scenarios, ranked by risk.</p></li>
+      <li><div class="st-t">Find the gaps</div><p>Compare the list to your existing tests and identify what is uncovered.</p></li>
+      <li><div class="st-t">Cover and verify</div><p>Add tests for the highest-risk gaps and confirm whether any exposes a real defect.</p><div class="ck"><b>Checkpoint</b> &nbsp;Measurably wider coverage and at least one genuine gap closed, with a note on the risk ranking you used.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is AI best at in exploratory testing?</p><button class="reveal">Show answer</button><p class="qa">Widening the search: generating edge and adversarial scenarios and failure modes you would not think of.</p></div>
+    <div class="q"><p class="qq">2. What do you still own?</p><button class="reveal">Show answer</button><p class="qa">Domain judgement about which scenarios are real risks worth testing.</p></div>
+    <div class="q"><p class="qq">3. How do you turn an AI idea into broad coverage?</p><button class="reveal">Show answer</button><p class="qa">Convert a suggested invariant into a property test that explores many inputs automatically.</p></div>
+  </div>
+</article>

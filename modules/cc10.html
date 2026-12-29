@@ -1,0 +1,55 @@
+<article class="lesson" id="cc10" data-stage="build" data-code="CC-10" data-title="RAG fundamentals" data-domain="6" data-level="L2" data-hours="12h" data-focus="appweb advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-10</div>
+  <h1 class="title">RAG fundamentals</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 6</span><span class="chip">12 hours</span><span class="chip">OWASP LLM</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Retrieval augmented generation makes an LLM answer from your knowledge rather than only its training. For factual, source-backed answers it is usually the right first choice over fine-tuning, because it is cheaper, updatable and can cite sources.</p>
+    <ul>
+      <li>Pipeline: chunk documents, embed and index them, retrieve the top matches for a query, then generate using only that context.</li>
+      <li>Chunking matters more than the model choice. Hybrid search and reranking lift relevance further.</li>
+      <li>Instruct the model to answer only from the context and to say when it does not know. These two rules turn a hallucination-prone model into a trustworthy one.</li>
+      <li>Measure retrieval quality and answer faithfulness separately, because they fail for different reasons.</li>
+    </ul>
+    <div class="callout"><b>RAG or fine-tuning?</b> RAG injects knowledge you can update daily and cite. Fine-tuning teaches behaviour and style, not fresh facts. For a knowledge base, reach for RAG first.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Chunking is the lever.</b> Too large and retrieval is imprecise and costly, too small and context is lost. Split on natural boundaries such as sentences or sections, with a little overlap so meaning is not cut mid-thought.</li>
+      <li><b>Index choices.</b> A brute-force cosine scan is fine for a few thousand chunks. Reach for a vector database only when scale or metadata filtering demands it.</li>
+      <li><b>Measure retrieval.</b> Recall at k asks whether the right chunk was fetched at all, mean reciprocal rank asks how high it ranked. Fix retrieval before touching the prompt.</li>
+      <li><b>Three failure modes.</b> The right chunk was never retrieved, the wrong chunk was retrieved and misled the model, or the right chunk was retrieved and ignored. Each points somewhere different.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Blaming the LLM for a wrong answer when retrieval never supplied the fact. Always inspect what was retrieved first.</p>
+    <div class="callout"><b>Example.</b> Asked what is our refund window, the bot says 14 days. You inspect retrieval and find it pulled a marketing page, not the policy, and the real policy chunk ranked sixth. The fix is chunking and reranking, not a better prompt.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>RAG</dt><dd>Retrieval augmented generation: answer from retrieved knowledge rather than only the model's training.</dd>
+      <dt>Chunking</dt><dd>Splitting documents into retrievable pieces on natural boundaries, with a little overlap. The main lever on quality.</dd>
+      <dt>Embedding index</dt><dd>The stored vectors of chunks, searched by similarity to the query.</dd>
+      <dt>Vector database</dt><dd>An index for scale and metadata filtering, needed only beyond a few thousand chunks.</dd>
+      <dt>Retrieve then generate</dt><dd>Fetch the top matches, then generate using only that context.</dd>
+      <dt>Grounding and citation</dt><dd>Answering only from context and pointing to the source, which makes answers trustworthy.</dd>
+      <dt>Recall@k and MRR</dt><dd>Whether the right chunk was fetched at all, and how highly it ranked.</dd>
+      <dt>Reranking and hybrid search</dt><dd>A second pass and keyword-plus-vector search that lift retrieval relevance.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> RAG grounds an LLM in your knowledge, cheaper and more current than fine-tuning and able to cite. Chunking matters more than the model, two instructions (answer only from context, admit when unsure) make it trustworthy, and you measure retrieval and faithfulness separately because they fail for different reasons.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a question answerer that grounds and cites every answer.</p>
+    <ol class="steps">
+      <li><div class="st-t">Chunk and index</div><p>Split documents into overlapping chunks, embed them, and store the vectors with their source.</p></li>
+      <li><div class="st-t">Retrieve then generate</div><pre><code>def answer(query, retrieve, chat):
+    hits = retrieve(query)
+    context = "\n\n".join("[" + str(i) + "] " + h["text"] for i, h in enumerate(hits))
+    return chat([{"role":"system","content":
+        "Answer ONLY from context. Cite like [0]. If absent, say you do not know."},
+        {"role":"user","content":"Context:\n" + context + "\n\nQuestion: " + query}])</code></pre><p class="why">Why: the two instructions, answer only from context and admit when you do not know, are what make the answer trustworthy.</p></li>
+      <li><div class="st-t">Prove refusal and measure</div><p>Ask an out-of-scope question and confirm a clean refusal, then measure retrieval hit rate and add one improvement such as overlap or reranking.</p><div class="ck"><b>Checkpoint</b> &nbsp;Cited answers, a demonstrated refusal, and a hit-rate number before and after your improvement.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Give the RAG pipeline in order.</p><button class="reveal">Show answer</button><p class="qa">Chunk, embed and index, retrieve top matches, generate from only that context.</p></div>
+    <div class="q"><p class="qq">2. Which two instructions make answers trustworthy?</p><button class="reveal">Show answer</button><p class="qa">Answer only from the provided context, and say when the context does not contain the answer.</p></div>
+    <div class="q"><p class="qq">3. When is fine-tuning the wrong tool for adding knowledge?</p><button class="reveal">Show answer</button><p class="qa">When the knowledge changes or needs citations. RAG updates and cites, fine-tuning does neither well.</p></div>
+  </div>
+</article>

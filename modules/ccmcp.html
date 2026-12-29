@@ -1,0 +1,59 @@
+<article class="lesson" id="ccmcp" data-stage="build" data-code="CC-MCP" data-title="MCP servers and choosing a capability mechanism" data-domain="Tools and MCP" data-level="L3" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-MCP</div>
+  <h1 class="title">MCP servers, and choosing a capability mechanism</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Tools &amp; MCP</span><span class="chip">Integration</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Agents and apps get their power from capabilities beyond text: actions on real systems and access to real data. The Model Context Protocol, MCP, is the open standard for exposing those as a server that many clients can use. Write an integration once, reuse it everywhere.</p>
+    <h3 class="sub">What MCP is</h3>
+    <ul>
+      <li><b>A server exposes capabilities.</b> Tools (actions the model can take), resources (data it can read) and prompts, over a standard protocol.</li>
+      <li><b>Any client can use it.</b> An app, an agentic coding tool or the API, as long as it speaks MCP. One server, many clients.</li>
+      <li><b>Transport by locality.</b> A local server over stdio for things on your machine, a remote server over HTTP for a shared service.</li>
+    </ul>
+    <h3 class="sub">Tool design is the real skill</h3>
+    <p>The model chooses a tool from its name and description, so those are the interface, not documentation for humans. Clear names, precise descriptions, tight input schemas, and responses shaped for a model, concise and structured, decide whether the tool is used correctly.</p>
+    <pre><code>name: get_order_status
+description: Look up the current status of one order by its id.
+             Use when the user asks where an order is.
+input: { order_id: string }</code></pre>
+    <h3 class="sub">Four mechanisms, decided by what must execute</h3>
+    <ul>
+      <li><b>Built-in tool.</b> The provider already runs it, such as web search or code execution. Use it when it exists.</li>
+      <li><b>Agent Skill.</b> Teaches a procedure or knowledge through files, with no new service. Use for know-how and deterministic scripts.</li>
+      <li><b>MCP server.</b> A reusable connection to a real system, shared across many clients. Use when more than one client needs the same live integration.</li>
+      <li><b>Custom code tool.</b> A function inside your own app. Use for an app-specific action that lives only there.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Least privilege.</b> A tool gets only the access it needs, so a wrong call cannot do wide damage.</li>
+      <li><b>Shape the response.</b> Return what the model needs in a compact, structured form, not a raw dump that wastes context.</li>
+      <li><b>Version the server.</b> Many clients depend on it, so treat its tools and schemas as a versioned contract.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> Three internal apps all need to query the same inventory service through Claude. A custom tool in each app triples the work and drifts out of sync. One MCP server gives all three the same capability behind one contract, and a fix lands once for everyone.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>MCP</dt><dd>The Model Context Protocol, an open standard for exposing tools, resources and prompts to any compatible client.</dd>
+      <dt>MCP server</dt><dd>A service that exposes capabilities over MCP, reusable across many clients.</dd>
+      <dt>Tool</dt><dd>An action the model can invoke, chosen from its name and description.</dd>
+      <dt>Resource</dt><dd>Data an MCP server exposes for the model to read.</dd>
+      <dt>Transport</dt><dd>How client and server talk: stdio for local, HTTP for remote.</dd>
+      <dt>Capability mechanism</dt><dd>One of built-in tool, Agent Skill, MCP server or custom code, chosen by what must execute and who needs it.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> MCP exposes tools, resources and prompts as a server many clients reuse. The tool's name and description are its interface, so write them for the model. Choose among a built-in, a skill, an MCP server or a custom tool by what must execute and how many clients need it, and reach for MCP when a live integration is shared.</div>
+    <p class="src">MCP concepts and the capability-mechanism choice follow Anthropic's documentation. Confirm the current protocol details and server APIs there.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a small MCP server and prove the model uses its tool correctly.</p>
+    <ol class="steps">
+      <li><div class="st-t">Expose one tool</div><p>Build a minimal MCP server with a single tool, giving it a sharp name, a precise description and a tight input schema.</p></li>
+      <li><div class="st-t">Connect a client</div><p>Point an MCP-compatible client at the server and ask something that should trigger the tool.</p></li>
+      <li><div class="st-t">Check and justify</div><p>Confirm the model calls the tool with correct arguments and shapes a useful response. Then write one line on why MCP beats a custom tool for this case.</p><div class="ck"><b>Checkpoint</b> &nbsp;A running MCP server whose tool the model calls correctly, and a one-line justification of the mechanism choice.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why is a tool's description so important?</p><button class="reveal">Show answer</button><p class="qa">The model picks the tool from its name and description, so they are the real interface. Vague descriptions mean the tool is skipped or misused.</p></div>
+    <div class="q"><p class="qq">2. When do you choose an MCP server over a custom code tool?</p><button class="reveal">Show answer</button><p class="qa">When several clients need the same live integration. One server serves them all behind one versioned contract.</p></div>
+    <div class="q"><p class="qq">3. What decides between a built-in tool, a skill, an MCP server and custom code?</p><button class="reveal">Show answer</button><p class="qa">What must execute and who needs it: use a built-in when it exists, a skill for procedure or knowledge, MCP for a shared live integration, and custom code for an app-specific action.</p></div>
+  </div>
+</article>

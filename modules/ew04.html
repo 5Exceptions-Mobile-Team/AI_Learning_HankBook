@@ -1,0 +1,35 @@
+<article class="lesson" id="ew04" data-stage="practice" data-code="EW-04" data-title="Testing with AI" data-domain="Practice" data-level="L2" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-04</div>
+  <h1 class="title">Testing with AI</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI is excellent at generating test cases, especially the edge cases you would forget. It is also happy to write tests that lock in wrong behaviour, so you review every assertion.</p>
+    <ul>
+      <li><b>Lean on it for breadth.</b> Boundaries, error paths and unusual inputs are where it adds the most coverage.</li>
+      <li><b>Review every assertion.</b> A generated test that asserts current behaviour is worthless if that behaviour is the bug.</li>
+      <li><b>Keep deciding what correct means.</b> The model proposes cases, you own the definition of right.</li>
+      <li><b>Tests are code.</b> They need the same review and maintenance as the code they guard.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Generate the edge-case list first.</b> Ask what inputs could break this, then implement the cases that matter.</li>
+      <li><b>Property thinking.</b> Have it suggest invariants that should always hold, which catch whole classes of bugs.</li>
+      <li><b>Mutation mindset.</b> Ask how the code could pass the tests and still be wrong, then close those gaps.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> For a discount function you ask for edge cases and get tests for zero, a negative amount, over 100 percent and a null input, three of which you had not written. One of them fails and reveals a real bug.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: raise real edge-case coverage with AI and catch a genuine bug.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick a function with thin tests</div><p>Choose something with boundaries, such as parsing, pricing or validation.</p></li>
+      <li><div class="st-t">Generate and review cases</div><p>Ask for an edge-case list, then keep only the assertions you agree are correct, fixing any that lock in wrong behaviour.</p></li>
+      <li><div class="st-t">Run and fix</div><p>Run the new tests. Fix the code for any real failure they expose.</p><div class="ck"><b>Checkpoint</b> &nbsp;Higher edge-case coverage, every assertion reviewed, and at least one real bug found and fixed.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is AI especially good at in testing?</p><button class="reveal">Show answer</button><p class="qa">Generating edge cases and error-path tests you would otherwise forget.</p></div>
+    <div class="q"><p class="qq">2. Why review every generated assertion?</p><button class="reveal">Show answer</button><p class="qa">It may assert the current, possibly wrong, behaviour, which would lock in the bug.</p></div>
+    <div class="q"><p class="qq">3. Who defines what correct means?</p><button class="reveal">Show answer</button><p class="qa">You do. The model proposes cases, but the definition of correct is yours.</p></div>
+  </div>
+</article>

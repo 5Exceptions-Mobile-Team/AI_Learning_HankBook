@@ -1,0 +1,49 @@
+<article class="lesson" id="aw06" data-stage="aw" data-code="AW-06" data-title="Observability and online evaluation" data-domain="15" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-06</div>
+  <h1 class="title">Observability and online evaluation</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 15</span><span class="chip">Observability</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>CC-14 gave you offline evaluation before shipping. Production needs the online counterpart: knowing what is happening to real traffic and catching quality drops without a user complaint.</p>
+    <ul>
+      <li><b>Trace each request.</b> Record spans for retrieval and generation with their inputs, outputs, cost and latency, tied to the version that served them.</li>
+      <li><b>Sample quality online.</b> Run a judge or guardrail check on a sample of live traffic, not only on the offline set.</li>
+      <li><b>Capture feedback.</b> Thumbs, corrections and abandonment are signals. Feed confirmed failures back into the offline eval set.</li>
+      <li><b>Alert on drift.</b> Watch faithfulness, refusal rate and latency, and alert when they move, since quality fails silently.</li>
+    </ul>
+    <div class="callout"><b>You cannot improve what you cannot see.</b> Without tracing, a quality regression is invisible until users leave. Instrumentation is the price of running AI in production.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Trace the whole request.</b> Give each request an id and record a span for retrieval and for generation, with inputs, outputs, token counts, cost, latency and the serving version attached.</li>
+      <li><b>Close the loop.</b> User thumbs, edits and abandonment are quality signals. Feed confirmed failures back into the offline eval set so they cannot regress.</li>
+      <li><b>Alert on the right metrics.</b> Watch faithfulness, refusal rate, latency and cost, and alert when they move, because quality fails with no error to catch it.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A prompt change ships. The online faithfulness sample drops from 0.93 to 0.78 within an hour, the alert fires, and the trace shows the new version retrieving fewer chunks, so you roll back before most users notice.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Trace and span</dt><dd>A record of a request with a span for retrieval and generation, carrying inputs, outputs, cost, latency and the serving version.</dd>
+      <dt>Online vs offline evaluation</dt><dd>Sampling real production traffic continuously versus running a fixed set before shipping.</dd>
+      <dt>Faithfulness sampling</dt><dd>Running a judge or guardrail on a fraction of live traffic to catch regressions on real inputs.</dd>
+      <dt>Feedback loop</dt><dd>Turning thumbs, edits and abandonment into signals, and feeding confirmed failures into the offline eval set.</dd>
+      <dt>Drift alert</dt><dd>An alert on faithfulness, refusal rate, latency or cost, since quality fails with no error.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Offline evaluation ends at ship; production needs the online counterpart. Trace every request tied to its version, sample quality on live traffic, close the loop with user feedback, and alert on quality metrics, because you cannot improve what you cannot see.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: instrument your service with traces and an online quality sample.</p>
+    <ol class="steps">
+      <li><div class="st-t">Trace the pipeline</div><pre><code>with trace("retrieve"):
+    hits = retrieve(q)
+with trace("generate"):
+    out = chat(build_prompt(q, hits))
+log(version=VERSION, cost=cost, latency=ms, n_hits=len(hits))</code></pre></li>
+      <li><div class="st-t">Sample quality live</div><p>On a fraction of requests, run the faithfulness judge from CC-14 and record the score with the trace.</p><p class="why">Why: an online sample catches regressions on real inputs that your fixed offline set never contained.</p></li>
+      <li><div class="st-t">Alert and feed back</div><p>Set a threshold on sampled faithfulness that raises an alert, and add any confirmed failure to the offline eval set.</p><div class="ck"><b>Checkpoint</b> &nbsp;Per-request traces with cost and latency, an online quality sample, and an alert that fires when quality drops.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. How does online evaluation differ from offline?</p><button class="reveal">Show answer</button><p class="qa">Offline runs on a fixed set before shipping. Online samples real production traffic continuously.</p></div>
+    <div class="q"><p class="qq">2. What should you trace per request, and why tie it to a version?</p><button class="reveal">Show answer</button><p class="qa">Retrieval and generation spans with cost and latency, tied to the version so you can attribute and debug any answer.</p></div>
+    <div class="q"><p class="qq">3. Why alert on quality metrics specifically?</p><button class="reveal">Show answer</button><p class="qa">Quality fails silently with no error, so only a monitored metric reveals a regression before users do.</p></div>
+  </div>
+</article>

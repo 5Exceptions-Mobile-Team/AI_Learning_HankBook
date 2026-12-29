@@ -1,0 +1,48 @@
+<article class="lesson" id="aw04" data-stage="aw" data-code="AW-04" data-title="Production economics: caching, routing, fallbacks" data-domain="11" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-04</div>
+  <h1 class="title">Production economics: caching, routing, fallbacks</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 11</span><span class="chip">Cost &amp; reliability</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>At one user, cost and reliability do not matter. At scale they decide whether the feature survives. These are the levers that keep an AI product affordable and up.</p>
+    <ul>
+      <li><b>Caching.</b> Exact-match caching returns identical requests for free. Semantic caching reuses answers to near-identical questions.</li>
+      <li><b>Model routing.</b> Send easy requests to a small cheap model and hard ones to a large model. Most traffic is easy.</li>
+      <li><b>Fallback chains.</b> If the primary model errors or times out, fall back to another provider or a degraded response rather than failing.</li>
+      <li><b>Budgets and quotas.</b> Cap spend per user and per feature, and shed load gracefully when a limit is hit.</li>
+    </ul>
+    <div class="callout"><b>Cheapest tokens are the ones you never send.</b> A cache hit and a routed-down request both cut cost before generation. Optimise those before tuning the model.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Cache with care.</b> Exact-match caching is always safe. Semantic caching reuses answers for similar questions and needs a similarity threshold, or it will serve a confidently wrong neighbour.</li>
+      <li><b>Route as a cascade.</b> Try a small cheap model first and escalate to a large one only when a confidence check or validation fails. Most traffic never escalates.</li>
+      <li><b>Protect the budget.</b> Per-user quotas, a global spend cap and load shedding stop one spike or abusive user from draining the budget.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> Of 100 requests, 40 are repeats served from cache for free, 50 are easy and routed to the small model, and 10 are hard and reach the large model. Cost falls from 100 large-model calls to 10, roughly an 80 percent cut.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Exact-match caching</dt><dd>Returning a stored answer for an identical request. Always safe.</dd>
+      <dt>Semantic caching</dt><dd>Reusing an answer for a near-identical question, which needs a similarity threshold or it serves a wrong neighbour.</dd>
+      <dt>Model routing (cascade)</dt><dd>Trying a small cheap model first and escalating to a large one only when a check fails.</dd>
+      <dt>Fallback chain</dt><dd>On a primary failure, serving from another provider or a degraded response instead of erroring.</dd>
+      <dt>Quotas and budgets</dt><dd>Per-user and global spend caps that stop one spike draining the budget.</dd>
+      <dt>Load shedding</dt><dd>Degrading gracefully when a limit is hit rather than failing hard.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> At scale cost and reliability decide survival. The cheapest tokens are the ones you never send, so cache and route down before tuning the model, add fallbacks for outages, and cap spend with quotas and load shedding.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: add a cache and a router to your service and measure the cost drop.</p>
+    <ol class="steps">
+      <li><div class="st-t">Cache identical requests</div><p>Key a cache on the normalised request and short-circuit a repeat before any model call.</p></li>
+      <li><div class="st-t">Route by difficulty</div><pre><code>def route(question, classify):
+    return "small" if classify(question) == "easy" else "large"
+# most traffic is easy, so most calls hit the cheap model</code></pre></li>
+      <li><div class="st-t">Add a fallback and measure</div><p>Wrap the primary call so a failure falls back to a second option, then report cost per hundred requests before and after caching and routing.</p><div class="ck"><b>Checkpoint</b> &nbsp;A measured cost reduction, a demonstrated cache hit, and a fallback that fires when the primary call fails.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Difference between exact and semantic caching?</p><button class="reveal">Show answer</button><p class="qa">Exact caching reuses identical requests. Semantic caching reuses answers for questions that mean the same thing.</p></div>
+    <div class="q"><p class="qq">2. Why does model routing cut cost without hurting most users?</p><button class="reveal">Show answer</button><p class="qa">Most requests are easy and a small model handles them well, so only the hard minority needs the expensive model.</p></div>
+    <div class="q"><p class="qq">3. What does a fallback chain protect against?</p><button class="reveal">Show answer</button><p class="qa">A provider outage, timeout or rate limit, by serving from another option or a degraded response.</p></div>
+  </div>
+</article>

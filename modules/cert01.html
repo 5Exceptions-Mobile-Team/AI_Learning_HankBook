@@ -1,0 +1,44 @@
+<article class="lesson" id="cert01" data-stage="certprep" data-code="CERT-01" data-title="Developer Foundations exam guide (CCDV-F)" data-domain="All" data-level="L2" data-focus="appweb devops qa advanced">
+  <div class="crumb">Certification Prep &middot; CERT-01</div>
+  <h1 class="title">Developer Foundations exam guide (CCDV-F)</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">CCDV-F</span><span class="chip">$125</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Blueprint</button><button class="tab" data-target="lab">Study path</button><button class="tab" data-target="quiz">Sample items</button></div>
+  <div class="panel lesson-panel show">
+    <p>CCDV-F validates that you can build, integrate and ship production-grade applications, agents and workflows on the Claude platform. Version 1.1, effective 7 December 2026.</p>
+    <h3 class="sub">Domain weights and what they test</h3>
+    <table class="wt">
+      <tr><th>#</th><th>Domain</th><th>Weight</th><th>Key skills</th></tr>
+      <tr><td>2</td><td>Applications and Integration</td><td class="n">20%</td><td>Messages API, streaming, batching, vision, caching, structured output, stop reasons, app boundaries, resilience</td></tr>
+      <tr><td>1</td><td>Agents and Workflows</td><td class="n">17%</td><td>Workflow vs. agent, orchestrator-workers, Agent SDK, hooks, loop termination, subagent isolation</td></tr>
+      <tr><td>6</td><td>Prompt and Context Engineering</td><td class="n">15%</td><td>Long sessions, compaction, prompt revision, structured output, grounding and citations</td></tr>
+      <tr><td>5</td><td>Model Selection and Optimization</td><td class="n">12%</td><td>Tokens, context windows, sampling, model tiers, cost drivers, caching breakpoints</td></tr>
+      <tr><td>4</td><td>Eval, Testing and Debugging</td><td class="n">10%</td><td>LLM-as-judge, golden sets, regression suites, failure mode diagnosis from traces</td></tr>
+      <tr><td>8</td><td>Tools and MCP</td><td class="n">10%</td><td>Tool design, MCP servers, choosing among tools/Skills/MCP</td></tr>
+      <tr><td>3</td><td>Claude Code</td><td class="n">8%</td><td>CLI/desktop/IDE/web, CLAUDE.md, settings.json, permissions, headless, extensions</td></tr>
+      <tr><td>7</td><td>Security and Safety</td><td class="n">8%</td><td>Prompt injection defences, guardrails, least privilege, key handling</td></tr>
+    </table>
+    <p class="why">The revised paper (Dec 2026) spread the weights more evenly. Eval rose from 2.6% to 10%, Claude Code from 3.1% to 8%. No domain is cheap enough to skip.</p>
+    <div class="summary"><b>Summary.</b> 70 items, 60 scored, 120 min, 720/1000. Applications and Integration leads at 20%, but half the paper is in the top three domains. Study by weight, adjusted by your mock exam results.</div>
+  </div>
+  <div class="panel lab-panel">
+    <h3 class="sub">Recommended study path</h3>
+    <table class="wt">
+      <tr><th>Step</th><th>Modules</th><th>Why</th><th>Time</th></tr>
+      <tr><td>1</td><td>CC-01 to CC-03</td><td>Shared vocabulary for every role</td><td>22h</td></tr>
+      <tr><td>2</td><td>CC-07, CC-08, CC-09</td><td>LLM internals, APIs, prompting &mdash; the heaviest domains</td><td>24h</td></tr>
+      <tr><td>3</td><td>CC-10, CC-12, CC-SK, CC-MCP</td><td>RAG, agents, tools &mdash; the second-heaviest domain</td><td>36h</td></tr>
+      <tr><td>4</td><td>EW-01 to EW-10</td><td>Practice track &mdash; Claude Code domain</td><td>20h</td></tr>
+      <tr><td>5</td><td>CC-17, CC-18</td><td>Eval and debugging &mdash; rose to 10%</td><td>20h</td></tr>
+      <tr><td>6</td><td>CC-19 to CC-21</td><td>Security &mdash; 8% but zero tolerance for wrong answers</td><td>18h</td></tr>
+      <tr><td>7</td><td>CC-22 to CC-24</td><td>Production patterns &mdash; Applications integration domain</td><td>18h</td></tr>
+      <tr><td>8</td><td>MOCK-01</td><td>Timed mock exam &mdash; identify remaining gaps</td><td>2h</td></tr>
+    </table>
+    <div class="ck"><b>Checkpoint</b> &nbsp;You can name all eight domains, their weights, and which modules cover each one.</div>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Sample exam items</h3>
+    <div class="q"><p class="qq"><b>1.</b> A payments company automates card-dispute claims through five fixed steps. A regulator requires an audit trail showing which step produced which decision. Which architecture fits best? (A) Autonomous agent with logging instructions, (B) Workflow with five fixed steps and per-step logging, (C) Multi-agent system with coordinator, (D) Single agent with five-step system prompt.</p><button class="reveal">Show answer</button><p class="qa"><b>B.</b> Fixed steps plus an audit requirement means a workflow. The path is known in advance and must be traceable in code, not in model reasoning. An agent decides its own path, so a logging instruction asks the model to provide the trail rather than guaranteeing it.</p></div>
+    <div class="q"><p class="qq"><b>2.</b> A research agent sometimes calls its search tool dozens of times with the same query and never finishes. What is the most reliable fix? (A) System prompt instruction to stop, (B) Raise max_tokens, (C) Switch to a more capable model, (D) Enforce a turn limit and spend ceiling in the harness.</p><button class="reveal">Show answer</button><p class="qa"><b>D.</b> An agent loop does not stop on its own, so exit conditions must be enforced by the harness rather than left to the model. A prompt instruction may lower the rate but does not guarantee an upper bound.</p></div>
+    <div class="q"><p class="qq"><b>3.</b> Your agent loop receives a response with <code class="inl">stop_reason: "tool_use"</code>. What must your code do next?</p><button class="reveal">Show answer</button><p class="qa">Execute the requested tool, then send its result back to the model in the next message to continue the loop. The model does not run tools itself &mdash; your controller does, and feeds the observation back.</p></div>
+  </div>
+</article>

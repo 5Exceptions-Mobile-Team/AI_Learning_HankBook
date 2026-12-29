@@ -1,0 +1,50 @@
+<article class="lesson" id="aw02" data-stage="aw" data-code="AW-02" data-title="Conversational UX and memory" data-domain="10" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-02</div>
+  <h1 class="title">Conversational UX and memory</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 10</span><span class="chip">Chat &amp; memory</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>A single call is easy. A conversation is a system with state, a growing history, and a hard token budget. Managing that budget well is what makes an assistant feel coherent instead of forgetful or expensive.</p>
+    <ul>
+      <li><b>The window is finite.</b> History grows every turn. Left unmanaged it overflows the context window or the cost ceiling.</li>
+      <li><b>Rolling summary.</b> Keep recent turns verbatim and replace older ones with a running summary, so early context survives cheaply.</li>
+      <li><b>Session versus long-term memory.</b> Session memory lives in the conversation. Durable facts about a user belong in a store you retrieve, not in the prompt forever.</li>
+      <li><b>UX signals.</b> Stream tokens, show thinking and tool steps, and keep citations visible so the user can trust and correct the answer.</li>
+    </ul>
+    <div class="callout"><b>Perceived speed is real speed.</b> Streaming the first tokens quickly makes an assistant feel fast even when total time is unchanged. Time to first token matters more than total latency for chat.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Three memory stores.</b> A buffer keeps recent turns verbatim, a summary compresses older ones, and a vector memory retrieves only the past turns relevant to the current question. Real assistants combine them.</li>
+      <li><b>Budget the context.</b> Decide in advance how many tokens go to the system prompt, retrieved context, memory and the answer, then enforce it. The window is a budget, not free space.</li>
+      <li><b>Interaction details.</b> Let the user stop a running generation, render partial output as it streams, and capture a thumbs or an edit as a live quality signal.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> At turn 12 the history reaches 9,000 tokens against a 4,000 budget. The rolling summary compresses turns 1 to 8 into about 300 tokens, the assistant still recalls the project name set in turn 1, and the call stays under budget.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Context budget</dt><dd>The planned split of the window across system prompt, retrieved context, memory and answer, enforced per call.</dd>
+      <dt>Rolling summary</dt><dd>Keeping recent turns verbatim and compressing older ones into a running summary.</dd>
+      <dt>Buffer, summary, vector memory</dt><dd>Recent turns verbatim, older turns compressed, and relevant past turns retrieved. Real assistants combine all three.</dd>
+      <dt>Session vs long-term memory</dt><dd>State that lives in the conversation versus durable user facts kept in a store and retrieved.</dd>
+      <dt>Streaming</dt><dd>Sending tokens as they are generated so partial output appears immediately.</dd>
+      <dt>Time to first token</dt><dd>How soon the first output appears, which drives perceived speed more than total latency.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> A conversation is stateful with a hard token budget. Keep recent turns verbatim, roll up older ones, retrieve durable facts rather than carrying them forever, and budget the window deliberately. Stream so the assistant feels fast, and capture thumbs and edits as live signals.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a chat loop that stays within a token budget without losing the thread.</p>
+    <ol class="steps">
+      <li><div class="st-t">Track the budget</div><p>Estimate tokens for the running history before each call, using the four-characters-per-token rule from CC-07.</p></li>
+      <li><div class="st-t">Roll up old turns</div><pre><code>def fit(history, budget, approx_tokens, summarise):
+    while approx_tokens(history) &gt; budget and len(history) &gt; 4:
+        old = history[:2]                 # oldest user and assistant turn
+        history = [{"role":"system","content":"Summary so far: " + summarise(old)}] + history[2:]
+    return history</code></pre><p class="why">Why: recent turns stay exact while old ones compress into a summary, so the assistant keeps context at a fraction of the cost.</p></li>
+      <li><div class="st-t">Prove it holds</div><p>Run a ten-turn conversation that refers back to turn one, and confirm the assistant still answers correctly after summarisation kicks in.</p><div class="ck"><b>Checkpoint</b> &nbsp;A long conversation that stays under budget and still recalls a fact stated at the start.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why can a long chat break even if each message is small?</p><button class="reveal">Show answer</button><p class="qa">The whole history is resent every turn, so it grows until it overflows the context window or the cost budget.</p></div>
+    <div class="q"><p class="qq">2. What is a rolling summary?</p><button class="reveal">Show answer</button><p class="qa">Keeping recent turns verbatim while compressing older turns into a running summary to save tokens.</p></div>
+    <div class="q"><p class="qq">3. Why does time to first token matter for chat?</p><button class="reveal">Show answer</button><p class="qa">Streaming early output makes the assistant feel responsive, which users value more than lower total latency.</p></div>
+  </div>
+</article>

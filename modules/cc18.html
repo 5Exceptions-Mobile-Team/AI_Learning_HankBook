@@ -1,0 +1,37 @@
+<article class="lesson" id="cc18" data-stage="production" data-code="CC-18" data-title="Failure diagnosis and tracing" data-domain="Eval, Testing and Debugging" data-level="L2" data-focus="devops qa advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-18</div>
+  <h1 class="title">Failure diagnosis and tracing</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Eval, Testing and Debugging 10%</span><span class="chip">CCDV-F D4</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>When an AI system misbehaves, the question is not &ldquo;what went wrong&rdquo; but &ldquo;where in the pipeline did it go wrong.&rdquo; A hallucination might originate in the retrieval step, the prompt, the model choice, or a context-window overflow. The fix depends on the origin.</p>
+    <h3 class="sub">The six failure modes</h3>
+    <dl class="defs">
+      <dt>Hallucination</dt><dd>The model asserts something not grounded in the provided context. Trace: check whether the retrieval returned relevant documents, then whether the prompt placed them correctly.</dd>
+      <dt>Refusal</dt><dd>The model declines a legitimate request. Trace: check the system prompt for over-broad restrictions, the input for content that triggers safety classifiers.</dd>
+      <dt>Under-acting</dt><dd>The model gives a vague or incomplete answer. Trace: check the prompt for missing specificity, the context for token overflow truncating key information.</dd>
+      <dt>Context loss</dt><dd>In a long conversation, the model forgets earlier information. Trace: check context window usage, compaction settings, and whether key facts were in the system prompt.</dd>
+      <dt>Format drift</dt><dd>Output stops following the requested structure. Trace: check prompt placement (system vs. user), structured output settings, and whether examples are present.</dd>
+      <dt>Inconsistency</dt><dd>Different runs give contradictory answers. Trace: check temperature settings, check whether the golden answer is genuinely deterministic.</dd>
+    </dl>
+    <h3 class="sub">The diagnostic trace</h3>
+    <p>Log every step: the retrieval query, the retrieved documents, the assembled prompt, the model call parameters, the raw response, and the post-processing result. When a failure occurs, walk the trace from the final output backward until you find the step where good input produced bad output.</p>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D4 (10%): Diagnosing a failure mode from a trace (hallucination, refusal, under-acting, context loss, format drift, inconsistency) and locating where it originates.</div>
+    <div class="summary"><b>Summary.</b> Six failure modes, each with a diagnostic trace. Log every pipeline step. Walk backward from the bad output to find the origin. The fix follows the origin, not the symptom.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: diagnose three intentionally broken AI pipelines from their trace logs.</p>
+    <ol class="steps">
+      <li><div class="st-t">Set up trace logging</div><p>Instrument a simple RAG pipeline to log retrieval query, retrieved documents, assembled prompt, model parameters, raw response and post-processed output.</p></li>
+      <li><div class="st-t">Inject three failure modes</div><p>Break the pipeline in three ways: corrupt the retrieval results (hallucination), truncate the context (context loss), and remove structured output instructions (format drift).</p></li>
+      <li><div class="st-t">Diagnose from traces alone</div><p>Given only the trace logs, identify which failure mode occurred and at which step it originated.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;You correctly identified all three failure modes and their origins from the trace logs.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. A RAG system returns a confident but incorrect answer about a company policy. The retrieved documents are all relevant and correct. Where do you look next?</p><button class="reveal">Show answer</button><p class="qa">The <b>prompt assembly</b> step. The model had the right documents but may not have been instructed to stay grounded in them, or the documents may have been placed where the model gives them less attention (the &ldquo;lost in the middle&rdquo; effect).</p></div>
+    <div class="q"><p class="qq">2. An agent loop runs correctly for the first 15 turns, then starts ignoring tool results. What failure mode is this, and what is the most likely cause?</p><button class="reveal">Show answer</button><p class="qa"><b>Context loss.</b> The context window filled up, and earlier tool results were either truncated or compressed. Fix: implement compaction that preserves critical tool results, or break the work into subagent calls with fresh context.</p></div>
+    <div class="q"><p class="qq">3. Why is &ldquo;switch to a better model&rdquo; usually the wrong first response to an AI failure?</p><button class="reveal">Show answer</button><p class="qa">Because most failures originate in the pipeline (retrieval, prompt, context management, post-processing), not in the model. A better model on a broken pipeline produces better-sounding wrong answers. Diagnose the origin first.</p></div>
+  </div>
+</article>

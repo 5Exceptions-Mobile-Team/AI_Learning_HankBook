@@ -1,0 +1,79 @@
+<article class="lesson" id="cc12b" data-stage="build" data-code="CC-12+" data-title="Designing agentic systems for your niche" data-domain="7, 10" data-level="L3" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-12+</div>
+  <h1 class="title">Designing agentic systems for your niche</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domains 7, 10</span><span class="chip">Architecture</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Most of the real value of agents is not a general autonomous assistant. It is a narrow, well-scoped agent that does one job in your domain, with the right tools and tight guardrails. This module is the method for designing your own, and the architecture to run it safely.</p>
+    <h3 class="sub">The design method: six questions</h3>
+    <p>Before writing any code, answer these. They turn a vague want an agent into a buildable, safe specification.</p>
+    <ul>
+      <li><b>The job.</b> One clear, bounded outcome. If you cannot state it in a sentence, it is too broad for one agent.</li>
+      <li><b>The tools.</b> The minimum set of actions needed, each with a schema, validation and least privilege.</li>
+      <li><b>The state.</b> What it must remember within a run, and whether anything persists across runs.</li>
+      <li><b>The stopping condition.</b> What counts as success, and when it must give up.</li>
+      <li><b>The guardrails.</b> Step cap, argument validation, approval for consequential actions, and a sandbox for anything destructive.</li>
+      <li><b>The evaluation.</b> The success metric, the cost per task you will accept, and trajectory checks on the steps.</li>
+    </ul>
+    <h3 class="sub">Choose the architecture by task shape</h3>
+    <ul>
+      <li><b>Known steps.</b> A fixed workflow, no agent. Cheaper and more reliable.</li>
+      <li><b>Dynamic path, few tools.</b> A single ReAct agent with a step cap.</li>
+      <li><b>Separable subtasks.</b> A supervisor that delegates to specialised workers.</li>
+      <li><b>High stakes.</b> Any of the above with a human-in-the-loop approval before consequential actions.</li>
+    </ul>
+    <h3 class="sub">Application architecture for an agent</h3>
+    <p>An agent is not a script you run on your laptop. In a real system it sits inside the orchestration layer from CC-11, behind these pieces:</p>
+    <ul>
+      <li><b>Tool gateway.</b> Every tool call passes through one place that authenticates, validates arguments, enforces an egress allowlist, and logs. The agent never touches a resource directly.</li>
+      <li><b>Approval workflow.</b> Risky actions pause for a human decision, with the proposed action shown in full.</li>
+      <li><b>Trajectory tracing.</b> Every thought, action and observation is logged with cost, so you can debug and evaluate runs.</li>
+      <li><b>State store and budget.</b> Memory in an external store, and a hard cost and step budget per task enforced by the controller.</li>
+    </ul>
+    <pre><code>def run_agent(task, tools, gateway, max_steps=6, approve=None):
+    state = new_state(task)
+    for step in range(max_steps):          # bounded: no runaway
+        action = policy(state)             # the LLM decides the next step
+        if action["type"] == "final":
+            return action["answer"]
+        validate(action, tools)            # reject unknown tool or bad args
+        if tools[action["name"]].risky and approve:
+            approve(action)                # human in the loop
+        obs = gateway.call(action)         # auth, egress allowlist, logging
+        state = remember(state, action, obs)
+    return "gave up at step cap"</code></pre>
+    <h3 class="sub">Patterns for common niches</h3>
+    <ul>
+      <li><b>QA triage agent.</b> Tools: read CI logs, cluster failures, draft a ticket. Stops when it proposes a cause. Guardrail: never closes or merges. Metric: triage time saved.</li>
+      <li><b>DevOps remediation assistant.</b> Tools: read metrics and logs, propose a runbook step. Any action needs human approval. Metric: time to cause and MTTR.</li>
+      <li><b>Developer refactor agent.</b> Tools: read repo, edit a file, run tests. Works in small batches with tests between. Metric: diffs accepted and tests green.</li>
+      <li><b>Support resolution agent.</b> Tools: search the knowledge base, draft a reply, escalate. Never sends a sensitive reply without review. Metric: deflection and satisfaction.</li>
+      <li><b>Data-analysis agent.</b> Tools: run read-only queries, build a chart. Verifies totals against a baseline. Metric: answers that match a trusted figure.</li>
+    </ul>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Scoped agent</dt><dd>An agent built for one bounded job with the minimum tools, rather than a general autonomous assistant.</dd>
+      <dt>Tool gateway</dt><dd>The single chokepoint every tool call passes through for authentication, validation, egress control and logging.</dd>
+      <dt>Approval workflow</dt><dd>A pause for a human decision before a consequential action, showing the proposed action in full.</dd>
+      <dt>Human in the loop</dt><dd>A person approves each consequential action. Human on the loop monitors and can intervene.</dd>
+      <dt>Blast radius</dt><dd>The worst damage an agent could do if it went wrong, which least privilege and the gateway exist to limit.</dd>
+      <dt>Trajectory</dt><dd>The full sequence of thoughts, actions and observations in one run, the unit of agent evaluation.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Design a niche agent by answering six questions: job, tools, state, stopping condition, guardrails, evaluation. Choose the least dynamic architecture that works, run it behind a tool gateway with approvals and tracing, and scope its tools so the blast radius is small. A narrow agent you can trust beats a broad one you cannot.</div>
+    <div class="callout"><b>Example.</b> A deployment-check agent for an SRE team: tools are read-only (fetch recent deploys, query error rate, read the runbook), it proposes whether to roll back, and the rollback itself needs human approval. Step cap six, every call through the gateway, full trajectory logged. It cuts triage time without ever touching production on its own.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: design and build a scoped agent for your own niche using the six-question method.</p>
+    <ol class="steps">
+      <li><div class="st-t">Write the spec</div><p>Answer the six questions for a real job in your domain. Keep the job to one sentence and the tools to the minimum.</p></li>
+      <li><div class="st-t">Build it behind a gateway</div><p>Implement the guarded loop with a step cap, argument validation, an approval hook for risky actions, and a logged tool gateway.</p><div class="why">Why: the gateway and the cap are what make an agent safe to run against real resources.</div></li>
+      <li><div class="st-t">Run, trace and measure</div><p>Run it on real tasks, inspect the trajectories, and record task success rate and cost per task.</p><div class="ck"><b>Checkpoint</b> &nbsp;A working scoped agent for your niche, with a written six-question spec, a trajectory log, and a success-rate and cost-per-task number.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What are the six design questions for a niche agent?</p><button class="reveal">Show answer</button><p class="qa">Job, tools, state, stopping condition, guardrails, and evaluation.</p></div>
+    <div class="q"><p class="qq">2. What does the tool gateway enforce?</p><button class="reveal">Show answer</button><p class="qa">Authentication, argument validation, an egress allowlist and logging. The agent never touches a resource directly.</p></div>
+    <div class="q"><p class="qq">3. When should you not build an agent at all?</p><button class="reveal">Show answer</button><p class="qa">When the steps are known in advance. A fixed workflow is cheaper and more reliable.</p></div>
+    <div class="q"><p class="qq">4. Why keep an agent's tools minimal and scoped?</p><button class="reveal">Show answer</button><p class="qa">To shrink the blast radius, the worst damage it could do, and make its behaviour easier to validate and trust.</p></div>
+  </div>
+</article>

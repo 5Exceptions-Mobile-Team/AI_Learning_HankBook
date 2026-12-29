@@ -1,0 +1,39 @@
+<article class="lesson" id="cc17" data-stage="production" data-code="CC-17" data-title="Evaluation design and frameworks" data-domain="Eval, Testing and Debugging" data-level="L2" data-hours="10h" data-focus="devops qa advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-17</div>
+  <h1 class="title">Evaluation design and frameworks</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Eval, Testing and Debugging 10%</span><span class="chip">CCDV-F D4</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>Every change to an AI system is a bet. A prompt edit that fixes one complaint can quietly break three other kinds of ticket. Without an evaluation, a team decides by reading five outputs and agreeing that they look fine, and the first sign of a regression is a support escalation weeks later.</p>
+    <h3 class="sub">An evaluation answers a question that a test does not</h3>
+    <p>A unit test checks that a function behaves as written. An <b>evaluation</b> measures whether a system meets a stated quality goal across a set of representative inputs. Model output is non-deterministic: the same input can produce different output on different runs, so a single passing example proves little. An eval reports a rate over a population.</p>
+    <h3 class="sub">Success criteria come first</h3>
+    <p>Good criteria are specific, measurable, achievable and relevant. &ldquo;Good answers&rdquo; fails all four. &ldquo;Classify each ticket into one of four categories, with at least 95% agreement with the support team&rsquo;s labels on a held-out set of 300 recent tickets, without lowering accuracy on refund tickets&rdquo; passes all four.</p>
+    <h3 class="sub">The evaluation toolbox</h3>
+    <dl class="defs">
+      <dt>Code-graded</dt><dd>Exact match, regex, JSON schema validation. Fast, cheap, zero ambiguity, but only works for structured output.</dd>
+      <dt>Model-graded (LLM-as-judge)</dt><dd>A second model scores the output against a rubric. Flexible but subject to position bias, verbosity bias and self-preference bias. Calibrate against human labels.</dd>
+      <dt>Human-graded</dt><dd>Gold standard for subjective quality. Expensive. Use it to build the golden set, then automate with model-graded evaluation.</dd>
+    </dl>
+    <h3 class="sub">Golden sets and regression suites</h3>
+    <p>A <b>golden set</b> mirrors production traffic, including edge cases and cases where a behaviour must not happen. A <b>regression suite</b> asks whether anything that used to pass has stopped passing. A release needs both answers: a new prompt can raise the average while breaking a handful of cases that used to work.</p>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D4 (10%): Building an evaluation for a stated quality goal, LLM-as-judge harnesses calibrated against human-labelled data, golden sets, regression tests, defensible metrics.</div>
+    <div class="summary"><b>Summary.</b> Evaluation turns &ldquo;it seems better&rdquo; into a number with a known population behind it. Success criteria first, golden sets that mirror production, regression suites that catch breakage, and an LLM-as-judge calibrated against human labels.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build an evaluation harness that compares two prompt versions on a golden set.</p>
+    <ol class="steps">
+      <li><div class="st-t">Write success criteria</div><p>Define 3&ndash;5 measurable criteria for a classification or generation task you use at work. Each criterion must name a metric and a threshold.</p></li>
+      <li><div class="st-t">Build a golden set</div><p>Collect 50+ representative inputs with expected outputs. Include edge cases and negative cases (things the system must not do).</p></li>
+      <li><div class="st-t">Implement code-graded and model-graded checks</div><p>Write a harness that runs both prompt versions on the golden set, scores each output, and reports per-criterion results.</p></li>
+      <li><div class="st-t">Compare and decide</div><p>Run the harness on both versions. Report whether the new version is statistically better, worse or indistinguishable on each criterion.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;You have a reusable eval harness with a golden set, two grading modes, and a comparison report.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. Your team shipped a prompt change that raised average satisfaction by 8% but broke refund classification for 12 edge cases. Which evaluation tool would have caught this before release?</p><button class="reveal">Show answer</button><p class="qa">A <b>regression suite</b> that checks every previously-passing case still passes. The average improvement masked the per-case regression because only the aggregate was measured.</p></div>
+    <div class="q"><p class="qq">2. An LLM-as-judge consistently rates longer outputs higher, even when shorter outputs are more accurate. Name the bias and the fix.</p><button class="reveal">Show answer</button><p class="qa"><b>Verbosity bias.</b> Fix: calibrate the judge against human labels on a held-out set where length varies independently of quality, and add a rubric instruction that penalises unnecessary length.</p></div>
+    <div class="q"><p class="qq">3. A product manager asks &ldquo;Is the new model better?&rdquo; with no further context. What must you establish before you can answer?</p><button class="reveal">Show answer</button><p class="qa">Better at what: the success criteria, the population (golden set) it will be measured on, the threshold that defines &ldquo;better&rdquo;, and whether per-case regressions are acceptable or not.</p></div>
+  </div>
+</article>

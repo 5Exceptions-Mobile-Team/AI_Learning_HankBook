@@ -1,0 +1,45 @@
+<article class="lesson" id="ew10" data-stage="practice" data-code="EW-10" data-title="Claude Code and agentic coding tools, used well" data-domain="Claude Code" data-level="L2" data-focus="appweb devops qa advanced">
+  <div class="crumb">AI-native practice &middot; EW-10</div>
+  <h1 class="title">Agentic coding tools, used well</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Claude Code</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>An agentic coding tool such as Claude Code runs in your terminal and editor. It reads files, runs commands and edits across a whole repo. It is the biggest single lever on an AI-native engineer's output, and the one most able to do damage if you let it run unchecked. Using it well is a skill of its own.</p>
+    <ul>
+      <li><b>Permission modes.</b> The tool gates what it can do. A default mode asks before it edits a file or runs a command, an accept-edits mode applies edits without asking, a plan mode only proposes a plan, and a bypass mode runs with no prompts. Match the mode to the risk and keep the human gate where it matters.</li>
+      <li><b>Context files.</b> A project file, such as CLAUDE.md, gives the tool standing instructions, conventions and commands, so you do not repeat them every session. Scope it per project and per directory.</li>
+      <li><b>Same discipline as always.</b> It drafts and acts, you review the diff and own the result. Small steps, tests as the net, and approval for anything risky.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Extend it.</b> Slash commands package a repeatable prompt, hooks run your own commands on events such as after an edit, subagents isolate a big subtask so it does not fill the main context, and skills and MCP add capabilities.</li>
+      <li><b>Where the human gate goes.</b> Destructive or outward-facing actions always ask. Let it move fast on reversible, well-tested changes, and gate the rest.</li>
+      <li><b>Pin the config.</b> Keep your context file, commands and hooks in version control. An unpinned change to how the tool behaves is an untracked change to your process.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A hook runs the test suite after every batch of edits. An agentic change that breaks a test is caught the moment it happens, not at the end of a long unattended run when the cause is buried.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Agentic coding tool</dt><dd>A tool that reads, runs and edits across a repo under a control loop, such as Claude Code.</dd>
+      <dt>Permission mode</dt><dd>The setting that decides what the tool may do without asking, from prompt-on-everything to full bypass.</dd>
+      <dt>Context file</dt><dd>A project file like CLAUDE.md holding standing instructions and conventions for the tool.</dd>
+      <dt>Hook</dt><dd>Your own command run automatically on an event, for example tests or a formatter after an edit.</dd>
+      <dt>Slash command</dt><dd>A packaged, repeatable prompt you invoke by name.</dd>
+      <dt>Subagent</dt><dd>A separate agent for a sub-task, used to keep its work out of the main context.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Drive an agentic coding tool by choosing the right permission mode for the risk, giving it a pinned context file, and extending it with commands, hooks and subagents. It drafts and acts fast, but you keep the gate on risky actions and own the result.</div>
+    <p class="src">Permission-mode names, hooks and context-file behaviour live in the Claude Code documentation and change over time. Confirm the current details there before relying on them.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: set up and safely drive an agentic coding tool on a real repo.</p>
+    <ol class="steps">
+      <li><div class="st-t">Add a context file and a hook</div><p>Create a project context file with your conventions, and one hook that runs your tests after edits.</p></li>
+      <li><div class="st-t">Make a guarded change</div><p>Ask the tool for a small multi-file change in a mode that asks before risky actions. Review each diff before accepting.</p></li>
+      <li><div class="st-t">Confirm the gate and hook</div><p>Check that it paused for the risky step and that the hook ran the tests.</p><div class="ck"><b>Checkpoint</b> &nbsp;A repo with a context file and a working test hook, and one reviewed agentic change that the gate and hook handled correctly.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. How do you choose a permission mode?</p><button class="reveal">Show answer</button><p class="qa">By the risk of the actions. Let it move fast on reversible, tested changes, and keep the gate on destructive or outward-facing ones.</p></div>
+    <div class="q"><p class="qq">2. What is a context file for?</p><button class="reveal">Show answer</button><p class="qa">Standing instructions and conventions for the tool, so you do not repeat them each session. Keep it in version control.</p></div>
+    <div class="q"><p class="qq">3. Give one use for a hook and one for a subagent.</p><button class="reveal">Show answer</button><p class="qa">A hook runs tests or a formatter after edits automatically. A subagent isolates a large sub-task so it does not fill the main context.</p></div>
+  </div>
+</article>

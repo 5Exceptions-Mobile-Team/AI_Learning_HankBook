@@ -1,0 +1,35 @@
+<article class="lesson" id="ew05" data-stage="practice" data-code="EW-05" data-title="Code review, docs and communication with AI" data-domain="Practice" data-level="L1" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-05</div>
+  <h1 class="title">Code review, docs and communication with AI</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>A large part of engineering is reviewing, documenting and explaining. AI drafts all of it quickly. Your job is to make sure what it drafts is true.</p>
+    <ul>
+      <li><b>First-pass review.</b> AI catches style issues, obvious bugs and missing error handling, a useful pass before a human reviews.</li>
+      <li><b>Draft the writing.</b> Docstrings, commit messages, PR descriptions and changelogs are fast to draft and then edit for accuracy.</li>
+      <li><b>Summarise.</b> Long diffs, incidents and threads compress well, giving a reviewer a head start.</li>
+      <li><b>Precision over polish.</b> AI makes text read well. You ensure it is correct, because confident wrong writing is worse than none.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Ask for risks, not praise.</b> Prompt it to find the three most likely bugs or the weakest part, which surfaces real issues instead of flattery.</li>
+      <li><b>Keep docs in sync.</b> Generate documentation from the current code and verify it, rather than letting hand-written docs rot.</li>
+      <li><b>Never ship unread text.</b> The same rule as any model output. If you did not read it, do not publish it.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> An AI first-pass review flags an unhandled None path that a human skimmed past, and drafts the PR description. You add the guard, correct one inaccurate line in the description, and merge faster than if you had done both by hand.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: use AI to review a diff and draft its PR text, then verify both.</p>
+    <ol class="steps">
+      <li><div class="st-t">Review a real diff</div><p>Give the assistant a diff and ask for the most likely bugs and missing cases, ranked.</p></li>
+      <li><div class="st-t">Draft the PR description</div><p>Have it summarise the change and its risks, then edit for accuracy.</p></li>
+      <li><div class="st-t">Verify</div><p>Confirm each flagged issue is real and each line of the description is true before using them.</p><div class="ck"><b>Checkpoint</b> &nbsp;At least one genuine issue found, and a PR description you have checked line by line.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is AI review good for, and what is it not?</p><button class="reveal">Show answer</button><p class="qa">Good for a first pass on style, obvious bugs and missing handling. Not a replacement for human review and judgement.</p></div>
+    <div class="q"><p class="qq">2. How do you get useful review from it?</p><button class="reveal">Show answer</button><p class="qa">Ask for risks and the weakest parts, not for praise.</p></div>
+    <div class="q"><p class="qq">3. What is the rule for AI-drafted communication?</p><button class="reveal">Show answer</button><p class="qa">You ensure it is true, and you never ship text you have not read.</p></div>
+  </div>
+</article>

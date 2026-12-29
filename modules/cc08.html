@@ -1,0 +1,62 @@
+<article class="lesson" id="cc08" data-stage="core" data-code="CC-08" data-title="Building with LLM APIs" data-domain="5" data-level="L2" data-hours="10h" data-focus="appweb advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-08</div>
+  <h1 class="title">Building with LLM APIs</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 5</span><span class="chip">10 hours</span><span class="chip">OWASP LLM</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Calling an LLM API is easy. Making the call reliable, affordable and safe is the engineering. These are the habits that separate a demo from a product.</p>
+    <ul>
+      <li>Messages carry roles: system, user, assistant. The system message is your main lever for consistent behaviour.</li>
+      <li>Use temperature 0 for anything you must parse or trust. Raise it only for creative variety. Always cap output length.</li>
+      <li>Cost is input tokens plus output tokens at their prices. Trim context, cap output, cache repeats and route easy calls to a smaller model.</li>
+      <li>Retry transient errors with exponential backoff, and validate the output shape before trusting it. Untrusted text placed in a prompt is an injection risk.</li>
+    </ul>
+    <div class="callout"><b>Treat the model as an unreliable network service.</b> It can be slow, fail, or return the wrong shape. Every production call needs a timeout, a retry policy and validation, exactly like any other remote dependency.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Roles in a request.</b> The system message sets durable behaviour, user messages carry the task, and earlier assistant messages carry the conversation. Keep instructions in system, data in user.</li>
+      <li><b>Get structure natively.</b> Prefer the provider's structured-output or tool-calling feature over asking for JSON in prose. It is far more reliable than parsing free text.</li>
+      <li><b>Retries done right.</b> Retry only transient errors such as a 429 rate limit or a timeout, with exponential backoff plus jitter. Never retry a bad request, and make the call idempotent so a retry cannot double-charge.</li>
+      <li><b>Budget tokens.</b> If the output cap is too low the answer is cut off mid-structure. Size it to the expected answer and detect truncation.</li>
+      <li><b>Prompt caching.</b> Reusing a large fixed prefix across calls can be cached by the provider, cutting cost and latency sharply.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Parsing free-form text with string hacks. Force a schema and validate, or the first unusual input breaks you.</p>
+    <div class="callout"><b>Example.</b> A call asks for JSON and the model replies with a friendly sentence and then the JSON. json.loads throws and your endpoint returns a 500. Instructing JSON only, validating, and re-asking on failure turns that crash into a clean retry.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Roles</dt><dd>system (durable behaviour), user (the task), assistant (prior turns). Keep instructions in system, data in user.</dd>
+      <dt>Temperature</dt><dd>Randomness of sampling. Use 0 for anything you must parse or trust.</dd>
+      <dt>Max tokens</dt><dd>The output cap. Too low truncates mid-structure, so size it to the expected answer.</dd>
+      <dt>Structured output / tool calling</dt><dd>A native feature that returns a schema, far more reliable than parsing JSON from prose.</dd>
+      <dt>Exponential backoff with jitter</dt><dd>Retrying transient errors with growing, randomised delays.</dd>
+      <dt>Idempotency</dt><dd>Designing a call so a safe retry cannot double-charge or duplicate an effect.</dd>
+      <dt>Output validation</dt><dd>Checking the shape of a response before trusting it, even at temperature 0.</dd>
+      <dt>Prompt injection</dt><dd>Untrusted text placed in a prompt that tries to override your instructions.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Treat the model as an unreliable network service: timeout, retry transient errors with backoff, and validate the output shape. Keep instructions in the system role and data in user, use temperature 0 for anything parsed, prefer native structured output, and never trust untrusted text in a prompt.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a summariser that is reliable, costed and self-correcting.</p>
+    <ol class="steps">
+      <li><div class="st-t">Constrain the output</div><pre><code>import json
+from llm import chat
+def summarise(doc, tries=3):
+    msgs = [{"role":"system","content":"Output ONLY JSON."},
+            {"role":"user","content":'Return JSON {"title":str,"points":[str]} for: ' + doc}]
+    for _ in range(tries):
+        out = chat(msgs, temperature=0)
+        try:
+            return json.loads(out)
+        except json.JSONDecodeError:
+            msgs.append({"role":"user","content":"That was not valid JSON. Return only JSON."})
+    raise RuntimeError("no valid output")</code></pre><p class="why">Why: feeding the parse error back lets the model repair its own output, which is far more robust than hoping it is right first time.</p></li>
+      <li><div class="st-t">Report cost per run</div><p>Count input and output tokens, multiply by the model's prices, and print the cost of each call.</p></li>
+      <li><div class="st-t">Retry transient failures</div><p>Wrap the call so network errors and rate limits retry with growing delays, while a bad request fails fast.</p><div class="ck"><b>Checkpoint</b> &nbsp;Schema-valid output after a forced bad response, a per-run cost line, and one named injection risk in your design.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. When should temperature be 0?</p><button class="reveal">Show answer</button><p class="qa">Whenever you must parse or trust the output, such as structured data or classification.</p></div>
+    <div class="q"><p class="qq">2. Name three levers to cut the cost of an LLM feature.</p><button class="reveal">Show answer</button><p class="qa">Trim input context, cap output length, cache repeated calls, and route easy calls to a cheaper model.</p></div>
+    <div class="q"><p class="qq">3. Why validate output shape even at temperature 0?</p><button class="reveal">Show answer</button><p class="qa">Output is never guaranteed. A downstream parser that assumes a shape will break on the exception.</p></div>
+  </div>
+</article>

@@ -1,0 +1,35 @@
+<article class="lesson" id="ew06" data-stage="practice" data-code="EW-06" data-title="Data, SQL and shell tasks with AI" data-domain="Practice" data-level="L2" data-focus="">
+  <div class="crumb">AI-native practice &middot; EW-06</div>
+  <h1 class="title">Data, SQL and shell tasks with AI</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Daily practice</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI writes SQL, regexes, shell one-liners and data-wrangling code in seconds. These are also the highest-risk outputs, because a wrong query or a careless command can do real damage. Precision and verification matter most here.</p>
+    <ul>
+      <li><b>Give it the shape of the data.</b> The schema and a sample row. Without them it guesses joins and columns.</li>
+      <li><b>Read before you run.</b> A generated query or command is a draft, not a trusted action, especially anything that deletes or updates.</li>
+      <li><b>Verify on a sample.</b> Dry-run or run on a small slice and sanity-check the result before the full dataset.</li>
+      <li><b>Keep a baseline.</b> Check counts and totals against a number you already trust.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Explain the plan.</b> Have the assistant walk through the generated SQL, and check the joins and filters yourself.</li>
+      <li><b>Sandbox the dangerous.</b> Never paste-run a destructive command. Test it where it cannot hurt anything first.</li>
+      <li><b>Sanity-check totals.</b> A row count or a sum against a known figure catches most wrong queries instantly.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> Generated SQL joins on the wrong key and inflates revenue tenfold. A single row-count and total check against last month's known figure catches it before the report ever ships.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: get a correct non-trivial query from a schema, and prove it.</p>
+    <ol class="steps">
+      <li><div class="st-t">Describe the data</div><p>Give the assistant the schema and a sample, then ask for a query that answers a real question with a join and an aggregate.</p></li>
+      <li><div class="st-t">Read and explain</div><p>Have it explain the query, and check the join key and filters are what you intended.</p></li>
+      <li><div class="st-t">Verify on a sample</div><p>Run it on a small slice, sanity-check a total against a known number, then run the full query.</p><div class="ck"><b>Checkpoint</b> &nbsp;A correct query, a total that matches your baseline, and a note on what you checked.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why give the schema and a sample row?</p><button class="reveal">Show answer</button><p class="qa">Without them the assistant guesses columns and joins, which quietly produces wrong results.</p></div>
+    <div class="q"><p class="qq">2. Why are data and shell tasks high-risk?</p><button class="reveal">Show answer</button><p class="qa">A wrong query or destructive command can corrupt data or delete things, so you read and verify before running.</p></div>
+    <div class="q"><p class="qq">3. What is the fastest check on a generated query?</p><button class="reveal">Show answer</button><p class="qa">A row count or total compared against a number you already trust.</p></div>
+  </div>
+</article>

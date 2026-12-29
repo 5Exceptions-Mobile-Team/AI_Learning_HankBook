@@ -1,0 +1,36 @@
+<article class="lesson" id="cc24" data-stage="production" data-code="CC-24" data-title="Production resilience and incident response" data-domain="Applications and Integration" data-level="L2" data-focus="devops advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-24</div>
+  <h1 class="title">Production resilience and incident response</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Applications and Integration 20%</span><span class="chip">CCDV-P D2</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>AI systems fail differently from traditional services. A model upgrade can silently change behaviour. A rate limit hit at peak traffic can cascade. An agent can enter an infinite loop and exhaust your budget in minutes.</p>
+    <h3 class="sub">Resilience patterns</h3>
+    <ul>
+      <li><b>Retry with exponential backoff.</b> On rate limits and transient errors, retry with jitter. On 400-class errors, do not retry.</li>
+      <li><b>Circuit breaker.</b> After N consecutive failures, stop calling the model and fall back to a cached response or a human queue.</li>
+      <li><b>Model pinning.</b> Pin to a specific model version in production. Test new versions in staging with your eval suite before promoting.</li>
+      <li><b>Spend caps.</b> Set hard limits on per-session and per-day spend. An agent that loops cannot spend more than the cap.</li>
+      <li><b>Graceful degradation.</b> When the AI service is down, the application still works, just without AI features.</li>
+    </ul>
+    <h3 class="sub">Incident response for AI</h3>
+    <p>When quality drops: (1) confirm with the eval suite, (2) check for model version changes, (3) check for prompt or retrieval changes, (4) roll back to the last known good configuration, (5) add the failing cases to the regression suite.</p>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D2 (20%): Resilience &mdash; telling error classes apart, retries, idempotency, streaming terminal events.</div>
+    <div class="summary"><b>Summary.</b> Retry with backoff, circuit break on sustained failure, pin model versions, cap spend, degrade gracefully. On quality incidents: eval, diagnose, roll back, add to regression suite.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: add resilience patterns to an AI-powered API endpoint.</p>
+    <ol class="steps">
+      <li><div class="st-t">Implement retry with backoff</div><p>Add exponential backoff with jitter for rate-limit and 500-class errors. Verify 400-class errors are not retried.</p></li>
+      <li><div class="st-t">Add a circuit breaker</div><p>After 5 consecutive failures, return a fallback response and stop calling the model for 60 seconds.</p></li>
+      <li><div class="st-t">Simulate an incident</div><p>Force a model version change that breaks quality, then walk through the incident response process: detect, diagnose, roll back, add to regression suite.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;Your endpoint handles rate limits, sustained failures and quality incidents gracefully, with no data loss and clear audit logs.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. Your AI endpoint returns a 429 (rate limit). What should your code do?</p><button class="reveal">Show answer</button><p class="qa">Retry with <b>exponential backoff and jitter</b>. Wait longer on each retry, with a random component to avoid thundering herd. Respect the Retry-After header if present.</p></div>
+    <div class="q"><p class="qq">2. A model upgrade from claude-sonnet-4-20250514 to a new release causes a 5% quality drop. How did you detect it, and what do you do?</p><button class="reveal">Show answer</button><p class="qa">Detected by continuous automated eval on production traffic. Response: (1) pin back to the previous model version, (2) run the full eval suite on the new version in staging, (3) add the failing cases to the regression suite, (4) only promote when the eval passes.</p></div>
+    <div class="q"><p class="qq">3. Why is &ldquo;model pinning&rdquo; essential for production AI systems?</p><button class="reveal">Show answer</button><p class="qa">Model behaviour can change between versions. Without pinning, a provider update can silently change your system&rsquo;s behaviour. Pinning ensures you control when you adopt a new version, after eval verification.</p></div>
+  </div>
+</article>

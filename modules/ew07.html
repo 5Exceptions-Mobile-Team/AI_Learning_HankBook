@@ -1,0 +1,35 @@
+<article class="lesson" id="ew07" data-stage="practice" data-code="EW-07" data-title="Scaling AI in your workflow" data-domain="Practice" data-level="L2" data-focus="devops qa advanced">
+  <div class="crumb">AI-native practice &middot; EW-07</div>
+  <h1 class="title">Scaling AI in your workflow, with guardrails and observability</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Daily practice</span><span class="chip">At scale</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The payoff of being AI-native is doing engineering at a scale one person could not before: codemods across a repo, agents that run in CI, bulk edits. At scale, mistakes scale too, so this module is about keeping accuracy and control as you grow.</p>
+    <ul>
+      <li><b>From help to automation.</b> One-off assistance becomes scripts, codemods and agents that change many files or run unattended.</li>
+      <li><b>Errors scale with you.</b> A single bad pattern applied across 40 files is 40 bugs. Add tests, review gates and limits before you automate.</li>
+      <li><b>Observe AI-assisted change.</b> Track what was generated, measure the defect rate, and keep a human in the loop for risky edits.</li>
+      <li><b>Accuracy comes from measurement.</b> At scale you trust numbers, not vibes. Measure whether the automation actually helps.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Bulk changes safely.</b> Apply a codemod or agentic edit in small batches, run tests between each, and keep every change a reviewable diff.</li>
+      <li><b>Guardrails.</b> Scope the tools, require approval for risky actions, keep a rollback, and never allow unattended destructive operations.</li>
+      <li><b>Measure the win.</b> Track acceptance rate, defects introduced and time saved, so you know the automation is a net gain and not hidden debt.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> An agent updates an API call across 40 files. Run in batches of five with tests between each, it lands safely. Run all at once with no tests, one bad edit breaks the build and hides among the rest.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: automate a repetitive change across files safely, with tests as the net.</p>
+    <ol class="steps">
+      <li><div class="st-t">Define the change</div><p>Pick a repetitive edit across several files, such as renaming a function or updating a call signature.</p></li>
+      <li><div class="st-t">Run in batches</div><p>Apply it a few files at a time with the assistant, running the test suite between each batch and stopping on any failure.</p></li>
+      <li><div class="st-t">Measure and report</div><p>Record how many diffs you accepted, any defect the tests caught, and the time saved versus doing it by hand.</p><div class="ck"><b>Checkpoint</b> &nbsp;The change applied across all files with tests green, plus a short measurement of acceptance, defects and time saved.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why is automation riskier than one-off help?</p><button class="reveal">Show answer</button><p class="qa">A single bad pattern is applied everywhere at once, so one mistake becomes many. Tests and gates must come first.</p></div>
+    <div class="q"><p class="qq">2. How do you apply a bulk change safely?</p><button class="reveal">Show answer</button><p class="qa">In small batches, with tests run between each and every change kept a reviewable diff.</p></div>
+    <div class="q"><p class="qq">3. How do you know AI in your workflow is actually helping?</p><button class="reveal">Show answer</button><p class="qa">You measure it: acceptance rate, defects introduced and time saved, rather than trusting a feeling.</p></div>
+  </div>
+</article>

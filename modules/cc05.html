@@ -1,0 +1,54 @@
+<article class="lesson" id="cc05" data-stage="core" data-code="CC-05" data-title="How machine learning works" data-domain="4" data-level="L1" data-hours="8h" data-focus="advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-05</div>
+  <h1 class="title">How machine learning works</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Domain 4</span><span class="chip">8 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Machine learning fits a function to data so it generalises to new, unseen data. Performing well on data you have never seen is the whole game, not memorising the training set.</p>
+    <ul>
+      <li><b>Three paradigms.</b> Supervised learns from labelled examples, unsupervised finds structure without labels, reinforcement learns from rewards.</li>
+      <li><b>Underfitting</b> is too simple and does poorly everywhere. <b>Overfitting</b> memorises the training data, including noise, and fails on new data.</li>
+      <li><b>Read the learning curve.</b> A high flat pair means underfitting. A wide gap between low training error and high validation error means overfitting.</li>
+      <li>Fight overfitting with more data, a simpler model, regularisation, or early stopping.</li>
+    </ul>
+    <div class="callout"><b>Worked example.</b> A model scoring 99 percent on training but 60 percent on test has memorised individual examples. More data and less complexity narrow the gap, trading a little training accuracy for far better real-world performance.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Bias and variance.</b> Error splits into bias from a model too simple to fit the signal and variance from a model so flexible it fits the noise. Underfitting is high bias, overfitting is high variance, and you trade one against the other.</li>
+      <li><b>Model families.</b> Start with a linear or logistic baseline, reach for gradient-boosted trees on tabular data, and use neural networks for text, images and audio. Simpler first, always.</li>
+      <li><b>Cross-validation.</b> One split is a noisy estimate. K-fold cross-validation averages over several splits for a more honest number, at the cost of more compute.</li>
+      <li><b>Regularisation.</b> L1 and L2 penalties shrink parameters so the model cannot chase noise. It is the most common cure for variance.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Reading the training score as success. It only shows the model can memorise. The validation score is the one that predicts reality.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Supervised, unsupervised, reinforcement</dt><dd>Learning from labels, from structure without labels, and from rewards.</dd>
+      <dt>Generalisation</dt><dd>Performing well on new, unseen data rather than the training set.</dd>
+      <dt>Underfitting</dt><dd>A model too simple to fit the signal. High bias, poor everywhere.</dd>
+      <dt>Overfitting</dt><dd>A model that memorises training noise and fails on new data. High variance.</dd>
+      <dt>Bias-variance trade-off</dt><dd>Error splits into bias (too simple) and variance (too flexible); reducing one tends to raise the other.</dd>
+      <dt>Cross-validation</dt><dd>Averaging performance over several train-test splits for a more honest estimate.</dd>
+      <dt>Regularisation</dt><dd>An L1 or L2 penalty that shrinks parameters so the model cannot chase noise.</dd>
+      <dt>Learning curve</dt><dd>Training and validation error versus data size, read to diagnose bias or variance.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> ML is about generalisation, not memorisation. Read the learning curve to tell underfitting (high bias) from overfitting (high variance), trust the validation score over the training score, and cure variance with more data, a simpler model or regularisation.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: make overfitting visible on a learning curve, then cure it.</p>
+    <ol class="steps">
+      <li><div class="st-t">Train a baseline, then force overfitting</div><pre><code>from sklearn.tree import DecisionTreeClassifier
+base = DecisionTreeClassifier(max_depth=3).fit(Xtr, ytr)
+big  = DecisionTreeClassifier(max_depth=None).fit(Xtr, ytr)   # memorises
+print(base.score(Xte, yte), big.score(Xte, yte))</code></pre></li>
+      <li><div class="st-t">Plot the learning curve</div><pre><code>from sklearn.model_selection import learning_curve
+import numpy as np
+sizes, tr, val = learning_curve(big, X, y, train_sizes=np.linspace(.1,1,6), cv=5)</code></pre></li>
+      <li><div class="st-t">Apply two fixes and re-plot</div><p>Reduce complexity and add data, then watch which curve moves.</p><div class="ck"><b>Checkpoint</b> &nbsp;Two saved curves showing the overfit gap and the narrowed gap, each change attributed to bias or variance.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Define generalisation in one sentence.</p><button class="reveal">Show answer</button><p class="qa">Performing well on new, unseen data rather than the training data.</p></div>
+    <div class="q"><p class="qq">2. What do training-low and validation-high errors indicate?</p><button class="reveal">Show answer</button><p class="qa">Overfitting, which is high variance.</p></div>
+    <div class="q"><p class="qq">3. Name three ways to reduce overfitting.</p><button class="reveal">Show answer</button><p class="qa">More data, a simpler model, regularisation, or early stopping.</p></div>
+  </div>
+</article>

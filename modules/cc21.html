@@ -1,0 +1,33 @@
+<article class="lesson" id="cc21" data-stage="production" data-code="CC-21" data-title="Secrets, identity and key management" data-domain="Security and Safety" data-level="L2" data-focus="devops qa advanced">
+  <div class="crumb">Stage 5 &middot; Production AI &middot; CC-21</div>
+  <h1 class="title">Secrets, identity and key management</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Security and Safety 8%</span><span class="chip">CCDV-F D7</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Assessment</button></div>
+  <div class="panel lesson-panel show">
+    <p>API keys are the most common credential an AI system holds. A leaked key gives an attacker your identity, your budget and your data.</p>
+    <h3 class="sub">Key handling rules</h3>
+    <ul>
+      <li><b>Server-side proxying.</b> The client calls your server; your server calls the AI provider. The key never leaves your backend.</li>
+      <li><b>Workspace-scoped keys.</b> Use workspace keys, not admin keys, for applications. An admin key can create and delete workspaces.</li>
+      <li><b>Environment separation.</b> Development, staging and production use different keys and different accounts.</li>
+      <li><b>Rotation.</b> Rotate keys on a schedule and immediately after any suspected leak.</li>
+      <li><b>Monitoring.</b> Set up spend alerts and usage anomaly detection on every key.</li>
+    </ul>
+    <div class="callout"><b>Exam connection.</b> CCDV-F D7 (8%): Key handling &mdash; server-side proxying, workspace-scoped rather than admin keys, environment separation, rotation, monitoring.</div>
+    <div class="summary"><b>Summary.</b> Keys on the server, never the client. Workspace-scoped, not admin. Separate environments. Rotate regularly. Monitor for anomalies.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: set up a secure key management pattern for an AI application.</p>
+    <ol class="steps">
+      <li><div class="st-t">Implement server-side proxying</div><p>Build a simple proxy that accepts client requests, adds the API key server-side, and forwards to the AI provider.</p></li>
+      <li><div class="st-t">Set up environment separation</div><p>Configure separate .env files for development and production, using different keys. Verify .env is in .gitignore.</p>
+        <div class="ck"><b>Checkpoint</b> &nbsp;No API key appears in client code, in version control, or in logs.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Module assessment</h3>
+    <div class="q"><p class="qq">1. A mobile app calls the Claude API directly with the key embedded in the app bundle. What is the risk and the fix?</p><button class="reveal">Show answer</button><p class="qa">The key can be extracted from the app bundle by anyone who downloads it. Fix: route API calls through your backend server, which holds the key and proxies the request.</p></div>
+    <div class="q"><p class="qq">2. A developer uses their personal admin API key in a production application. Name two risks.</p><button class="reveal">Show answer</button><p class="qa">(1) An admin key can create and delete workspaces, far exceeding what the application needs. (2) If the key is compromised, the attacker has admin-level access to the entire account.</p></div>
+    <div class="q"><p class="qq">3. When must you rotate a key immediately rather than waiting for the scheduled rotation?</p><button class="reveal">Show answer</button><p class="qa">After any suspected leak: a key committed to a public repository, an employee departure, an unexplained usage spike, or a compromised system that had access to the key.</p></div>
+  </div>
+</article>

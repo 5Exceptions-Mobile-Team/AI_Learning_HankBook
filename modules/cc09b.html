@@ -1,0 +1,67 @@
+<article class="lesson" id="cc09b" data-stage="core" data-code="CC-09+" data-title="Prompt patterns, templates and a reusable framework" data-domain="5" data-level="L2" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-09+</div>
+  <h1 class="title">Prompt patterns, templates and a reusable framework</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 5</span><span class="chip">Flagship skill</span><span class="chip">Prompts for real work</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>One great prompt helps you once. A reusable framework makes you fast and consistent at work. This module gives you a prompt skeleton you reuse, a library of recipes for everyday tasks, and the habits to manage prompts like code.</p>
+    <h3 class="sub">A reusable prompt skeleton</h3>
+    <p>Most strong prompts are the same parts in the same order. Keep this skeleton and fill only the parts a task needs, dropping the rest.</p>
+    <pre><code>&lt;role&gt; one line: who the model is &lt;/role&gt;
+&lt;task&gt; the single, clear goal &lt;/task&gt;
+&lt;context&gt; background, and why it matters &lt;/context&gt;
+&lt;input&gt; {{the data or question}} &lt;/input&gt;
+&lt;examples&gt; two to five wrapped examples of good output &lt;/examples&gt;
+&lt;format&gt; the exact output shape and length &lt;/format&gt;
+&lt;constraints&gt; what to avoid, and edge-case rules &lt;/constraints&gt;</code></pre>
+    <p>The double braces mark the one part that changes per call, the variable input. Everything else is the stable template you reuse.</p>
+    <h3 class="sub">Recipes for everyday work</h3>
+    <p>Each common task has one move that matters most. Learn these and you can prompt most of your work well.</p>
+    <ul>
+      <li><b>Summarise.</b> Give the audience and the length, ask for the format (bullets or a short abstract), and tell it to flag anything uncertain rather than smooth it over.</li>
+      <li><b>Extract.</b> Give the exact schema and one example row, say return only that structure, and state what to do when a field is missing.</li>
+      <li><b>Classify.</b> List the labels with a one-line definition each, give a few examples including a hard one, and provide a default for none-of-the-above.</li>
+      <li><b>Rewrite or edit.</b> State the audience, the tone and what must not change, and ask for the change plus a one-line reason for each edit.</li>
+      <li><b>Draft.</b> For an email, doc or spec, give the goal, audience, key points and length, and ask for a first draft to edit, not a finished artifact.</li>
+      <li><b>Explain or learn.</b> Ask for an explanation at a stated level, with one example and a check question so you can test your understanding.</li>
+      <li><b>Code.</b> Give the contract, the relevant files and a test, and ask for a small reviewable diff rather than a rewrite.</li>
+      <li><b>Analyse data.</b> Give the schema and a sample, ask it to state its plan first, and to verify a total against a number you trust.</li>
+    </ul>
+    <h3 class="sub">Manage prompts like code</h3>
+    <ul>
+      <li><b>Version them.</b> A prompt is code. Store it in a file with a version, not pasted ad hoc into a chat.</li>
+      <li><b>Parameterise.</b> Separate the fixed template from the variable input, so you can reuse it safely and test it.</li>
+      <li><b>Keep a test set per prompt.</b> Re-run it on every change, exactly as in CC-09.</li>
+      <li><b>Build a team library.</b> Collect your best prompts so the whole team reuses what works instead of reinventing it.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <p class="why"><b>Anti-patterns to avoid.</b> Vague asks that leave the model guessing, burying the real question under a wall of data, stacking contradictory rules, example leakage where the model copies an accidental pattern in your examples, and tuning on a single case so a fix silently breaks others.</p>
+    <div class="callout"><b>Example.</b> A messy extraction prompt ("pull out the key details") returns prose that varies every run. Rebuilt on the skeleton, with a role, a strict schema in a format tag, one example row and a rule for missing fields, it returns clean, identical-shaped data every time, and the same template now serves every document type by swapping the input.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Prompt skeleton (template)</dt><dd>The reusable set of parts, role, task, context, input, examples, format and constraints, that most strong prompts share.</dd>
+      <dt>Variable (parameter)</dt><dd>The one part that changes per call, kept separate from the fixed template.</dd>
+      <dt>Recipe</dt><dd>The one prompt move that matters most for a common task such as summarise, extract or classify.</dd>
+      <dt>Delimiter</dt><dd>A tag or marker that separates instructions from data, so untrusted input cannot be read as a command.</dd>
+      <dt>Prompt versioning</dt><dd>Storing prompts as versioned files, not pasted text, so changes are tracked and reviewable.</dd>
+      <dt>Prompt library</dt><dd>A shared collection of the team's best, tested prompts.</dd>
+      <dt>Example leakage</dt><dd>The model copying an unintended pattern from your examples, fixed by making them diverse.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Reuse a prompt skeleton instead of starting from scratch, learn the one move that matters for each everyday task, and manage prompts like code with versions, variables, test sets and a shared library. A framework turns prompting from a lucky art into a repeatable, teachable skill.</div>
+    <p class="src">Techniques follow Anthropic's prompt engineering guidance. Verify specifics against the current prompting best-practices docs, as they evolve with each model.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build your own reusable template and recipes for your real work, and prove they are more reliable.</p>
+    <ol class="steps">
+      <li><div class="st-t">Write the template</div><p>Adapt the skeleton into a template for one task you do often, with the variable input clearly marked.</p></li>
+      <li><div class="st-t">Build three recipes</div><p>Create three recipes for real tasks in your role (for example summarise, extract and draft), each from the skeleton.</p><div class="why">Why: a recipe you can reuse and hand to a teammate is worth far more than a one-off prompt.</div></li>
+      <li><div class="st-t">Measure the lift</div><p>Make a small test set for one recipe, score a naive prompt against your templated one, and record the reliability difference.</p><div class="ck"><b>Checkpoint</b> &nbsp;A reusable template, three working recipes, and a measured reliability improvement over a naive prompt.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What parts make up the reusable prompt skeleton?</p><button class="reveal">Show answer</button><p class="qa">Role, task, context, input, examples, format and constraints. Fill only the parts a task needs.</p></div>
+    <div class="q"><p class="qq">2. Why separate the template from the variable input?</p><button class="reveal">Show answer</button><p class="qa">So you can reuse and test the fixed part safely while only the input changes per call.</p></div>
+    <div class="q"><p class="qq">3. Give the key move for an extraction recipe.</p><button class="reveal">Show answer</button><p class="qa">Give the exact schema and an example row, say return only that structure, and state what to do for a missing field.</p></div>
+    <div class="q"><p class="qq">4. What is example leakage?</p><button class="reveal">Show answer</button><p class="qa">The model copying an unintended pattern from your examples. Make examples diverse so it learns the task, not the accident.</p></div>
+  </div>
+</article>

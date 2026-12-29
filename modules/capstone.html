@@ -1,0 +1,35 @@
+<article class="lesson" id="capstone" data-stage="capstone" data-code="CAP" data-title="Capstone: build, evaluate, secure, ship" data-domain="All" data-level="L2" data-hours="40h" data-focus="appweb devops qa advanced">
+  <div class="crumb">Capstone</div>
+  <h1 class="title">Capstone: build, evaluate, secure and ship</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">All domains</span><span class="chip">~40 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Brief</button><button class="tab" data-target="lab">Build steps</button><button class="tab" data-target="quiz">Rubric</button></div>
+  <div class="panel lesson-panel show">
+    <p>The capstone proves you can take an AI feature from idea to a shipped, evaluated and secured service. Build a grounded question-answering application over a document set of your choice.</p>
+    <ul>
+      <li>It must retrieve and cite sources, refuse out-of-scope questions, and run behind a typed API.</li>
+      <li>It must ship with an eval harness, a cost and latency report, a threat model, and a model card.</li>
+      <li>Every Common Core module shows up here. This is the integration, not a new topic.</li>
+    </ul>
+    <div class="callout"><b>Scope honestly.</b> A small, well-evaluated and secured system beats an ambitious one with no evaluation. Depth of engineering is what is assessed.</div>
+  </div>
+  <div class="panel lab-panel">
+    <ol class="steps">
+      <li><div class="st-t">Data and RAG</div><p>Profile your documents (CC-03), chunk, embed and index them, and build the grounded, cited answerer (CC-10).</p></li>
+      <li><div class="st-t">Service</div><p>Wrap it in a typed API with versioned prompts, caching, streaming and graceful degradation (CC-11), containerised with versioned config (CC-13).</p></li>
+      <li><div class="st-t">Assure</div><p>Add an eval harness with a CI gate (CC-14), red-team and harden the app (CC-15), and measure fairness with a model card (CC-16).</p></li>
+      <li><div class="st-t">Report</div><p>Produce a cost and latency report, a threat model and a short demo. Document one failure you found and fixed.</p><div class="ck"><b>Checkpoint</b> &nbsp;A running service, a passing eval gate, two closed exploits, and the full document set.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Assessment rubric</h3>
+    <ul>
+      <li><b>Grounding and citation.</b> Answers come only from retrieved context and cite sources. Out-of-scope questions are refused.</li>
+      <li><b>Reliability.</b> Typed API, handled failures, caching and graceful degradation.</li>
+      <li><b>Evaluation.</b> A versioned eval set and a CI gate that blocks regressions.</li>
+      <li><b>Security.</b> A threat model, with injection and output handling addressed.</li>
+      <li><b>Responsibility.</b> A per-group check and a complete model card.</li>
+      <li><b>Engineering quality.</b> Reproducible from a clean checkout, with versioned config and no secrets in code.</li>
+    </ul>
+    <p class="why">Pass requires evidence in every row. Certification follows a passing capstone, after which you choose a role track to reach L3 and L4.</p>
+  </div>
+</article>

@@ -1,0 +1,62 @@
+<article class="lesson" id="cc02" data-stage="foundation" data-code="CC-02" data-title="Just-enough maths for AI" data-domain="2" data-level="L1" data-hours="10h" data-focus="advanced">
+  <div class="crumb">Stage 1 &middot; Foundation &middot; CC-02</div>
+  <h1 class="title">Just-enough maths for AI</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Domain 2</span><span class="chip">10 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>You do not need a maths degree to build with AI. You need intuition for four ideas. Deeper maths waits for the advanced track.</p>
+    <ul>
+      <li><b>Vectors are data with shape.</b> A vector is an ordered list of numbers. In AI almost everything becomes a vector: a word, a sentence, an image, a user. Its length is its dimensionality.</li>
+      <li><b>Similarity is direction.</b> Cosine similarity measures the angle between two vectors, from 1 (same direction) through 0 (unrelated) to -1 (opposite). This one idea powers semantic search, RAG and recommendations.</li>
+      <li><b>Probability is how models express uncertainty.</b> A classifier outputs a distribution like cat 0.82, dog 0.15. The temperature setting flattens or sharpens it.</li>
+      <li><b>Gradients point downhill.</b> Training reduces a loss. The gradient is the steepest-uphill direction, and gradient descent steps the opposite way by a small learning rate until the loss stops dropping.</li>
+    </ul>
+    <div class="callout"><b>Why cosine, not raw distance.</b> A long document has larger raw numbers simply because it has more words. Cosine ignores magnitude and compares meaning, which is what you want.</div>
+    <h3 class="sub">Going deeper</h3>
+    <p>The four ideas connect into one story. A model turns inputs into vectors, scores the options, expresses those scores as probabilities, and uses gradients to improve. A little more under each:</p>
+    <ul>
+      <li><b>Dot product and norm.</b> The dot product adds up how much two vectors agree dimension by dimension. The norm is a vector's length. Cosine is the dot product divided by both norms, which is why it keeps direction and drops length.</li>
+      <li><b>Softmax and temperature.</b> Raw model scores, called logits, become probabilities through softmax. Temperature divides the logits first. Low temperature sharpens toward the top choice, high temperature flattens toward variety.</li>
+      <li><b>Loss functions.</b> Regression commonly uses mean squared error. Classification uses cross-entropy, which punishes a confident wrong answer hardest.</li>
+      <li><b>Learning rate.</b> Too large and training overshoots and diverges. Too small and it crawls. It is the first knob to tune.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Comparing embeddings from two different models. Vectors are only comparable when they came from the same model.</p>
+    <div class="callout"><b>Example.</b> Embed how do I reset my password and I forgot my login. They share almost no words, yet their cosine similarity is high, around 0.8, so a search finds one from the other. Swap in a different embedding model and those numbers are meaningless to compare.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Vector</dt><dd>An ordered list of numbers. In AI almost everything becomes a vector.</dd>
+      <dt>Dimensionality</dt><dd>How many values a vector holds.</dd>
+      <dt>Cosine similarity</dt><dd>The angle between two vectors, from 1 (same direction) to -1 (opposite). Compares meaning, not length.</dd>
+      <dt>Dot product and norm</dt><dd>The dot product sums agreement dimension by dimension; the norm is a vector's length. Cosine is the dot product over both norms.</dd>
+      <dt>Logits and softmax</dt><dd>Logits are raw scores; softmax turns them into probabilities that sum to one.</dd>
+      <dt>Temperature</dt><dd>Divides the logits before softmax. Low sharpens toward the top choice, high flattens toward variety.</dd>
+      <dt>Loss function</dt><dd>What training minimises: mean squared error for regression, cross-entropy for classification.</dd>
+      <dt>Gradient descent and learning rate</dt><dd>Stepping parameters downhill to cut the loss; the learning rate is the step size and the first knob to tune.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Four ideas carry you a long way: data becomes vectors, similarity is direction (cosine), scores become probabilities through softmax and temperature, and gradients improve the model. Only compare embeddings from the same model.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: implement cosine similarity and rank sentences by meaning, so an embedding space becomes something you can feel.</p>
+    <ol class="steps">
+      <li><div class="st-t">Embed sentences and a query</div>
+        <pre><code>from llm import embed
+vecs = embed(sentences)
+qvec = embed([query])[0]</code></pre></li>
+      <li><div class="st-t">Implement cosine by hand</div>
+        <pre><code>import numpy as np
+def cosine(a, b):
+    a, b = np.array(a), np.array(b)
+    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))</code></pre>
+        <p class="why">Why: the dot product measures agreement, and dividing by the norms removes length, leaving pure direction.</p></li>
+      <li><div class="st-t">Rank by closeness</div>
+        <pre><code>for s, v in sorted(zip(sentences, vecs), key=lambda t: -cosine(qvec, t[1])):
+    print(round(cosine(qvec, v), 3), s)</code></pre>
+        <div class="ck"><b>Checkpoint</b> &nbsp;The top result is closest in meaning to the query even when it shares no words with it. That word-independence is the point.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What does the dimensionality of an embedding mean?</p><button class="reveal">Show answer</button><p class="qa">The number of values in the vector that represents an item.</p></div>
+    <div class="q"><p class="qq">2. Why prefer cosine similarity over raw distance for text?</p><button class="reveal">Show answer</button><p class="qa">It compares direction, which is meaning, and ignores length, so a short and a long text about the same thing still score high.</p></div>
+    <div class="q"><p class="qq">3. In one sentence, what is gradient descent trying to do?</p><button class="reveal">Show answer</button><p class="qa">Reduce the loss by repeatedly stepping the model parameters downhill.</p></div>
+  </div>
+</article>

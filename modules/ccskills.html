@@ -1,0 +1,69 @@
+<article class="lesson" id="ccskills" data-stage="build" data-code="CC-SK" data-title="Building Agent Skills" data-domain="7, 10" data-level="L3" data-focus="appweb devops qa advanced">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-SK</div>
+  <h1 class="title">Building Agent Skills</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domains 7, 10</span><span class="chip">Reusable capability</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Once you can build agents, the next lever is packaging what they know. An Agent Skill is a folder of instructions and files that teaches an agent a procedure, loaded only when it is relevant. It is how you turn your team's hard-won know-how into a capability others reuse, which is exactly the AI-native goal of building your own ecosystem.</p>
+    <h3 class="sub">The core idea: progressive disclosure</h3>
+    <p>An agent does not read everything up front. A skill works like a manual with a table of contents, then chapters, then an appendix, so the agent loads information only as it is needed. This is what lets one agent hold hundreds of skills without drowning its context. It happens in three levels:</p>
+    <ul>
+      <li><b>Level 1, metadata.</b> At startup the agent reads only each skill's name and description, roughly a hundred tokens, enough to know when the skill might apply.</li>
+      <li><b>Level 2, the body.</b> When a task matches, it loads the full SKILL.md body, kept under about 500 lines.</li>
+      <li><b>Level 3, bundled files.</b> Extra files such as scripts, references or templates are read only when the task needs them, and cost nothing until then.</li>
+    </ul>
+    <h3 class="sub">The SKILL.md file</h3>
+    <p>A skill is a folder with a SKILL.md at its root. The file has YAML frontmatter requiring two fields, name and description, then a markdown body that acts as an overview and points to the detailed material and bundled files.</p>
+    <pre><code>---
+name: flaky-test-triage
+description: Diagnose and group flaky test failures from CI logs for this repo.
+---
+
+# Flaky test triage
+
+Use when a CI run has intermittent failures.
+
+1. Read the failing test names and stack traces.
+2. Group by likely cause using references/patterns.md.
+3. Draft a ticket with the suspected root cause. Do not close or merge.
+
+See scripts/cluster.py to group failures automatically.</code></pre>
+    <h3 class="sub">Why it matters</h3>
+    <ul>
+      <li><b>Scalable.</b> Progressive disclosure means many skills with almost no standing context cost.</li>
+      <li><b>Shareable.</b> Your niche procedure becomes a capability the whole team and its agents reuse.</li>
+      <li><b>Portable.</b> Skills are supported across the Claude apps, Claude Code, the Agent SDK and the developer platform.</li>
+    </ul>
+    <h3 class="sub">Authoring best practices</h3>
+    <ul>
+      <li><b>Write a sharp description.</b> It is what the agent reads to decide relevance, so make it specific. A vague description means the skill never triggers or triggers wrongly.</li>
+      <li><b>Keep the body short.</b> Under about 500 lines, pointing to bundled files for detail.</li>
+      <li><b>Prefer a script for deterministic steps.</b> If a step must run the same way every time, put it in a bundled script rather than prose.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A QA team packages its flaky-test triage into a skill: the description tells the agent when to use it, the body gives the three steps, and a bundled patterns file and clustering script do the heavy lifting. Any engineer's agent now triages flakes the team's way, and improving the skill improves everyone at once.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Agent Skill</dt><dd>A folder of instructions and files that teaches an agent a procedure, loaded only when relevant.</dd>
+      <dt>SKILL.md</dt><dd>The skill's entry file: YAML frontmatter with name and description, then a markdown body that points to detail.</dd>
+      <dt>Progressive disclosure</dt><dd>Loading information in levels (metadata, then body, then bundled files) so context is spent only as needed.</dd>
+      <dt>Frontmatter</dt><dd>The YAML header of SKILL.md. Name and description are required.</dd>
+      <dt>Bundled files</dt><dd>Scripts, references and templates in the skill folder, read only when the task calls for them.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> An Agent Skill packages a procedure as a folder with a SKILL.md and optional files, revealed progressively so an agent can carry many at near-zero cost. Write a sharp description, a short body and deterministic scripts, and your niche know-how becomes a shared, improving capability.</div>
+    <p class="src">Agent Skills and progressive disclosure are from Anthropic's Agent Skills, introduced in 2025. Confirm field names and limits against the current Agent Skills documentation.</p>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: author a working skill for a real procedure in your own niche.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick a procedure</div><p>Choose something you do repeatedly and could hand to a teammate, such as triaging a failure, scaffolding a service, or preparing a release note.</p></li>
+      <li><div class="st-t">Write SKILL.md</div><p>Create the folder and a SKILL.md with a sharp name and description, a short body of the steps, and at least one bundled reference or script.</p><div class="why">Why: the description decides whether the skill ever loads, so make it specific about when to use it.</div></li>
+      <li><div class="st-t">Test the trigger</div><p>Give an agent a matching task and a non-matching one. Confirm it loads the skill only when relevant and follows the steps.</p><div class="ck"><b>Checkpoint</b> &nbsp;A skill folder with a SKILL.md and one bundled file that an agent uses on the right task and ignores on the wrong one.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What is progressive disclosure, and why does it matter?</p><button class="reveal">Show answer</button><p class="qa">Loading a skill in levels, metadata then body then bundled files, so context is spent only as needed. It lets an agent hold many skills cheaply.</p></div>
+    <div class="q"><p class="qq">2. What does the agent read at startup to decide if a skill is relevant?</p><button class="reveal">Show answer</button><p class="qa">Only each skill's name and description, about a hundred tokens. The full body loads when a task matches.</p></div>
+    <div class="q"><p class="qq">3. Which two frontmatter fields are required in SKILL.md?</p><button class="reveal">Show answer</button><p class="qa">name and description.</p></div>
+    <div class="q"><p class="qq">4. When should a step be a bundled script rather than prose?</p><button class="reveal">Show answer</button><p class="qa">When it must run the same way every time. Deterministic steps belong in a script, not in instructions the model interprets.</p></div>
+  </div>
+</article>

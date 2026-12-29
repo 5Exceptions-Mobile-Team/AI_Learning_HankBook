@@ -1,0 +1,45 @@
+<article class="lesson" id="qa05" data-stage="qatrack" data-code="QA-05" data-title="Regression gating and CI integration" data-domain="15" data-level="L3" data-focus="qa devops">
+  <div class="crumb">AI-native QA &middot; L3 &middot; QA-05</div>
+  <h1 class="title">Build your team's QA copilot and ecosystem</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build ecosystem</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>Separate tools are useful. An ecosystem is transformative. Here you tie your generator, triage helper and coverage aids into a QA copilot the whole team reaches for every day.</p>
+    <ul>
+      <li><b>One entry point.</b> A chat command or small service that answers why did this build fail, write tests for this diff, and what is untested here.</li>
+      <li><b>Wired into the workflow.</b> It lives in CI and your chat tool, where the work already happens, not in a separate app nobody opens.</li>
+      <li><b>Guardrails.</b> It suggests and drafts. It never merges, deletes or changes production on its own, and risky actions need approval.</li>
+      <li><b>Trust through measurement.</b> Track adoption and the gains, so the team believes it because the numbers show it helps.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Give it your context.</b> Retrieval over your tests, specs, runbooks and recent failures makes its answers specific to your project.</li>
+      <li><b>Access and scope.</b> Least privilege for anything it can read or do, since a shared tool widens the blast radius.</li>
+      <li><b>Keep it alive.</b> Assign an owner and a feedback path, or the copilot rots as the codebase moves.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> An engineer types why did build 1423 fail in chat. The copilot pulls the logs, runs the triage clustering, and replies with the likely cause and the three tests involved, in seconds, for the whole team to see.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Single entry point</dt><dd>One chat command or endpoint that fronts the generator, triage and coverage tools.</dd>
+      <dt>Workflow integration</dt><dd>Living in CI and the team's chat, where work already happens, not a separate app.</dd>
+      <dt>Grounding</dt><dd>Retrieval over your tests, specs, runbooks and recent failures so answers are project-specific.</dd>
+      <dt>Guardrails</dt><dd>It suggests and drafts; it never merges, deletes or changes production on its own.</dd>
+      <dt>Least privilege</dt><dd>Tight scope on anything the shared tool can read or do, to limit the blast radius.</dd>
+      <dt>Ownership</dt><dd>A maintainer and feedback path, or the copilot rots as the codebase moves.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Separate tools become transformative when tied into one QA copilot wired into CI and chat, grounded in your project, that suggests but never acts on production. Give it an owner and measure adoption and gains, so the team trusts it because the numbers show it helps.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: integrate your tools into one assistant or workflow the team can use.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick the entry point</div><p>Choose a chat command or a small endpoint that fronts your generator and triage tools.</p></li>
+      <li><div class="st-t">Wire in context and guardrails</div><p>Give it retrieval over your project, and enforce that it only suggests, with approval for anything risky.</p></li>
+      <li><div class="st-t">Ship and measure</div><p>Let a teammate use it on a real task and record whether it saved time and was trusted.</p><div class="ck"><b>Checkpoint</b> &nbsp;A working copilot entry point, grounded and guard-railed, used by someone other than you with the result logged.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. What turns separate tools into an ecosystem?</p><button class="reveal">Show answer</button><p class="qa">A single entry point wired into the existing workflow, so the team uses it daily without extra effort.</p></div>
+    <div class="q"><p class="qq">2. What must a shared QA copilot never do on its own?</p><button class="reveal">Show answer</button><p class="qa">Merge, delete or change production. It suggests and drafts, with approval for risky actions.</p></div>
+    <div class="q"><p class="qq">3. How do you earn team trust in it?</p><button class="reveal">Show answer</button><p class="qa">Measure adoption and the gains, so the value is shown rather than claimed.</p></div>
+  </div>
+</article>

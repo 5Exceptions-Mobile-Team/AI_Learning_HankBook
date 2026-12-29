@@ -1,0 +1,30 @@
+<article class="lesson" id="cert02" data-stage="certprep" data-code="CERT-02" data-title="Architect Foundations exam guide (CCAR-F)" data-domain="All" data-level="L3" data-focus="advanced">
+  <div class="crumb">Certification Prep &middot; CERT-02</div>
+  <h1 class="title">Architect Foundations exam guide (CCAR-F)</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">CCAR-F</span><span class="chip">$125</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Blueprint</button><button class="tab" data-target="lab">Study path</button><button class="tab" data-target="quiz">Sample items</button></div>
+  <div class="panel lesson-panel show">
+    <p>CCAR-F validates that you can design and implement production Claude applications as a solution architect. 60 items, all scored, 120 min, 720/1000.</p>
+    <h3 class="sub">Domain weights</h3>
+    <table class="wt">
+      <tr><th>Domain</th><th>Weight</th></tr>
+      <tr><td>Solution Design and Architecture</td><td class="n">25%</td></tr>
+      <tr><td>Agent Architecture and Orchestration</td><td class="n">22%</td></tr>
+      <tr><td>Integration and Security</td><td class="n">20%</td></tr>
+      <tr><td>Evaluation, Testing, and Optimization</td><td class="n">18%</td></tr>
+      <tr><td>Operations and Governance</td><td class="n">15%</td></tr>
+    </table>
+    <p class="why">The most concentrated paper: 67% of marks are in the top three domains. Solution Design and Agent Architecture alone account for 47%.</p>
+    <div class="summary"><b>Summary.</b> 60 items, all scored, 120 min. Focus on system design decisions: when to use an agent vs. workflow, how to integrate securely, how to evaluate and govern at enterprise scale.</div>
+  </div>
+  <div class="panel lab-panel">
+    <h3 class="sub">Study path for architects</h3>
+    <p>Architects should complete the full Common Core and Production AI stages, then focus on system design patterns from CC-11, CC-12, CC-12+, and the capstone. The Architect track emphasises design decisions over implementation details.</p>
+    <div class="ck"><b>Checkpoint</b> &nbsp;You can design a complete Claude-based system architecture, including agent patterns, security layers, evaluation strategy, and operational governance.</div>
+  </div>
+  <div class="panel quiz-panel">
+    <h3 class="sub">Sample items</h3>
+    <div class="q"><p class="qq"><b>1.</b> An enterprise wants to deploy a Claude-based document processing system that handles 50,000 documents per day across three regulatory environments with different data residency requirements. Which architecture decision matters most? (A) Model selection, (B) Prompt design, (C) Data routing and isolation, (D) Cost optimisation.</p><button class="reveal">Show answer</button><p class="qa"><b>C.</b> Regulatory data residency requirements are hard constraints. The architecture must route documents to the correct processing environment and ensure data isolation. Model and prompt decisions follow from this constraint.</p></div>
+    <div class="q"><p class="qq"><b>2.</b> Your evaluation shows Haiku is 98% as accurate as Sonnet on your classification task at 15% of the cost. When should you still use Sonnet?</p><button class="reveal">Show answer</button><p class="qa">When the 2% error rate falls disproportionately on high-value cases (e.g., the most expensive customer segment, legally sensitive categories). Accuracy averaged over all cases can mask domain-specific regressions. Run the eval broken down by category before deciding.</p></div>
+  </div>
+</article>

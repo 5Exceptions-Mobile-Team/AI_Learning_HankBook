@@ -1,0 +1,80 @@
+<article class="lesson" id="cc11" data-stage="build" data-code="CC-11" data-title="AI application architecture" data-domain="10" data-level="L2" data-hours="10h" data-focus="appweb devops">
+  <div class="crumb">Stage 3 &middot; Build systems &middot; CC-11</div>
+  <h1 class="title">AI application architecture and integration</h1>
+  <div class="meta"><span class="chip l2">L2</span><span class="chip">Domain 10</span><span class="chip">10 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>An AI feature is still software. The model is one dependency that happens to be slow, costly and unreliable. Good architecture contains those three properties so the rest of the system stays clean.</p>
+    <ul>
+      <li>Four layers: interface, orchestration, the model behind a stable interface, and data.</li>
+      <li>Keep prompts as versioned templates, separate from logic, so you can change wording without redeploying code.</li>
+      <li>Stream responses for perceived speed, cache repeats, and run independent calls in parallel.</li>
+      <li>Degrade gracefully. A model timeout or outage must never take down the whole feature.</li>
+    </ul>
+    <div class="callout"><b>The stable interface rule.</b> Put the model behind your own function signature. Then swapping provider, adding a cache, or falling back to a rule is a change in one place, not across the codebase.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>The four layers in practice.</b> Interface handles the user and validation, orchestration runs the prompt flow and retrieval, the model sits behind your own function, and data covers vectors, cache and logs. Keep them separate so each can change alone.</li>
+      <li><b>Sync, stream or queue.</b> Answer short calls inline, stream longer ones token by token, and push slow multi-step jobs onto a background queue with a status the client can poll.</li>
+      <li><b>Layered caching.</b> Exact-match for identical requests, semantic for near-identical ones, and an embedding cache so you never re-embed the same text twice.</li>
+      <li><b>Contain failure.</b> Timeouts, a circuit breaker that stops hammering a failing provider, and a fallback response keep one slow dependency from sinking the whole feature.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Tangling business logic into prompt strings. Keep prompts as versioned templates and logic in code, so either can change independently.</p>
+    <div class="callout"><b>Example.</b> A provider has a 40-second outage. With a timeout, a recent cached answer and a fallback message, users see a brief try again shortly instead of spinning errors, and the rest of the page keeps working.</div>
+    <h3 class="sub">Application architecture in depth</h3>
+    <p>An AI-native application is a layered system. Each layer has a single job, and the model is isolated so its slowness, cost and unreliability cannot leak everywhere. A clean reference architecture has these layers:</p>
+    <ul>
+      <li><b>Client and interface.</b> The web or mobile UI. It validates input, streams output, and renders every state.</li>
+      <li><b>API and orchestration.</b> The brain of the feature. It runs the flow of retrieve, assemble context, call the model, validate and respond. All business logic lives here, never inside a prompt.</li>
+      <li><b>Prompt and flow layer.</b> Versioned prompt templates and the steps that chain them, kept separate from code so wording changes without a deploy.</li>
+      <li><b>Model gateway.</b> A single interface in front of every provider. Caching, routing, retries, rate-limit handling and provider fallback live here, so the rest of the app never talks to a provider directly.</li>
+      <li><b>Retrieval and data.</b> The vector index, documents and databases. Retrieval is scoped to what the user may see, which also enforces access control.</li>
+      <li><b>Memory and state.</b> Conversation and user state in an external store, so the core stays stateless and scalable.</li>
+      <li><b>Tools.</b> The functions the model may invoke, each behind validation and least privilege.</li>
+      <li><b>Guardrails and observability.</b> Input and output filters, and tracing of cost, latency and quality across every layer.</li>
+    </ul>
+    <h3 class="sub">Design principles</h3>
+    <ul>
+      <li><b>Separation of concerns.</b> One job per layer, so each can change or scale on its own.</li>
+      <li><b>Stateless core, external state.</b> Keep orchestration stateless and push state to a store, so you can scale horizontally.</li>
+      <li><b>Provider abstraction.</b> Everything model-specific sits behind the gateway, so swapping a provider is a config change.</li>
+      <li><b>Config-driven and versioned.</b> Prompts, models and parameters are versioned artifacts, not literals in code.</li>
+      <li><b>Async-first for slow work.</b> Stream short calls, queue long multi-step jobs, and never block a request on an unbounded loop.</li>
+      <li><b>Fail safe.</b> Timeouts, circuit breakers and a graceful fallback at every external edge.</li>
+    </ul>
+    <p>Every design trades off three forces that pull against each other: latency, cost and quality. A bigger model raises quality and cost, caching cuts latency and cost but can serve a stale answer, and more retrieval raises quality and latency. Name which force the feature must optimise, then design to it.</p>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Orchestration layer</dt><dd>The code that runs the end-to-end flow of an AI feature and holds the business logic.</dd>
+      <dt>Model gateway</dt><dd>A single internal interface in front of all providers, where caching, routing, retries and fallback live.</dd>
+      <dt>Prompt template</dt><dd>A versioned, parameterised prompt stored outside code so wording changes without a deploy.</dd>
+      <dt>Context budget</dt><dd>The planned split of the context window across system prompt, retrieved context, memory and output.</dd>
+      <dt>Stateless core</dt><dd>An orchestration tier holding no per-user state in memory, so it scales horizontally.</dd>
+      <dt>Circuit breaker</dt><dd>A control that stops calling a failing dependency, fails fast to a fallback, and probes for recovery.</dd>
+      <dt>Graceful degradation</dt><dd>Returning a reduced but safe response when a dependency fails, instead of an error.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> An AI feature is a layered system with the model isolated behind a gateway. Keep logic in the orchestration layer, prompts versioned, state external, and a fail-safe at every edge, then design each feature to the one of latency, cost or quality that matters most.</div>
+    <div class="callout"><b>Example.</b> A support assistant: the mobile client streams the answer, the orchestration layer retrieves policy chunks scoped to the user's plan, the gateway serves a cached answer for a repeat or routes a hard question to the large model, memory holds the chat in an external store, and if the provider times out a cached FAQ answer is returned. One provider outage never takes the screen down.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: wrap your RAG feature in a real service with caching, streaming and graceful failure.</p>
+    <ol class="steps">
+      <li><div class="st-t">Version prompts as files</div><p>Move prompt text into named template files loaded at run time, so logic and wording are separate.</p></li>
+      <li><div class="st-t">Expose a typed endpoint</div><pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class Query(BaseModel):
+    question: str
+@app.post("/ask")
+def ask(q: Query):
+    text, hits = answer(q.question)
+    return {"answer": text, "sources": [h["source"] for h in hits]}</code></pre></li>
+      <li><div class="st-t">Cache, stream, degrade</div><p>Cache identical questions, stream the answer, and return a friendly fallback when the model call fails.</p><div class="ck"><b>Checkpoint</b> &nbsp;A repeat request skips the model, output streams progressively, and a simulated outage degrades gracefully instead of erroring.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why place the model behind a stable interface?</p><button class="reveal">Show answer</button><p class="qa">So you can swap provider, add caching or fall back without touching the rest of the code.</p></div>
+    <div class="q"><p class="qq">2. Why keep prompts as versioned templates?</p><button class="reveal">Show answer</button><p class="qa">To change wording and track changes without redeploying application logic.</p></div>
+    <div class="q"><p class="qq">3. What does graceful degradation mean here?</p><button class="reveal">Show answer</button><p class="qa">When the model fails, the feature returns a safe fallback instead of taking the system down.</p></div>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+<article class="lesson" id="qa02" data-stage="qatrack" data-code="QA-02" data-title="Building eval sets and harnesses" data-domain="15" data-level="L3" data-focus="qa">
+  <div class="crumb">AI-native QA &middot; L3 &middot; QA-02</div>
+  <h1 class="title">Build an AI test-generation assistant</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build tooling</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>One-off prompts help you today. A reusable tool helps the whole team every day. Here you build a test-generation assistant that turns a requirement or a code diff into test cases and runnable test code in your house style.</p>
+    <ul>
+      <li><b>Ground it in your repo.</b> Feed it examples of your existing tests so output matches your framework and conventions, not a generic template.</li>
+      <li><b>Use what the Core taught you.</b> Structured output for machine-usable results, and retrieval over your codebase so it knows your helpers and fixtures.</li>
+      <li><b>Validate automatically.</b> Generated tests must actually run and import correctly before you trust them.</li>
+      <li><b>Keep a human gate.</b> The tool drafts, the engineer reviews and approves what lands.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Input from a diff.</b> Reading a pull request diff lets it target exactly the changed behaviour.</li>
+      <li><b>Enforce the framework.</b> Constrain output to your test library and naming so reviews are fast.</li>
+      <li><b>Close the loop.</b> Run the generated tests, feed failures back, and have it fix its own output.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> The assistant reads a pull request diff and emits pytest cases that match your fixtures and naming. The reviewer keeps most of them, and the time from code to tests drops from an hour to minutes.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Grounding in your repo</dt><dd>Feeding the tool your existing tests so output matches your framework, fixtures and naming.</dd>
+      <dt>Diff-driven generation</dt><dd>Reading a pull request diff so the tool targets exactly the changed behaviour.</dd>
+      <dt>Structured output</dt><dd>Returning machine-usable results so the tool fits into a pipeline.</dd>
+      <dt>Validation</dt><dd>Running generated tests to confirm they import and execute before trusting them.</dd>
+      <dt>Human gate</dt><dd>The tool drafts; the engineer reviews and approves what lands.</dd>
+      <dt>Tool vs one-off</dt><dd>A reusable, grounded assistant the team runs repeatedly, not a single typed prompt.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Turn one-off prompting into a reusable test-generation assistant grounded in your repo, driven by a diff, producing validated runnable tests in your house style, with a human gate on what lands. A grounded tool helps the whole team daily where a prompt helps only you once.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: build a reusable assistant that generates runnable tests for your project.</p>
+    <ol class="steps">
+      <li><div class="st-t">Ground the prompt</div><p>Gather a few of your existing tests as examples and the target code or diff as input.</p></li>
+      <li><div class="st-t">Generate and validate</div><p>Produce test code, then run it to confirm it imports and executes, feeding any error back for a fix.</p></li>
+      <li><div class="st-t">Measure the lift</div><p>Run it on a real module and record coverage added and time saved versus writing the tests by hand.</p><div class="ck"><b>Checkpoint</b> &nbsp;A reusable generator that produces running tests in your style, with a measured coverage and time gain.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why ground the assistant in your existing tests?</p><button class="reveal">Show answer</button><p class="qa">So output matches your framework, fixtures and conventions and needs little rework, instead of a generic template.</p></div>
+    <div class="q"><p class="qq">2. Why validate that generated tests run?</p><button class="reveal">Show answer</button><p class="qa">A test that does not import or execute is worthless, and AI can produce plausible but broken code.</p></div>
+    <div class="q"><p class="qq">3. What makes this a tool rather than a one-off?</p><button class="reveal">Show answer</button><p class="qa">It is reusable and grounded, so the whole team can run it repeatedly, not just a prompt you typed once.</p></div>
+  </div>
+</article>

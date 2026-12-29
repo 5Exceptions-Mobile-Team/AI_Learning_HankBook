@@ -1,0 +1,48 @@
+<article class="lesson" id="aw05" data-stage="aw" data-code="AW-05" data-title="Frontend integration and safe rendering" data-domain="10" data-level="L3" data-focus="appweb">
+  <div class="crumb">AI-native Developer &middot; L3 &middot; AW-05</div>
+  <h1 class="title">Frontend integration and safe rendering</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Domain 10</span><span class="chip">Frontend</span><span class="chip">OWASP LLM</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The last mile is the browser. How you stream, render and guard model output decides both the experience and a real security boundary.</p>
+    <ul>
+      <li><b>Stream to the client.</b> Server-sent events or chunked responses show tokens as they arrive, cutting perceived latency.</li>
+      <li><b>Never trust model output as markup.</b> Treat it as data. If you render markdown, sanitise the result before it reaches the page.</li>
+      <li><b>Design every state.</b> Loading, streaming, empty, refused and error states all need a clear UI, not a spinner that never ends.</li>
+      <li><b>Show provenance.</b> Render citations and let users give feedback, which also feeds your online evaluation.</li>
+    </ul>
+    <div class="callout"><b>Model output is an injection vector.</b> Rendering it as raw HTML lets a prompt injection plant a script in your page. Sanitise on the way out, the same lesson as CC-15 applied to the browser.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Transport.</b> Server-sent events are the simple default for one-way token streaming. Use a WebSocket only when you need two-way, and handle the client falling behind the stream.</li>
+      <li><b>Render safely.</b> Convert markdown to HTML, then run it through an allowlist sanitiser before it touches the page. Never insert raw model output as HTML.</li>
+      <li><b>Design the states.</b> Model the UI as idle, loading, streaming, complete, empty, refused and error, each with a clear view. A spinner that can hang forever is a bug.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> The model returns an answer containing an image tag with an onerror handler. Rendered raw it would run a script. Passed through an allowlist sanitiser the tag is stripped, and only safe text reaches the page.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Server-sent events</dt><dd>One-way streaming of tokens to the browser, the simple default for chat output.</dd>
+      <dt>WebSocket</dt><dd>A two-way channel, used only when the client must also send during generation.</dd>
+      <dt>Output sanitisation</dt><dd>Converting model markdown to HTML then passing it through an allowlist before it reaches the page.</dd>
+      <dt>XSS via model output</dt><dd>Rendering untrusted model output as raw HTML, letting an injected script run in your page.</dd>
+      <dt>UI states</dt><dd>Idle, loading, streaming, complete, empty, refused and error, each needing a designed view.</dd>
+      <dt>Provenance</dt><dd>Showing citations and capturing feedback so users can trust and correct the answer.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> The browser is the last mile and a real security boundary. Stream for responsiveness, never render model output as raw markup, sanitise on the way out with an allowlist, and design every state, not just the happy path.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: stream an answer to a page and render it without opening an XSS hole.</p>
+    <ol class="steps">
+      <li><div class="st-t">Stream tokens</div><p>Expose a streaming endpoint and append chunks to the page as they arrive, so the answer appears progressively.</p></li>
+      <li><div class="st-t">Render markdown safely</div><pre><code>import bleach
+ALLOWED = ["p", "ul", "ol", "li", "strong", "em", "code", "pre", "a"]
+safe = bleach.clean(markdown_to_html(reply), tags=ALLOWED, strip=True)</code></pre><p class="why">Why: an allowlist sanitiser strips any script or event handler the model might emit, so output is safe to insert.</p></li>
+      <li><div class="st-t">Handle every state</div><p>Add visible loading, empty, refused and error states, and render citations under the answer.</p><div class="ck"><b>Checkpoint</b> &nbsp;A streamed answer, a sanitised render that neutralises a malicious payload, and a designed state for each outcome.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why stream responses to the browser?</p><button class="reveal">Show answer</button><p class="qa">Progressive output lowers perceived latency and makes the feature feel responsive.</p></div>
+    <div class="q"><p class="qq">2. Why must you sanitise model output before rendering it?</p><button class="reveal">Show answer</button><p class="qa">Output is untrusted and can carry injected markup or scripts, so rendering it raw is an XSS risk.</p></div>
+    <div class="q"><p class="qq">3. Name two non-happy states a chat UI must design.</p><button class="reveal">Show answer</button><p class="qa">Any two of loading, empty, refused, rate-limited or error.</p></div>
+  </div>
+</article>

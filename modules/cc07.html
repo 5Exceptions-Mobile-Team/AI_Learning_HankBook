@@ -1,0 +1,54 @@
+<article class="lesson" id="cc07" data-stage="core" data-code="CC-07" data-title="Inside LLMs: tokens, embeddings, attention" data-domain="5" data-level="L1" data-hours="6h" data-focus="advanced">
+  <div class="crumb">Stage 2 &middot; Core skills &middot; CC-07</div>
+  <h1 class="title">Inside LLMs: tokens, embeddings, attention</h1>
+  <div class="meta"><span class="chip l1">L1</span><span class="chip">Domain 5</span><span class="chip">6 hours</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>You do not need to build a transformer to use one well, but four ideas explain almost every LLM behaviour, cost and limit you will meet.</p>
+    <ul>
+      <li><b>Tokens</b> are subword chunks, roughly four characters each. You pay per token and memory is measured in tokens.</li>
+      <li><b>Embeddings</b> place tokens and texts in a vector space where meaning is direction.</li>
+      <li><b>Attention</b> lets each token weigh every other token in context, which is why LLMs handle long-range meaning.</li>
+      <li><b>The context window</b> is everything the model can see at once, prompt plus output. There is no hidden memory between calls, which is why RAG exists.</li>
+    </ul>
+    <div class="callout"><b>Why a model forgets the start of a long document.</b> Once the text exceeds the context window, the earliest tokens fall out of view. The fix is retrieval, not a bigger prompt.</div>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>How tokenisation works.</b> Models split text with byte-pair encoding, merging common character pairs into tokens. A common English word is one token, while rare words, code, numbers and other languages fragment into many, which is why they cost more and fill the window faster.</li>
+      <li><b>Attention versus embeddings.</b> Embeddings give each token a starting meaning. Attention then updates each token using the others around it, so bank beside river and bank beside money end up meaning different things.</li>
+      <li><b>Decoding.</b> The model emits one token at a time, each fed back in as input. Temperature and top-p control how it samples from the distribution over the next token.</li>
+      <li><b>Why context is capped.</b> Attention compares every token with every other, so cost grows with the square of the length. That is the real reason windows are limited and long context is expensive.</li>
+      <li><b>From raw model to assistant.</b> Pretraining learns language, instruction tuning teaches it to follow tasks, and RLHF aligns it to human preference.</li>
+    </ul>
+    <p class="why"><b>Common mistake.</b> Assuming more context is always better. Models attend less reliably to the middle of a very long prompt, and you pay for every token in it.</p>
+    <div class="callout"><b>Example.</b> The string 2024-01-15T09:30:00Z looks short but tokenises into about ten tokens, while the word cat is one. A table of timestamps can cost far more than it looks, which is why you estimate tokens, not characters.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Token</dt><dd>A subword chunk, roughly four characters. You pay per token and context is measured in tokens.</dd>
+      <dt>Tokenisation (BPE)</dt><dd>Byte-pair encoding merges common character pairs into tokens; rare words, code and numbers fragment into many.</dd>
+      <dt>Embedding</dt><dd>A vector placing a token or text in a space where meaning is direction.</dd>
+      <dt>Attention</dt><dd>The mechanism letting each token weigh every other, giving long-range meaning. Its cost grows with the square of the length.</dd>
+      <dt>Context window</dt><dd>Everything the model sees at once, prompt plus output. There is no memory between calls.</dd>
+      <dt>Decoding</dt><dd>Emitting one token at a time; temperature and top-p control how the next token is sampled.</dd>
+      <dt>Pretraining, instruction tuning, RLHF</dt><dd>Learn language, then to follow tasks, then to align with human preference.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> Four ideas explain most LLM behaviour and cost: tokens are the unit of price and memory, embeddings give meaning, attention relates tokens at a squared cost, and the context window is all the model sees. When text exceeds it, retrieve rather than enlarge the prompt.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: measure token cost and see embeddings form clusters.</p>
+    <ol class="steps">
+      <li><div class="st-t">Estimate tokens and cost</div><pre><code>def approx_tokens(t):
+    return max(1, len(t) // 4)   # about 4 characters per token</code></pre></li>
+      <li><div class="st-t">Embed and project to 2D</div><pre><code>import numpy as np
+from sklearn.decomposition import PCA
+from llm import embed
+xy = PCA(n_components=2).fit_transform(np.array(embed(docs)))</code></pre></li>
+      <li><div class="st-t">Interpret the clusters</div><p>Plot and label the points. Topically similar documents should sit together. Then find a string that tokenises expensively.</p><div class="ck"><b>Checkpoint</b> &nbsp;A labelled 2D plot where similar documents cluster, and one tokenisation surprise explained.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Roughly how many characters are in a token, and why does it matter commercially?</p><button class="reveal">Show answer</button><p class="qa">About four. You pay per token and the context window is measured in tokens.</p></div>
+    <div class="q"><p class="qq">2. What is the context window, and what breaks when you exceed it?</p><button class="reveal">Show answer</button><p class="qa">The maximum tokens the model sees at once, prompt plus output. Exceed it and the earliest tokens are dropped or the call fails.</p></div>
+    <div class="q"><p class="qq">3. What problem does RLHF solve?</p><button class="reveal">Show answer</button><p class="qa">It turns a raw next-token predictor into a helpful, instruction-following assistant aligned to human preferences.</p></div>
+  </div>
+</article>

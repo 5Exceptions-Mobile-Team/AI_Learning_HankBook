@@ -1,0 +1,45 @@
+<article class="lesson" id="do03" data-stage="dotrack" data-code="DO-03" data-title="Observability and incident response" data-domain="12" data-level="L3" data-focus="devops">
+  <div class="crumb">AI-native DevOps &amp; SRE &middot; L3 &middot; DO-03</div>
+  <h1 class="title">Automating toil with AI scripts and agents</h1>
+  <div class="meta"><span class="chip l3">L3</span><span class="chip">Build tooling</span></div>
+  <div class="tabs"><button class="tab active" data-target="lesson">Lesson</button><button class="tab" data-target="lab">Guided lab</button><button class="tab" data-target="quiz">Check yourself</button></div>
+  <div class="panel lesson-panel show">
+    <p>The real payoff of AI-native ops is removing toil: the repetitive manual work that fills your week. Here you move from asking AI for help to building automation and agents that do the toil for you, safely.</p>
+    <ul>
+      <li><b>Codemods and bulk changes.</b> Apply a config or manifest change across many repos or services with AI, in small reviewable batches.</li>
+      <li><b>Ops agents.</b> Using the Core agent skills, build a tool-calling agent for a scoped chore, such as drafting a scaling change or rotating a credential, with approval before it acts.</li>
+      <li><b>Scale means risk.</b> A bad pattern applied everywhere is many incidents, so tests, dry-runs and limits come before automation.</li>
+      <li><b>Measure the toil removed.</b> Track the hours an automation gives back, so you know it earns its keep.</li>
+    </ul>
+    <h3 class="sub">Going deeper</h3>
+    <ul>
+      <li><b>Small batches with checks.</b> Change a few targets, verify, then continue. Never a big-bang unattended run.</li>
+      <li><b>Guardrails from CC-12.</b> Step caps, argument validation, least privilege and no unattended destructive actions.</li>
+      <li><b>Keep a rollback.</b> Every automated change needs a clear, tested way back.</li>
+    </ul>
+    <div class="callout"><b>Example.</b> A deprecated annotation needs removing from 60 Kubernetes manifests. An AI codemod does it in batches of ten with a diff and a dry-run between each. Run all at once with no checks, one malformed file would have failed a rollout silently.</div>
+    <h3 class="sub">Key definitions</h3>
+    <dl class="defs">
+      <dt>Toil</dt><dd>Repetitive manual work with no lasting value, the prime target for automation.</dd>
+      <dt>Codemod or bulk change</dt><dd>An AI-assisted change applied across many repos or services in small reviewable batches.</dd>
+      <dt>Ops agent</dt><dd>A scoped tool-calling agent for a chore, with approval before it acts.</dd>
+      <dt>Small batches with checks</dt><dd>Changing a few targets, verifying, then continuing, never a big-bang unattended run.</dd>
+      <dt>Rollback</dt><dd>A clear, tested way back for every automated change.</dd>
+      <dt>Measure toil removed</dt><dd>Tracking the hours an automation gives back against the cost to build it.</dd>
+    </dl>
+    <div class="summary"><b>Summary.</b> The payoff of AI-native ops is removing toil. Move from asking for help to building codemods and scoped agents, but because scale multiplies mistakes, apply changes in small checked batches with a rollback, carry the Core agent guardrails, and measure the toil hours you win back.</div>
+  </div>
+  <div class="panel lab-panel">
+    <p class="why">Goal: automate a repetitive ops task safely and measure the toil removed.</p>
+    <ol class="steps">
+      <li><div class="st-t">Pick the toil</div><p>Choose a repetitive change across several files, services or repos.</p></li>
+      <li><div class="st-t">Automate in batches</div><p>Build an AI-assisted codemod or scoped agent that applies it a few targets at a time, with a dry-run and a rollback.</p></li>
+      <li><div class="st-t">Run and measure</div><p>Apply it with checks between batches and record the hours saved and any issue caught.</p><div class="ck"><b>Checkpoint</b> &nbsp;A repetitive task automated safely in batches, with a rollback and the toil hours removed logged.</div></li>
+    </ol>
+  </div>
+  <div class="panel quiz-panel">
+    <div class="q"><p class="qq">1. Why apply an automated change in small batches?</p><button class="reveal">Show answer</button><p class="qa">A bad pattern applied everywhere at once is many incidents. Batches with checks contain the blast radius.</p></div>
+    <div class="q"><p class="qq">2. What guardrails does an ops agent need?</p><button class="reveal">Show answer</button><p class="qa">Step caps, argument validation, least privilege, approval for risky actions and no unattended destructive operations.</p></div>
+    <div class="q"><p class="qq">3. How do you justify an automation?</p><button class="reveal">Show answer</button><p class="qa">Measure the toil hours it removes against the effort to build and maintain it.</p></div>
+  </div>
+</article>

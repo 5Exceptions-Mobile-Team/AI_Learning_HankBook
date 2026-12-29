@@ -1,0 +1,659 @@
+[
+  {
+    "id": "blueprint",
+    "stage": "start",
+    "code": "GUIDE",
+    "title": "Certification blueprint",
+    "domain": "All",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "lab0",
+    "stage": "start",
+    "code": "LAB 0",
+    "title": "Setup and the LLM client",
+    "domain": "Setup",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew00",
+    "stage": "practice",
+    "code": "EW-00",
+    "title": "AI Fluency: the 4D framework",
+    "domain": "Practice",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew01",
+    "stage": "practice",
+    "code": "EW-01",
+    "title": "Working with an AI coding assistant",
+    "domain": "Practice",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew02",
+    "stage": "practice",
+    "code": "EW-02",
+    "title": "Writing and refactoring with precision",
+    "domain": "Practice",
+    "level": "L2",
+    "focus": ""
+  },
+  {
+    "id": "ew03",
+    "stage": "practice",
+    "code": "EW-03",
+    "title": "Debugging and understanding code with AI",
+    "domain": "Practice",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew04",
+    "stage": "practice",
+    "code": "EW-04",
+    "title": "Testing with AI",
+    "domain": "Practice",
+    "level": "L2",
+    "focus": ""
+  },
+  {
+    "id": "ew05",
+    "stage": "practice",
+    "code": "EW-05",
+    "title": "Code review, docs and communication with AI",
+    "domain": "Practice",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew06",
+    "stage": "practice",
+    "code": "EW-06",
+    "title": "Data, SQL and shell tasks with AI",
+    "domain": "Practice",
+    "level": "L2",
+    "focus": ""
+  },
+  {
+    "id": "ew07",
+    "stage": "practice",
+    "code": "EW-07",
+    "title": "Scaling AI in your workflow",
+    "domain": "Practice",
+    "level": "L2",
+    "focus": "devops qa advanced"
+  },
+  {
+    "id": "ew08",
+    "stage": "practice",
+    "code": "EW-08",
+    "title": "Embedding AI in your role",
+    "domain": "Practice",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "ew09",
+    "stage": "practice",
+    "code": "EW-09",
+    "title": "Your productivity log (template)",
+    "domain": "Practice",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "ew10",
+    "stage": "practice",
+    "code": "EW-10",
+    "title": "Claude Code and agentic coding tools, used well",
+    "domain": "Claude Code",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "cc01",
+    "stage": "foundation",
+    "code": "CC-01",
+    "title": "AI literacy and the AI landscape",
+    "domain": "1",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "cc02",
+    "stage": "foundation",
+    "code": "CC-02",
+    "title": "Just-enough maths for AI",
+    "domain": "2",
+    "level": "L1",
+    "focus": "advanced"
+  },
+  {
+    "id": "cc03",
+    "stage": "foundation",
+    "code": "CC-03",
+    "title": "Data literacy: sources, quality and bias",
+    "domain": "3",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "cc04",
+    "stage": "core",
+    "code": "CC-04",
+    "title": "Data preparation and feature engineering",
+    "domain": "3",
+    "level": "L2",
+    "focus": ""
+  },
+  {
+    "id": "cc05",
+    "stage": "core",
+    "code": "CC-05",
+    "title": "How machine learning works",
+    "domain": "4",
+    "level": "L1",
+    "focus": "advanced"
+  },
+  {
+    "id": "cc06",
+    "stage": "core",
+    "code": "CC-06",
+    "title": "Training and evaluating models",
+    "domain": "4",
+    "level": "L2",
+    "focus": "advanced"
+  },
+  {
+    "id": "cc07",
+    "stage": "core",
+    "code": "CC-07",
+    "title": "Inside LLMs: tokens, embeddings, attention",
+    "domain": "5",
+    "level": "L1",
+    "focus": "advanced"
+  },
+  {
+    "id": "cc08",
+    "stage": "core",
+    "code": "CC-08",
+    "title": "Building with LLM APIs",
+    "domain": "5",
+    "level": "L2",
+    "focus": "appweb advanced"
+  },
+  {
+    "id": "cc09",
+    "stage": "core",
+    "code": "CC-09",
+    "title": "Prompt engineering and structured output",
+    "domain": "5",
+    "level": "L2",
+    "focus": "appweb advanced"
+  },
+  {
+    "id": "cc09b",
+    "stage": "core",
+    "code": "CC-09+",
+    "title": "Prompt patterns, templates and a reusable framework",
+    "domain": "5",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "cc09c",
+    "stage": "core",
+    "code": "CC-09++",
+    "title": "Prompt makeovers: from weak to engineered",
+    "domain": "5",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "cc10",
+    "stage": "build",
+    "code": "CC-10",
+    "title": "RAG fundamentals",
+    "domain": "6",
+    "level": "L2",
+    "focus": "appweb advanced"
+  },
+  {
+    "id": "cc11",
+    "stage": "build",
+    "code": "CC-11",
+    "title": "AI application architecture",
+    "domain": "10",
+    "level": "L2",
+    "focus": "appweb devops"
+  },
+  {
+    "id": "cc12",
+    "stage": "build",
+    "code": "CC-12",
+    "title": "AI agents and tool calling",
+    "domain": "7",
+    "level": "L2",
+    "focus": "appweb advanced"
+  },
+  {
+    "id": "cc12b",
+    "stage": "build",
+    "code": "CC-12+",
+    "title": "Designing agentic systems for your niche",
+    "domain": "7, 10",
+    "level": "L3",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "ccskills",
+    "stage": "build",
+    "code": "CC-SK",
+    "title": "Building Agent Skills",
+    "domain": "7, 10",
+    "level": "L3",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "ccapi",
+    "stage": "build",
+    "code": "CC-API",
+    "title": "Calling the model: Messages API, streaming, batches and caching",
+    "domain": "Applications and Integration",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "ccmcp",
+    "stage": "build",
+    "code": "CC-MCP",
+    "title": "MCP servers and choosing a capability mechanism",
+    "domain": "Tools and MCP",
+    "level": "L3",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "cc13",
+    "stage": "operate",
+    "code": "CC-13",
+    "title": "Serving, deployment and MLOps",
+    "domain": "11-12",
+    "level": "L2",
+    "focus": "devops"
+  },
+  {
+    "id": "cc14",
+    "stage": "operate",
+    "code": "CC-14",
+    "title": "Evaluating and testing AI systems",
+    "domain": "15",
+    "level": "L2",
+    "focus": "devops qa advanced"
+  },
+  {
+    "id": "cc15",
+    "stage": "operate",
+    "code": "CC-15",
+    "title": "Securing AI applications",
+    "domain": "16",
+    "level": "L2",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "cc16",
+    "stage": "operate",
+    "code": "CC-16",
+    "title": "Responsible, private and safe AI",
+    "domain": "17-19",
+    "level": "L2",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "capstone",
+    "stage": "capstone",
+    "code": "CAP",
+    "title": "Capstone: build, evaluate, secure, ship",
+    "domain": "All",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "aw00",
+    "stage": "aw",
+    "code": "AW-00",
+    "title": "App &amp; Web track overview",
+    "domain": "Track",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw01",
+    "stage": "aw",
+    "code": "AW-01",
+    "title": "Advanced retrieval",
+    "domain": "6",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw02",
+    "stage": "aw",
+    "code": "AW-02",
+    "title": "Conversational UX and memory",
+    "domain": "10",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw03",
+    "stage": "aw",
+    "code": "AW-03",
+    "title": "Orchestration and multi-agent patterns",
+    "domain": "7",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw04",
+    "stage": "aw",
+    "code": "AW-04",
+    "title": "Production economics: caching, routing, fallbacks",
+    "domain": "11",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw05",
+    "stage": "aw",
+    "code": "AW-05",
+    "title": "Frontend integration and safe rendering",
+    "domain": "10",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw06",
+    "stage": "aw",
+    "code": "AW-06",
+    "title": "Observability and online evaluation",
+    "domain": "15",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "awm",
+    "stage": "aw",
+    "code": "AW-M",
+    "title": "AI-native mobile: iOS, Android and cross-platform",
+    "domain": "10",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "aw07",
+    "stage": "aw",
+    "code": "AW-CAP",
+    "title": "Track capstone: a production AI-native feature",
+    "domain": "All",
+    "level": "L3",
+    "focus": "appweb"
+  },
+  {
+    "id": "do00",
+    "stage": "dotrack",
+    "code": "DO-00",
+    "title": "DevOps &amp; SRE track overview",
+    "domain": "Track",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "do01",
+    "stage": "dotrack",
+    "code": "DO-01",
+    "title": "LLMOps: serving and scaling",
+    "domain": "11",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "do02",
+    "stage": "dotrack",
+    "code": "DO-02",
+    "title": "CI/CD for AI",
+    "domain": "12",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "do03",
+    "stage": "dotrack",
+    "code": "DO-03",
+    "title": "Observability and incident response",
+    "domain": "12",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "do04",
+    "stage": "dotrack",
+    "code": "DO-04",
+    "title": "Reliability: drift, fallbacks, capacity",
+    "domain": "12",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "do05",
+    "stage": "dotrack",
+    "code": "DO-05",
+    "title": "Platform security and governance",
+    "domain": "16",
+    "level": "L3",
+    "focus": "devops qa"
+  },
+  {
+    "id": "do06",
+    "stage": "dotrack",
+    "code": "DO-CAP",
+    "title": "Track capstone: operate to an SLO",
+    "domain": "All",
+    "level": "L3",
+    "focus": "devops"
+  },
+  {
+    "id": "qa00",
+    "stage": "qatrack",
+    "code": "QA-00",
+    "title": "QA &amp; Test track overview",
+    "domain": "Track",
+    "level": "L3",
+    "focus": "qa"
+  },
+  {
+    "id": "qa01",
+    "stage": "qatrack",
+    "code": "QA-01",
+    "title": "Testing non-deterministic systems",
+    "domain": "15",
+    "level": "L3",
+    "focus": "qa"
+  },
+  {
+    "id": "qa02",
+    "stage": "qatrack",
+    "code": "QA-02",
+    "title": "Building eval sets and harnesses",
+    "domain": "15",
+    "level": "L3",
+    "focus": "qa"
+  },
+  {
+    "id": "qa03",
+    "stage": "qatrack",
+    "code": "QA-03",
+    "title": "LLM-as-judge and automated scoring",
+    "domain": "15",
+    "level": "L3",
+    "focus": "qa"
+  },
+  {
+    "id": "qa04",
+    "stage": "qatrack",
+    "code": "QA-04",
+    "title": "Red-teaming and adversarial testing",
+    "domain": "16",
+    "level": "L3",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "qa05",
+    "stage": "qatrack",
+    "code": "QA-05",
+    "title": "Regression gating and CI integration",
+    "domain": "15",
+    "level": "L3",
+    "focus": "qa devops"
+  },
+  {
+    "id": "qa06",
+    "stage": "qatrack",
+    "code": "QA-CAP",
+    "title": "Track capstone: a full AI quality suite",
+    "domain": "All",
+    "level": "L3",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "cc17",
+    "stage": "production",
+    "code": "CC-17",
+    "title": "Evaluation design and frameworks",
+    "domain": "Eval, Testing and Debugging",
+    "level": "L2",
+    "focus": "devops qa advanced"
+  },
+  {
+    "id": "cc18",
+    "stage": "production",
+    "code": "CC-18",
+    "title": "Failure diagnosis and tracing",
+    "domain": "Eval, Testing and Debugging",
+    "level": "L2",
+    "focus": "devops qa advanced"
+  },
+  {
+    "id": "cc19",
+    "stage": "production",
+    "code": "CC-19",
+    "title": "Prompt injection and untrusted input",
+    "domain": "Security and Safety",
+    "level": "L2",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "cc20",
+    "stage": "production",
+    "code": "CC-20",
+    "title": "Guardrails and least privilege",
+    "domain": "Security and Safety",
+    "level": "L2",
+    "focus": "qa advanced"
+  },
+  {
+    "id": "cc21",
+    "stage": "production",
+    "code": "CC-21",
+    "title": "Secrets, identity and key management",
+    "domain": "Security and Safety",
+    "level": "L2",
+    "focus": "devops qa advanced"
+  },
+  {
+    "id": "cc22",
+    "stage": "production",
+    "code": "CC-22",
+    "title": "Observability and monitoring",
+    "domain": "Applications and Integration",
+    "level": "L2",
+    "focus": "devops advanced"
+  },
+  {
+    "id": "cc23",
+    "stage": "production",
+    "code": "CC-23",
+    "title": "Cost and latency at scale",
+    "domain": "Model Selection and Optimization",
+    "level": "L2",
+    "focus": "devops advanced"
+  },
+  {
+    "id": "cc24",
+    "stage": "production",
+    "code": "CC-24",
+    "title": "Production resilience and incident response",
+    "domain": "Applications and Integration",
+    "level": "L2",
+    "focus": "devops advanced"
+  },
+  {
+    "id": "cert00",
+    "stage": "certprep",
+    "code": "CERT-00",
+    "title": "How the certifications work",
+    "domain": "All",
+    "level": "L1",
+    "focus": ""
+  },
+  {
+    "id": "cert01",
+    "stage": "certprep",
+    "code": "CERT-01",
+    "title": "Developer Foundations exam guide (CCDV-F)",
+    "domain": "All",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "cert02",
+    "stage": "certprep",
+    "code": "CERT-02",
+    "title": "Architect Foundations exam guide (CCAR-F)",
+    "domain": "All",
+    "level": "L3",
+    "focus": "advanced"
+  },
+  {
+    "id": "mock01",
+    "stage": "mockexam",
+    "code": "MOCK-01",
+    "title": "Mock exam: Developer Foundations (CCDV-F)",
+    "domain": "All",
+    "level": "L2",
+    "focus": "appweb devops qa advanced"
+  },
+  {
+    "id": "mock02",
+    "stage": "mockexam",
+    "code": "MOCK-02",
+    "title": "Mock exam: Architect Foundations (CCAR-F)",
+    "domain": "All",
+    "level": "L3",
+    "focus": "advanced"
+  },
+  {
+    "id": "tl00",
+    "stage": "tltrack",
+    "code": "TL-00",
+    "title": "Technical Lead track overview",
+    "domain": "Track",
+    "level": "L4",
+    "focus": "advanced"
+  }
+]
